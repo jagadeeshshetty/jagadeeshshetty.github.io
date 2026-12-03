@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algo Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#/big-o/1" aria-label="Algo Studio, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" class="brand__tile"/>
+          <path class="brand__top" d="M16 7.5 24.5 12 16 16.5 7.5 12Z"/>
+          <path class="brand__line" d="M7.5 16.2 16 20.7l8.5-4.5M7.5 20.2 16 24.7l8.5-4.5"/>
+        </svg>
+        <span class="brand__name">Algo <mark>Studio</mark></span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav__item is-active" href="#/big-o/1">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Learn</span>
+        </a>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg><span>Practice</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg><span>Cheatsheets</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/></svg><span>Challenges</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V11h4v10"/><path d="M10 21V4h4v17"/><path d="M14 21v-7h4v7"/></svg><span>Progress</span></button>
+      </nav>
+
+      <div class="topbar__tools">
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" class="search__hint" type="search" placeholder="Search topics, algorithms..." aria-label="Search lessons" autocomplete="off">
+          <kbd>⌘K</kbd>
+        </label>
+        <button class="tool-btn tool-btn--lang" title="Only English is available">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>EN
+          <svg class="icon tool-btn__caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button id="theme" class="tool-btn tool-btn--icon" aria-label="Toggle dark mode">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar__head">
+          <svg class="icon sidebar__icon" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          <h2>Course</h2><span id="lesson-count"></span>
+        </div>
+        <ul id="tree" class="tree"></ul>
+        <div class="progress-pill">
+          <strong>Progress</strong>
+          <span class="meter"><span id="meter"></span></span>
+          <span id="progress-count" class="progress-pill__count"></span>
+        </div>
+      </aside>
+
+      <main class="card lesson">
+        <header class="lesson__head">
+          <h1 id="lesson-title"></h1>
+          <nav class="trail" aria-label="Chapter">
+            <ol class="trail__text">
+              <li class="trail__chapter"><span id="trail-num" class="trail__num"></span><span id="trail-chapter"></span></li>
+              <li id="trail-lesson" class="trail__lesson eyebrow"></li>
+            </ol>
+            <svg id="stairs" class="stairs" viewBox="0 0 71.8 55.1" width="72" height="55" aria-hidden="true"></svg>
+          </nav>
+        </header>
+
+        <section class="panel system-view">
+          <div class="system-view__stage">
+            <svg id="grid" class="stage-grid" aria-hidden="true"></svg>
+            <svg id="scene" class="scene" role="img" aria-label="Lesson illustration"></svg>
+            <p id="soon" class="soon" hidden>This lesson hasn’t been built yet.</p>
+          </div>
+        </section>
+
+        <section class="panel steps">
+          <header class="steps__head">
+            <h2 class="eyebrow">In this lesson</h2>
+            <span class="steps__keys"><kbd>←</kbd><kbd>→</kbd> to step</span>
+            <span id="step-of"></span>
+          </header>
+          <div class="steps__track"><ol id="steps" class="steps__rail"></ol></div>
+        </section>
+      </main>
+
+      <section class="rail">
+        <article class="card step-card">
+          <div id="pages" class="step-card__pages"></div>
+          <div class="step-card__nav">
+            <button id="back" class="btn"><svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button>
+            <button id="next" class="btn btn--primary"><span></span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </article>
+
+        <section class="card code-panel">
+          <header class="code-panel__head">
+            <svg class="icon code-panel__icon" viewBox="0 0 24 24"><path d="M10 6h11"/><path d="M10 12h11"/><path d="M10 18h11"/><path d="M4 6h1"/><path d="M4 12h1"/><path d="M4 18h1"/></svg>
+            <h2 class="card__title">Pseudocode</h2>
+          </header>
+          <pre id="code" class="code"></pre>
+        </section>
+
+        <section id="side" class="card" hidden>
+          <h2 id="side-title" class="card__title"></h2>
+          <dl id="side-rows"></dl>
+          <p id="side-note"></p>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/iso.js"></script>
+  <script src="js/course.js"></script>
+  <script src="js/lessons/big-o.js"></script>
+  <script src="js/lessons/arrays.js"></script>
+  <script src="js/lessons/stacks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
