@@ -37,6 +37,7 @@ Live site: <https://jagadeeshshetty.github.io/>
 ├── style.css                 # Homepage design and responsive styles
 ├── script.js                 # Clock and navigation transition
 ├── CONTEXT.md                # Detailed handoff information for agents
+├── assets/home-button.js     # Shared home button for every sub-project
 ├── assets/images/            # Homepage background assets
 ├── profile/                  # Résumé
 ├── js/                       # JavaScript notes and experiments
@@ -82,6 +83,7 @@ This project follows semantic versioning from Version 1 onward:
 
 - Redesigned the homepage in a liquid glass style: blurred translucent panels with specular rims over a CSS colour-mesh backdrop, system typography, and light/dark themes with a switch
 - Moved the portrait beside the name, added a clock pill, and featured Easy DSA as a full-width card
+- Added a shared, animated home button to every sub-project (`assets/home-button.js`), placed per page so it does not cover the project's own UI
 - Removed the teak and paper styling; `assets/images/teak-table-texture.jpg` is no longer used by the homepage
 
 ### 1.0.0 — 2026-06-28

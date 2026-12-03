@@ -75,6 +75,12 @@ The résumé is available through `profile/`, and its PDF is `profile/Resume.pdf
 ## Subprojects and limitations
 
 - Each subproject owns its HTML/CSS/JavaScript and is not yet visually unified with the homepage.
+- Every subproject page includes `assets/home-button.js` (one `<script ... defer>` before `</body>`), which adds a gradient home button linking back to the homepage. The home URL is resolved from the script's own location, so only the include path changes with folder depth. Styles live in a shadow root, so the button and the page cannot affect each other.
+  - `data-position="top-left|top-right|bottom-left|bottom-right"` floats it in a free corner; it slides away while scrolling down past 120px and returns on scroll up.
+  - `data-mount="<selector>"` places it inline as that element's first child instead (Easy DSA: `.topbar`).
+  - Current placements: Easy DSA in its top bar; JS, Tech comics, Paintings, Software QA, html2canvas top-right (their titles sit top-left); Login UI and Weather top-left; Date and time bottom-right; Résumé bottom-left (the PDF toolbar is at the top).
+  - Motion: a pop-in on load, a soft ring and a small roof nod every 4.5 s, a hop and "Home" label on hover/focus; all off under reduced motion.
+  - New subprojects should include it too, choosing the corner that does not cover their UI.
 - `test/login/` is a visual static demo. GitHub Pages cannot process its form POST as a real authentication backend.
 - `weather/` depends on geolocation, old jQuery, and a legacy external weather endpoint. Verify the endpoint before presenting it as functional.
 - `profile/index.html` is primarily a PDF embed and may need an HTML fallback in a future accessibility pass.
@@ -111,7 +117,7 @@ There is currently no automated test suite. For homepage changes:
 - Optimize and lazy-load gallery images.
 - Add a custom `404.html`, favicon, social preview metadata, sitemap, and robots file.
 - Add automated HTML, link, accessibility, and Lighthouse checks through GitHub Actions.
-- Standardize navigation and visual identity across subprojects.
+- Standardize visual identity across subprojects (navigation home is done via `assets/home-button.js`).
 
 ## Release documentation
 
