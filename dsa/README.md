@@ -31,10 +31,13 @@ Opening `index.html` straight from disk also works in most browsers.
 | Chapter | Lesson | Steps |
 | --- | --- | --- |
 | Foundations | Big-O Notation | 7 |
+| Foundations | Memory & Pointers | 7 |
+| Foundations | Recursion | 7 |
+| Foundations | Divide & Conquer | 7 |
 | Arrays & Strings | Arrays | 6 |
 | Stacks & Queues | Stacks | 6 |
 
-The other 83 lessons in the course tree show "This lesson hasn't been built yet." The Practice, Cheatsheets, Challenges and Progress tabs and the language button are placeholders.
+The other 80 lessons in the course tree show "This lesson hasn't been built yet." The Practice, Cheatsheets, Challenges and Progress tabs and the language button are placeholders.
 
 See [PROGRESS.md](PROGRESS.md) for what each lesson contains and what comes next.
 

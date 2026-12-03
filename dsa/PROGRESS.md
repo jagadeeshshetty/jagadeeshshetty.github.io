@@ -11,8 +11,11 @@ Last updated: 2026-12-03
 | 1 | Big-O Notation | [js/lessons/big-o.js](js/lessons/big-o.js) | 7 | Done; transitions measured against the reference |
 | 2 | Arrays | [js/lessons/arrays.js](js/lessons/arrays.js) | 6 | Done; forward transitions measured, backward ones extrapolated |
 | 3 | Stacks | [js/lessons/stacks.js](js/lessons/stacks.js) | 6 | Done; forward transitions measured, backward ones extrapolated |
+| 4 | Memory & Pointers | [js/lessons/memory.js](js/lessons/memory.js) | 7 | Done; forward transitions measured, backward ones extrapolated |
+| 5 | Recursion | [js/lessons/recursion.js](js/lessons/recursion.js) | 7 | Done; forward transitions measured, backward ones extrapolated |
+| 6 | Divide & Conquer | [js/lessons/divide-and-conquer.js](js/lessons/divide-and-conquer.js) | 7 | Done; forward transitions measured, backward ones extrapolated |
 
-The other 83 lessons in [js/course.js](js/course.js) are listed in the tree but not built.
+The Foundations chapter is complete. The other 80 lessons in [js/course.js](js/course.js) are listed in the tree but not built.
 
 ## Shared foundation (built once, reused by every lesson)
 
@@ -20,20 +23,21 @@ The other 83 lessons in [js/course.js](js/course.js) are listed in the tree but 
 - Hash routing `#/<lesson-id>/<step>`; the course tree with search, "soon" rows and a progress meter; the chapter "stairs" badge.
 - Step rail, step card (chip, title, body, note), Back and "Next: \<label>" buttons; Next on the last step goes to the next built lesson.
 - Pseudocode panel with highlighted lines per step (`focus: [from, to]`).
-- Optional side card per lesson (`side: { kind, title }` + per-step `facts`).
+- Optional side card per lesson (`side: { kind, title }` + per-step `facts`). A row's `v` may be an array (one chip each); `muted: 'text'` shows a quiet placeholder chip instead.
+- Pseudocode tokens: `<kw>`, `<op>`, and `<cm>` for trailing comments.
 - Light/dark theme via tokens; ←/→ to step; ⌘K to search.
 
 **Isometric kit ([js/iso.js](js/iso.js), `window.Iso`)**
 - Projection `P(a, b, z)`, grid `CELL` = 27.5, `outline`/`rect` geometry.
-- Shapes: `slab` (platforms/strips), `slabShadow`, `plate` (inset cells), `block` (value cubes) and `blockShadow`, `faceText` (text painted on a face), `tag` (pill label with leader, directions left/up/down/upleft/upright).
+- Shapes: `slab` (platforms/strips), `slabShadow`, `plate` (inset cells), `block` (value cubes) and `blockShadow`, `faceText` (text painted on a face), `tag` (pill label with leader, directions left/up/down/upleft/upright), `pill` (leaderless coral label: results, finishing numbers).
 - `EASE`: linear, inQuad, outCubic, inOutQuad, inOutCubic, backOut.
 
 **Stage engine (`Iso.Stage`)**: keyed diff between steps. See the spec comment above `stateAt` in iso.js.
 - Enters (new keys only): `drop`, `hover` (hang above, drop on cue), `pop`, `grow`, `fade`, `slide`.
-- Kept keys: `move` (slide or arc hop with squash), `lift` + bob, `unlift`, `ride` (vertical keyframes), `waves`, `pulses`, `shocks`, `blink`, `morph` (redraw from parameters).
-- `clsAt` / `swapAt` defer a class or drawing change until the cause arrives; `cls0` gives a new node its first class.
-- Exits: `rise` or `fade`, per key, through `play(actors, { exits })`.
-- Camera: fits the scene; `cam: { at, dur }` times the zoom.
+- Kept keys: `move` (slide or arc hop with squash), `lift` + bob (`bob: false` holds still), `unlift`, `ride` (vertical keyframes), `waves`, `pulses`, `shocks`, `shake` (sideways judder), `blink`, `morph` (redraw from parameters; `draw(e, t)` also gets raw ms, so it can drive a whole path), `leave` (shrink out within the step).
+- `clsAt` / `swapAt` defer a class or drawing change until the cause arrives; `cls0` gives a new node its first class; `clsSteps` runs a timed sequence of classes.
+- Exits: `rise`, `fade` or `pop` (reverse pop), per key, through `play(actors, { exits })`. `pow`/`fpow` shape a rise (Recursion's returning frame: p³ climb, 1 − p² fade). A node that is already hidden is removed at once.
+- Camera: fits the scene, never closer than 2 px per unit; `cam: { at, dur }` times the zoom.
 - Handles interruption (a click mid-animation), resize and reduced motion.
 
 ## Lesson log
@@ -69,6 +73,33 @@ The other 83 lessons in [js/course.js](js/course.js) are listed in the tree but 
   - **Rebuild a pile:** old blocks rise out from the top, then each frame grows in the inbox and hops on, one every 930 ms.
   - **Ops table:** the active row is highlighted by class (CSS .3 s).
 
+### 4. Memory & Pointers (`memory`)
+- **Scene:** the Arrays strip with addresses 100–106 on its edge. Slots: x at 102 (value block, keyed `'v' + value`), p at 105 and q at 100 (blush-topped pointer blocks with a socket, keyed `name + value`). Name tags hang below the strip; ink arrows run from a pointer's socket to x's top.
+- **State:** `{ x, p, q, read, say }`. Steps: empty → x ← 42 → p ← &x → read through p → write 7 through p → q ← p → p ← null.
+- **Patterns introduced:**
+  - **Growing pointer arrow:** fade in at land + 95 ms, and `morph` the length from 0 over 530 ms (outCubic). Tip stops 15 short; head 10.5 × 9.6.
+  - **Follow the pointer:** a coral dot pops on the pointer's socket, slides straight (no arc) to the tip, then the target lifts without bobbing and the arrow bends up with it (`morph` of the tip height).
+  - **Replace in place:** the old block rises out (74 units, 500 ms) while the new one hangs above (`hover`, 345 ms) and drops at 1035 ms.
+  - **Label by slot:** name tags pop as their block lands; they stay when only the value changes.
+
+### 5. Recursion (`recursion`)
+- **Scene:** the Stacks platform and guide (`Lessons.stacks.parts`), labelled CALL STACK, with a 158-high guide and a "room for 4 calls" tag. Frames are 80 × 30 blocks, 38 apart, keyed `'frame-' + k`; each has a note keyed by its text, so a changed note pops out and a new one pops in.
+- **State:** `{ frames, top, ret, found, solo }`. Steps: fact(4) → calls pile to fact(2) → base case fact(1) → three returns (1, 2, 6 handed down) → without a base case, six frames overflow.
+- **Patterns introduced:**
+  - **Push calls:** frames drop 150 units, 260 ms apart (275 after a result clears); the old top's note goes quiet at 25 ms.
+  - **Return:** the top frame rises out steeply (`pow: 3, fpow: 2`); a coral pill with the value pops at its middle, slides onto the frame below, and shrinks out (`leave`) as that frame lights up with a shock (A .1) and its note swaps.
+  - **Overflow:** frames past the guide shake (A 4.5, 170 ms period, 520 ms) 157 ms after the last lands, then the "stack overflow" note pops.
+  - **Side card with lists:** "Waiting" shows a chip per waiting call, or a muted "nobody".
+
+### 6. Divide & Conquer (`divide-and-conquer`)
+- **Scene:** a binary tree of 36 × 30 cubes on the floor (8 → 4, 4 → 2 × 4 → 1 × 8), stored heap-style: node i's children are 2i+1 along +b and 2i+2 along +a. Child offsets depend on how deep the tree is (192.5 for one level; 220, 110, 68.75 for three). Edges are floor lines between cube bottoms, keyed `'edge-p' + i`.
+- **State:** `{ depth, look, say }` where look is split, leaves, marks, levels or branch.
+- **Patterns introduced:**
+  - **Spread then grow:** when the tree deepens, kept cubes slide apart (600 ms, 700 ms long) and their edges `morph` along; new cubes drop in heap order 150 ms apart (240 ms when only two), each edge fading in 170 ms after its cube starts falling.
+  - **Tree walk:** one `morph` drives the runner along a precomputed post-order route (125 ms arc hops, 60 ms pause per finished piece); each piece lights up 300 ms before it finishes (`clsSteps`) and gets a numbered `pill`; the runner `leave`s at the root.
+  - **Level by level:** each depth hops (8 units, 280 ms) 400 ms after the one above, and its "depth k" tag pops.
+  - **One branch:** the path gets `is-active`; everything else, edges included, goes `is-out`.
+
 ## Decisions
 
 - The brand is **Easy DSA**, tagline "Visualize the DSA". Lesson text is paraphrased, never copied.
@@ -82,16 +113,21 @@ The other 83 lessons in [js/course.js](js/course.js) are listed in the tree but 
 
 ## Known gaps
 
-- Backward transitions in Arrays and Stacks were never measured on the reference; they follow the forward rules in reverse.
+- Backward transitions in Arrays, Stacks, Memory, Recursion and Divide & Conquer were never measured on the reference; they follow the forward rules in reverse.
+- Memory: the new value in "write through it" keeps the plain `block` class while it hangs, where the reference briefly marks it lifted.
+- Divide & Conquer: the reference stalled for about 450 ms at the start of the 4 → 5 transition while being recorded, so the level waves (200 ms + 400 ms per level) are an estimate. Runner hop and pause lengths are fitted to the finishing times (±50 ms), since the frame log was coarse.
+- The reference's right-hand "depth" tags (`level-k-r`) aren't drawn; they never showed at desktop width.
 - Deep links (e.g. `#/arrays/3`) build the scene fresh and then play that step's action; not compared with the reference.
 - Tag widths differ by a few pixels because Inter isn't bundled.
 
 ## Next up
 
-The next lesson isn't chosen yet. Likely candidates that reuse what exists:
+Foundations is done. The next lesson isn't chosen yet. Likely candidates that reuse what exists:
 - **Dynamic Arrays:** the Arrays strip plus "copy into a bigger array" (move + enter on a second strip).
 - **Queues:** the Stacks trays and hops, with the exit at the other end (FIFO).
 - **Two Pointers:** the Arrays strip with two reader markers.
+- **Linked Lists:** Memory's pointer blocks, sockets and growing arrows, with nodes instead of cells.
+- **Merge Sort / Binary Search:** the Divide & Conquer tree, its walk and the one-branch look.
 
 ## How to add a lesson (checklist)
 

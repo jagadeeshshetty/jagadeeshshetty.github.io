@@ -85,7 +85,7 @@
   }
 
   /* ---------- Lesson ---------- */
-  const codeHtml = (html) => html.replace(/<(\/?)(kw|op)>/g, (_, c, t) => (c ? '</span>' : `<span class="tok-${t}">`));
+  const codeHtml = (html) => html.replace(/<(\/?)(kw|op|cm)>/g, (_, c, t) => (c ? '</span>' : `<span class="tok-${t}">`));
   const noteHtml = (n) => n ? `<div class="note"><span class="note__icon">${icon(ICONS[n.icon] || ICONS.bulb)}</span><div><span class="eyebrow">${n.label}</span><p>${n.text}</p></div></div>` : '';
 
   function nextBuilt(l) {
@@ -166,11 +166,11 @@
     // Side card
     if (L.side && s.facts) {
       $('side-rows').innerHTML = s.facts.rows.map((r, k) => {
-        const changed = lastFacts && lastFacts[k] !== r.v;
-        return `<div class="${r.active ? 'is-active' : ''}${changed ? ' is-changed' : ''}"><dt>${Iso.esc(r.k)}${r.small ? `<small>${Iso.esc(r.small)}</small>` : ''}</dt><dd><span class="chip">${Iso.esc(r.v)}</span></dd></div>`;
+        const changed = lastFacts && lastFacts[k] !== String(r.v);
+        return `<div class="${r.active ? 'is-active' : ''}${changed ? ' is-changed' : ''}"><dt>${Iso.esc(r.k)}${r.small ? `<small>${Iso.esc(r.small)}</small>` : ''}</dt><dd>${r.muted ? `<span class="chip chip--muted">${Iso.esc(r.muted)}</span>` : [].concat(r.v).map((v) => `<span class="chip">${Iso.esc(v)}</span>`).join('')}</dd></div>`;
       }).join('');
       $('side-note').textContent = s.facts.note || '';
-      lastFacts = s.facts.rows.map((r) => r.v);
+      lastFacts = s.facts.rows.map((r) => String(r.v));
     }
 
     // Buttons
