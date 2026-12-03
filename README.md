@@ -8,17 +8,18 @@ Live site: <https://jagadeeshshetty.github.io/>
 
 ## Features
 
-- Responsive skeuomorphic paper interface
-- Realistic teak tabletop background
-- Paper grain, notebook rules, layered sheets, and tactile project cards
+- Liquid glass interface: frosted translucent panels over a colour-mesh backdrop
+- Dark theme by default, with a remembered light/dark switch
+- Solid fallbacks for browsers without blur and for reduced transparency
 - Localized live date and time
 - Fast blur transition when opening projects
 - Keyboard-friendly links and visible focus styles
 - Reduced-motion support
-- Responsive two-column and single-column layouts
+- Featured Easy DSA card above an auto-fitting project grid
 
 ## Projects
 
+- Easy DSA: visualize data structures and algorithms
 - JavaScript notes and experiments
 - Tech comic gallery
 - Software QA resources
@@ -74,6 +75,14 @@ This project follows semantic versioning from Version 1 onward:
 - Patch: fixes, content updates, accessibility improvements, and visual refinements
 
 ## Changelog
+
+### Unreleased
+
+#### Changed
+
+- Redesigned the homepage in a liquid glass style: blurred translucent panels with specular rims over a CSS colour-mesh backdrop, system typography, and light/dark themes with a switch
+- Moved the portrait beside the name, added a clock pill, and featured Easy DSA as a full-width card
+- Removed the teak and paper styling; `assets/images/teak-table-texture.jpg` is no longer used by the homepage
 
 ### 1.0.0 — 2026-06-28
 

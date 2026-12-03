@@ -1,6 +1,6 @@
 # Project Context for Agents
 
-Last updated: 2026-06-28  
+Last updated: 2026-12-03  
 Current release: **Version 1.0.0**
 
 ## Purpose
@@ -23,26 +23,31 @@ Read this file before changing the project. It records the current architecture,
 The homepage is implemented by:
 
 - `index.html` — semantic page structure and project links.
-- `style.css` — responsive paper interface, teak tabletop background, cards, accessibility states, and navigation transition.
-- `script.js` — localized date/time and project-link transition.
-- `image-2.jpeg` — portrait used in the header.
-- `assets/images/teak-table-texture.jpg` — generated, optimized teak background texture.
+- `style.css` — liquid glass surfaces, colour-mesh backdrop, light/dark tokens, cards, accessibility states, and navigation transition.
+- `script.js` — localized date/time, project-link transition, back/forward-cache reset, and the theme switch.
+- `image-2.jpeg` — portrait in the masthead, shown as a contact-poster card (`span.portrait`, 4:5, rounded). The photo has a plain white backdrop, so `::before` multiplies a colour wash over it (tinting the white to pastel), `::after` adds a top sheen and a dark foot fade, and `.portrait__chip` ("QA · Web · Art") is a frosted caption on the fade. In dark mode the photo is dimmed with a filter; the overlays carry `z-index` so they stay above it.
+- `assets/images/teak-table-texture.jpg` — teak texture from the earlier paper design; no longer used by the homepage.
 
 ### Design direction
 
-The site deliberately uses a skeuomorphic desk-and-paper design rather than the older macOS window style:
+The site uses an Apple-style liquid glass design (it replaced the earlier paper-on-teak look in Dec 2026):
 
-- A realistic teak tabletop surrounds a warm paper sheet.
-- The sheet uses notebook rules, layered paper edges, subtle grain, and serif typography.
-- Project links resemble individual paper cards.
-- Desktop uses a two-column project grid. At `680px` and below it becomes one column and reduces decorative layers.
-- At `440px` and below headings and footer content stack vertically.
+- The backdrop is four soft radial colour blobs on `body` (CSS only, no image). Glass needs colour behind it to read as glass.
+- One shared glass surface (`.paper`, `.dateline`, `.intro-links a`, `.project-card`): translucent fill, `backdrop-filter: blur() saturate()`, a bright inset top rim and a soft shadow. `.paper::before` adds a top-left sheen. All values are tokens in `:root`.
+- Light and dark themes swap tokens only: dark values live under `:root[data-theme="dark"]`. Dark is the default: `<html data-theme="dark">` is in the markup and the system setting is ignored. An inline script in `<head>` applies a saved `localStorage["home-theme"]` before first paint (its own key: Easy DSA uses `theme` on the same origin and defaults to light; other sub-projects have no theme), so there is no flash. The sun/moon button (`#theme-toggle`, beside the clock) flips and saves the choice. `script.js` also updates `meta[name="theme-color"]` and the button's `aria-label`. Without JavaScript the page shows the dark theme. `@supports not (backdrop-filter)` and `prefers-reduced-transparency` swap the glass fill for solid colours.
+- System font stack (SF Pro on Apple devices); the name is solid `--ink` for legibility.
+- Project cards use the more opaque `--card` fill (not `--glass`) so they stand out from the sheet.
+- A mono pill (label + live clock) tops the sheet; below it the masthead pairs the portrait card with the name, intro and pill-shaped profile links.
+- Easy DSA (`li.project-featured`) spans the full row with a tinted glass fill and a "Featured" pill badge (`.stamp`).
+- The class name `.paper` is kept from the earlier design to avoid churning the HTML and script.
+- The project grid is compact: `auto-fill` columns (min 15rem) give 3×2 on desktop, then 2 and 1 as space shrinks, no breakpoint needed. Cards show only a title and one line; there is no numbering. At `680px` and below padding and corner radii shrink.
+- At `440px` and below the masthead, headings and footer stack vertically, the dateline label hides, and the featured card makes room above its title for the badge.
 
-Preserve the tactile paper aesthetic unless the user explicitly requests a redesign. Keep textures subtle enough that text remains readable.
+Preserve the liquid glass aesthetic unless the user explicitly requests a redesign. Keep text contrast readable over the glass in both themes, and reuse the shared glass surface rather than writing new glass rules.
 
 ### Navigation interaction
 
-Clicking a `.project-card` applies `body.is-leaving`. The paper quickly blurs, fades, and slightly scales for 160 ms, then JavaScript navigates after 170 ms.
+Clicking a `.project-card` applies `body.is-leaving`. The glass sheet quickly blurs, fades, and slightly scales for 160 ms, then JavaScript navigates after 170 ms.
 
 Important behavior:
 
@@ -50,12 +55,14 @@ Important behavior:
 - Non-primary clicks are not intercepted.
 - Users who prefer reduced motion navigate without the transition.
 - `isNavigating` prevents duplicate activation.
+- A `pageshow` listener removes `is-leaving` and resets `isNavigating`. Without it, Back restores the page from the back/forward cache still blurred and unclickable.
 - Keep the transition short. Earlier full-page zoom and 3D page-turn experiments caused visible stuttering because large textured surfaces were being scaled.
 
 ## Homepage destinations
 
 | Card | Destination | Purpose |
 | --- | --- | --- |
+| Easy DSA (featured) | `dsa/` | Animated data structures and algorithms course |
 | JavaScript | `js/` | JavaScript notes and browser experiments |
 | Tech comics | `tcomic/` | Coding-related comic image collection |
 | Software QA | `qa/README.html` | Testing notes and resources |

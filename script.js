@@ -31,3 +31,28 @@ projectLinks.forEach((link) => {
         window.setTimeout(() => window.location.assign(link.href), 170);
     });
 });
+
+// Back/forward cache restores the page mid-transition; undo it so the page is usable again.
+window.addEventListener("pageshow", () => {
+    isNavigating = false;
+    document.body.classList.remove("is-leaving");
+});
+
+// Theme switch: the inline script in <head> sets the starting theme; this flips and saves it.
+const root = document.documentElement;
+const themeToggle = document.querySelector("#theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+    root.dataset.theme = theme;
+    themeMeta.content = theme === "dark" ? "#0b0d14" : "#eef1f7";
+    themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+}
+
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("home-theme", next); } catch (e) {}
+});
