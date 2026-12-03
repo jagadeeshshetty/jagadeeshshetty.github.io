@@ -1,33 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Jagadeesh Shetty's portfolio of JavaScript experiments, software QA notes, artwork, and small web projects.">
-    <meta name="theme-color" content="#e7deca">
+    <meta name="theme-color" content="#0b0d14">
     <title>Jagadeesh Shetty — Projects and Experiments</title>
-    <link rel="stylesheet" href="style.css?v=20260628-12">
-    <script src="script.js?v=20260628-12" defer></script>
+    <script>
+        // Dark is the default (set on <html>); apply a saved choice before first paint.
+        try {
+            const saved = localStorage.getItem("home-theme");
+            if (saved) document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="style.css?v=20261203-13">
+    <script src="script.js?v=20261203-13" defer></script>
 </head>
 
 <body>
     <main class="paper" aria-labelledby="page-title">
         <div class="paper-content">
-            <header class="page-header">
-                <img class="avatar" src="./image-2.jpeg" alt="Portrait of Jagadeesha C" width="722" height="963">
-                <time class="date-time" id="date-time" aria-live="off"></time>
-            </header>
+            <p class="dateline">
+                <span>Portfolio</span>
+                <span class="dateline__end">
+                    <time class="date-time" id="date-time" aria-live="off"></time>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+                        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+                    </button>
+                </span>
+            </p>
 
-            <section class="intro">
-                <p class="eyebrow">Hello, I’m</p>
-                <h1 id="page-title">Jagadeesha C</h1>
-                <p class="lede">A collection of web experiments, software testing notes, creative work, and things I’ve learned by building.</p>
-                <div class="intro-links" aria-label="Profile links">
-                    <a href="./profile/">Résumé</a>
-                    <a href="https://github.com/jagadeeshshetty">GitHub</a>
-                    <a href="https://www.linkedin.com/in/jagadeesh-c-2a3a9423/">LinkedIn</a>
+            <header class="masthead">
+                <span class="portrait">
+                    <img class="avatar" src="./image-2.jpeg" alt="Portrait of Jagadeesha C" width="722" height="963">
+                    <span class="portrait__chip">QA · Web · Art</span>
+                </span>
+                <div class="intro">
+                    <p class="eyebrow">Hello, I’m</p>
+                    <h1 id="page-title">Jagadeesha C</h1>
+                    <p class="lede">A collection of web experiments, software testing notes, creative work, and things I’ve learned by building.</p>
+                    <nav class="intro-links" aria-label="Profile links">
+                        <a href="./profile/">Résumé</a>
+                        <a href="https://github.com/jagadeeshshetty">GitHub</a>
+                        <a href="https://www.linkedin.com/in/jagadeesh-c-2a3a9423/">LinkedIn</a>
+                    </nav>
                 </div>
-            </section>
+            </header>
 
             <section aria-labelledby="projects-title">
                 <div class="section-heading">
@@ -36,53 +55,47 @@
                 </div>
 
                 <ul class="project-grid">
-                    <li>
+                    <li class="project-featured">
                         <a class="project-card" href="./dsa/">
-                            <span class="project-number">01</span>
-                            <strong>D S A</strong>
-                            <span>Visualize data structures and algorithms</span>
+                            <strong>Easy DSA</strong>
+                            <span class="project-desc">Visualize the DSA: step through data structures and algorithms as animated isometric scenes.</span>
+                            <span class="stamp" aria-hidden="true">Featured</span>
                         </a>
                     </li>
                     <li>
                         <a class="project-card" href="./js/">
-                            <span class="project-number">02</span>
                             <strong>JavaScript</strong>
-                            <span>Notes and browser experiments</span>
+                            <span class="project-desc">Notes and browser experiments</span>
                         </a>
                     </li>
                     <li>
                         <a class="project-card" href="./tcomic/">
-                            <span class="project-number">03</span>
                             <strong>Tech comics</strong>
-                            <span>A visual collection about coding</span>
+                            <span class="project-desc">A visual collection about coding</span>
                         </a>
                     </li>
                     <li>
                         <a class="project-card" href="./qa/README.html">
-                            <span class="project-number">04</span>
                             <strong>Software QA</strong>
-                            <span>Testing resources and references</span>
+                            <span class="project-desc">Testing resources and references</span>
                         </a>
                     </li>
                     <li>
                         <a class="project-card" href="./test/login/">
-                            <span class="project-number">05</span>
                             <strong>Login UI</strong>
-                            <span>An animated interface study</span>
+                            <span class="project-desc">An animated interface study</span>
                         </a>
                     </li>
                     <li>
                         <a class="project-card" href="./time/">
-                            <span class="project-number">06</span>
                             <strong>Date and time</strong>
-                            <span>A compact live-clock experiment</span>
+                            <span class="project-desc">A compact live-clock experiment</span>
                         </a>
                     </li>
                     <li>
                         <a class="project-card" href="./painting/">
-                            <span class="project-number">07</span>
                             <strong>Paintings</strong>
-                            <span>Personal artwork and studies</span>
+                            <span class="project-desc">Personal artwork and studies</span>
                         </a>
                     </li>
                 </ul>

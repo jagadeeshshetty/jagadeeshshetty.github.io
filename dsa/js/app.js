@@ -229,7 +229,7 @@
   themeBtn.addEventListener('click', () => {
     const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
-    localStorage.setItem('theme', t);
+    localStorage.setItem('dsa-theme', t);
     paintTheme();
   });
   paintTheme();

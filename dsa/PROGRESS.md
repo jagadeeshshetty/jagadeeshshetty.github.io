@@ -72,6 +72,7 @@ The other 83 lessons in [js/course.js](js/course.js) are listed in the tree but 
 ## Decisions
 
 - The brand is **Easy DSA**, tagline "Visualize the DSA". Lesson text is paraphrased, never copied.
+- Light is the default theme. The moon button saves the choice under `localStorage["dsa-theme"]`, its own key because the home page shares the origin (it uses `home-theme`).
 - Local only: not published or deployed.
 - Fonts are not bundled. Ask before downloading Inter or JetBrains Mono.
 - Practice, Cheatsheets, Challenges, Progress and the EN button are placeholders.
