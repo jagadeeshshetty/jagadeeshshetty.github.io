@@ -4,9 +4,9 @@
  * World units: a runs right-down, b runs left-down, z runs up. One grid cell is 27.5 units.
  * Projection is a 25° dimetric view: screen = ((a - b)·cos25, (a + b)·sin25 - z).
  *
- * Shape helpers return SVG strings in absolute scene coordinates. Stage.play() takes a list of
- * actors ({ id, cls, svg, shadow, bottom, anchor, enter, shocks, ride }) and runs the build-in:
- * gravity drops with a landing squash, tag pops, fades and slides.
+ * Shape helpers return SVG strings in absolute scene coordinates. Stage.play() takes a step's
+ * actors ({ key, cls, svg, shadow, bottom, anchor, enter, move, lift, … }) and diffs them by key
+ * against what is on stage: new keys enter, kept keys animate only what changed, missing keys exit.
  */
 (function () {
   const DEG = Math.PI / 180;

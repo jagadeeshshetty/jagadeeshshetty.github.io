@@ -99,7 +99,7 @@
     curStep = -1;
     const L = Lessons[l.id], ch = Course[l.chapter];
     $('lesson-title').textContent = l.name;
-    document.title = `${l.name} · Algo Studio`;
+    document.title = `${l.name} · Easy DSA`;
     $('trail-num').textContent = ch.num;
     $('trail-chapter').textContent = ch.title;
     $('trail-lesson').textContent = `Lesson ${l.index + 1} of ${ch.lessons.length}`;
