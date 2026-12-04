@@ -19,7 +19,7 @@ halve(x):
 count_ones(x):
     count ← 0
     while x is not 0:
-        x ← x AND (x − 1)    // drops the lowest 1
+        x ← x AND (x − 1)     // drops the lowest 1
         count ← count + 1
     return count
 
@@ -28,13 +28,13 @@ is_power_of_two(x):
 `,
     steps: [
       {
-        label: 'Each place is worth double', chip: 'Recap',
-        body: ['This is 5: the 4 bit and the 1 bit. Every place in the row is worth twice the place to its right.', 'So sliding the bits along the row does arithmetic. The row behind is spare for now.'],
+        label: 'Every place is worth double', chip: 'Recap',
+        body: ['This is 5: the 4 bit and the 1 bit. Each place in the row is worth twice the place to its right.', 'So moving the bits along the row does arithmetic. The row behind is spare for now.'],
         state: { key: 't1', row: front({ 4: 'hi', 1: 'lo' }), piles: behind(), say: { over: 5, text: '4 + 1 = 5' } }, facts: facts(5, '–', 5),
       },
       {
         label: 'Shift left to double', chip: 'Shift',
-        body: ['<strong>x &lt;&lt; 1</strong> slides every bit one place left. Each lands on a place worth twice as much, so the whole number doubles: 10.', 'Shifting by k places multiplies by 2<sup>k</sup>.'],
+        body: ['<strong>x &lt;&lt; 1</strong> slides every bit one place to the left. Each lands on a place worth twice as much, so the whole number doubles: 10.', 'Shifting k places multiplies by 2<sup>k</sup>.'],
         lines: [1, 2], state: { key: 't2', after: 't1', row: front({ 8: 'hi', 2: 'lo' }), piles: behind(), script: [[{ shift: 'hi' }, { shift: 'lo' }]], say: { over: 4, text: '8 + 2 = 10' } }, facts: facts(5, 'x << 1', 10),
       },
       {
@@ -44,23 +44,23 @@ is_power_of_two(x):
       },
       {
         label: 'What falls off the end', chip: 'Shift',
-        body: ['Shift right once more. The 1 bit has nowhere to go, so it’s dropped. 5 becomes 2: halved, with the remainder thrown away.', 'That last bit tells you whether a number is odd. <strong>x AND 1</strong> reads it, and it’s the fastest odd-or-even test there is.'],
+        body: ['Shift right once more. The 1 bit has nowhere to go, and is dropped. 5 becomes 2: halved, with the remainder thrown away.', 'That last bit says whether a number is odd. <strong>x AND 1</strong> reads it, and is the quickest odd-or-even test there is.'],
         lines: [4, 5], state: { key: 't4', after: 't3', row: front({ 2: 'hi' }), piles: behind(), script: [{ shift: 'hi' }], say: { over: 6, text: '5 ÷ 2 = 2' } }, facts: facts(5, 'x >> 1', 2, 'The remainder, 1, is lost.'),
       },
       {
         label: 'One less than a number', chip: 'Trick',
-        body: ['A new number: 12, which is 8 + 4. Behind it stands 12 − 1 = 11.', 'Subtracting 1 always does the same thing to the bits. The lowest 1 switches off, and every 0 below it switches on. Everything above stays as it was.'],
+        body: ['A new number: 12, which is 8 + 4. Behind it stands 12 − 1 = 11.', 'Subtracting 1 always does the same thing to the bits. The lowest 1 goes off, and every 0 below it comes on. Everything above stays as it was.'],
         state: { key: 't5', row: front({ 8: 'eight', 4: 'four' }), piles: behind(8, 2, 1), lit: ['four', 'm2', 'm1'], say: { over: 5, text: 'the lowest 1' } }, facts: facts(12, 'x − 1', 11),
       },
       {
-        label: 'AND them and the lowest 1 vanishes', chip: 'Trick',
-        body: ['Now <strong>x AND (x − 1)</strong>. Above the lowest 1 the two rows match, so those bits survive. From the lowest 1 down, they never both have a block.', 'Exactly one bit disappears: 12 becomes 8.'],
+        label: 'AND them, and the lowest 1 is gone', chip: 'Trick',
+        body: ['Now <strong>x AND (x − 1)</strong>. Above the lowest 1 the two rows match, so those bits survive. From the lowest 1 down they never both have a block.', 'Exactly one bit disappears: 12 becomes 8.'],
         lines: [10], state: { key: 't6', row: front({ 8: 'eight' }), piles: behind(8, 2, 1), found: ['eight', 'm8'], say: { over: 4, text: '12 AND 11 = 8' } }, facts: facts(12, 'x AND (x − 1)', 8),
       },
       {
-        label: 'Two things that buys you', chip: 'Result',
-        body: ['To count the 1s in a number, keep knocking off the lowest until nothing’s left. The loop runs once per 1, not once per bit.', 'A power of two has exactly one bit on. So x is a power of two when knocking that bit off leaves 0, as it would here.'],
-        note: { label: 'Worth knowing', text: 'Compilers already turn × 2 and ÷ 2 into shifts. Write the arithmetic you mean, and save these for when bits are the point.' },
+        label: 'Two things that buys', chip: 'Result',
+        body: ['To count the 1s in a number, keep knocking off the lowest until nothing is left. The loop runs once per 1, not once per bit.', 'A power of two has exactly one bit on. So x is a power of two when knocking that bit off leaves 0, as it would here.'],
+        note: { label: 'Good to know', text: 'Compilers already turn × 2 and ÷ 2 into shifts. Write the arithmetic you mean, and keep these for when bits are the point.' },
         lines: [7, 8, 9, 10, 11, 12, 14, 15], state: { key: 't7', row: front({ 8: 'eight' }), piles: behind() }, facts: facts(8, 'x AND (x − 1)', 0, 'So 8 is a power of two.'),
       },
     ],

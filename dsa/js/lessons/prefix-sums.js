@@ -66,7 +66,7 @@
     return { show: (s, { intro = false } = {}) => sc.set(targets(s, intro)), destroy: sc.destroy };
   }
 
-  const facts = (slow, fast, note) => ({ rows: [{ k: 'Adding them up', v: slow }, { k: 'Using the totals', v: fast, active: fast !== '–' }], note });
+  const facts = (slow, fast, note) => ({ rows: [{ k: 'Adding them up', v: slow }, { k: 'With the totals', v: fast, active: fast !== '–' }], note });
 
   Lessons['prefix-sums'] = {
     scene,
@@ -83,40 +83,40 @@ sum(i, j):
 `,
     steps: [
       {
-        label: 'Summing a stretch', chip: 'Problem',
-        body: ['What do cells 1 through 4 add up to? Go one at a time: 1 + 4 + 1 + 5 = 11.', 'Fine for one question. But for a hundred different stretches you’d be adding the same numbers over and over.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(n) per question: longer stretches mean more adding.' },
+        label: 'Adding up a stretch', chip: 'Problem',
+        body: ['What do cells 1 to 4 add up to? Add them one at a time: 1 + 4 + 1 + 5 = 11.', 'That is fine once. But asked about a hundred different stretches, you would add the same numbers again and again.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(n) for every question: the longer the stretch, the more to add.' },
         state: { query: [1, 4], slow: true, say: '1 + 4 + 1 + 5 = 11' }, facts: facts('1 + 4 + 1 + 5 = 11', '–'),
       },
       {
         label: 'Keep a running total', chip: 'Build',
-        body: ['Do all the adding once, in advance. Walk the row keeping a <strong>running total</strong>, and write it behind each value.', 'Each total is the previous total plus the value in front of it: 3, then 3 + 1 = 4, then 4 + 4 = 8, and on.'],
-        note: { label: 'Read it as', icon: 'bulb', text: '“Everything from the beginning up to this cell.”' },
-        lines: [1, 2, 3, 4], state: { totals: 6 }, facts: facts('–', '–', 'Six additions, made once.'),
+        body: ['Do the adding once, up front. Walk along the row keeping a <strong>running total</strong>, and write it down behind each value.', 'Each total is the one before it plus the value in front of it: 3, then 3 + 1 = 4, then 4 + 4 = 8, and so on.'],
+        note: { label: 'Read it as', icon: 'bulb', text: '“Everything from the start up to here.”' },
+        lines: [1, 2, 3, 4], state: { totals: 6 }, facts: facts('–', '–', 'Six additions, done once.'),
       },
       {
-        label: 'A single subtraction', chip: 'Query',
-        body: ['Same question: cells 1 to 4. Everything up to cell 4 totals 14. Everything <em>before</em> cell 1 totals 3.', 'Subtract one from the other and exactly the stretch is left: 14 − 3 = 11.'],
-        note: { label: 'Notice', icon: 'bulb', text: 'The values weren’t touched. Two totals were enough.' },
+        label: 'One subtraction', chip: 'Query',
+        body: ['Now ask again: cells 1 to 4. Everything up to cell 4 is 14. Everything <em>before</em> cell 1 is 3.', 'Take one from the other and what is left is exactly the stretch: 14 − 3 = 11.'],
+        note: { label: 'Notice', icon: 'bulb', text: 'The values themselves were not touched. Two totals did it.' },
         lines: [6, 8], state: { totals: 6, query: [1, 4], say: '14 − 3 = 11' }, facts: facts('1 + 4 + 1 + 5 = 11', '14 − 3 = 11'),
       },
       {
-        label: 'Any stretch at all', chip: 'Query',
-        body: ['Cells 3 to 5: the total up to cell 5 is 23, and before cell 3 it’s 8.', '23 − 8 = 15, no matter how long the stretch is.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(1) per question.' },
+        label: 'Any stretch', chip: 'Query',
+        body: ['Cells 3 to 5: the total up to cell 5 is 23, and before cell 3 it is 8.', '23 − 8 = 15, however long the stretch is.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(1) for every question.' },
         lines: [6, 8], state: { totals: 6, query: [3, 5], say: '23 − 8 = 15' }, facts: facts('1 + 5 + 9 = 15', '23 − 8 = 15'),
       },
       {
-        label: 'Starting at zero', chip: 'Query',
-        body: ['Cells 0 to 3 begin at the very start, so there’s nothing in front of them to subtract.', 'The answer is simply the total up to cell 3: 9.'],
-        note: { label: 'Watch out', icon: 'warn', text: 'Skip this case and you’d reach for a total before the first one.' },
+        label: 'From the start', chip: 'Query',
+        body: ['Cells 0 to 3 start at the very beginning, so there is nothing before them to take away.', 'The answer is just the total up to cell 3: 9.'],
+        note: { label: 'Watch out', icon: 'warn', text: 'Without this case you would look for a total before the first one.' },
         lines: [6, 7], state: { totals: 6, query: [0, 3], say: 'total[3] = 9' }, facts: facts('3 + 1 + 4 + 1 = 9', '9'),
       },
       {
-        label: 'The trade-off', chip: 'Recap',
-        body: ['One pass builds the totals; after that every question is one subtraction.', 'The price is a second row of memory. And if a value changes, every total after it goes stale and must be rebuilt.'],
-        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Lots of questions about data that doesn’t change: prefix sums. Data that keeps changing: reach for something else.' },
-        state: { totals: 6, recap: true }, facts: facts('–', '–', 'Build: O(n), once. Ask: O(1), each time.'),
+        label: 'What you trade', chip: 'Recap',
+        body: ['One pass to build the totals, then every question is a single subtraction.', 'It costs a second row of memory. And if a value changes, every total after it is wrong and has to be rebuilt.'],
+        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Many questions about data that stays put: prefix sums. Data that keeps changing: something else.' },
+        state: { totals: 6, recap: true }, facts: facts('–', '–', 'Build: O(n), once. Ask: O(1), every time.'),
       },
     ],
   };

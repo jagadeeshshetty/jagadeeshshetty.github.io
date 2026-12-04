@@ -21,7 +21,7 @@
     const { w, d, h, split } = ONE, p = K.prism({ x: 0, y: 0, w, d, h });
     return K.groundShadow({ w, d }) + `<path class="block__face" d="${p.left.d}"/><path class="node__cell" d="${frontCell(split, w, ONE)}"/>${K.sideFace(p.right.d)}` +
       `<path class="block__top" d="${p.top.d}"/><path class="node__cell" d="${K.plate({ x: split, y: 0, z: h, w: w - split, d }).d}"/><path class="s-ink s-hair" d="${seam(split, ONE)}"/>` +
-      `<path class="block__rim" d="${p.top.d}"/>${box(p)}${socketDot({ x: 65.5, y: 26 })}<text class="t-face t-node" transform="${K.onFace.left(P(split / 2, d, h / 2))}">${label}</text>`;
+      `<path class="block__rim" d="${p.top.d}"/>${box(p)}${socketDot({ x: 65.5, y: 26 })}<text class="t-face t-node" transform="${K.onFace.left(P(split / 2, d, h / 2))}">${T(label)}</text>`;
   }
   const LANES2 = {
     next: { socket: { x: 85, y: 38 }, landing: { x: 4, y: 38 }, stand: { x: 13, y: 38 }, nothing: { x: TWO.w + 34, y: 38 } },
@@ -32,7 +32,7 @@
     return K.groundShadow({ w, d }) + `<path class="block__face" d="${p.left.d}"/><path class="node__cell" d="${frontCell(0, cell, TWO)}"/><path class="node__cell" d="${frontCell(w - cell, w, TWO)}"/>${K.sideFace(p.right.d)}` +
       `<path class="block__top" d="${p.top.d}"/><path class="node__cell" d="${K.plate({ x: 0, y: 0, z: h, w: cell, d }).d}"/><path class="node__cell" d="${K.plate({ x: w - cell, y: 0, z: h, w: cell, d }).d}"/>` +
       `<path class="s-ink s-hair" d="${seam(cell, TWO)}"/><path class="s-ink s-hair" d="${seam(w - cell, TWO)}"/><path class="block__rim" d="${p.top.d}"/>${box(p)}` +
-      `${socketDot(LANES2.back.socket)}${socketDot(LANES2.next.socket)}<text class="t-face t-node" transform="${K.onFace.left(P(w / 2, d, h / 2))}">${label}</text>`;
+      `${socketDot(LANES2.back.socket)}${socketDot(LANES2.next.socket)}<text class="t-face t-node" transform="${K.onFace.left(P(w / 2, d, h / 2))}">${T(label)}</text>`;
   }
   const SINGLE = { node: oneNode, w: ONE.w, mid: ONE.split / 2, label: 'LINKED LIST', lanes: { ptr: { socket: { x: 65.5, y: 26 }, landing: { x: 15, y: 26 }, stand: { x: 15, y: 26 }, nothing: { x: ONE.w + 34, y: 26 } } }, lead: 0, view: [0, 0, 793, 426], origin: [160, 96] };
   const DOUBLE = { node: twoNode, w: TWO.w, mid: TWO.w / 2, label: 'DOUBLY LINKED LIST', lanes: { ptr: LANES2.next, bak: LANES2.back }, lead: 41.25, view: [0, 0, 868, 426], origin: [197, 96] };

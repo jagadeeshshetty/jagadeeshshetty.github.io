@@ -11,22 +11,22 @@
     side: { kind: 'facts', title: 'Two words' },
     code: `
 edit_distance(a, b):
-    edits[i][0] ← i, edits[0][j] ← j
+    edits[i][0] ← i,  edits[0][j] ← j
     for each i, and each j:
         if a[i] = b[j]:
             edits[i][j] ← edits[i − 1][j − 1]
         else:
             edits[i][j] ← 1 + the smallest of
-                edits[i − 1][j]        // delete
-                edits[i][j − 1]        // insert
-                edits[i − 1][j − 1]    // replace
+                edits[i − 1][j]         // delete
+                edits[i][j − 1]         // insert
+                edits[i − 1][j − 1]     // replace
     return edits[last i][last j]
 `,
     steps: [
       {
         label: 'How far apart are two words?', chip: 'Problem',
-        body: ['Turn SEA into EAT using three kinds of change: delete a letter, insert a letter, or replace one letter with another. The fewest changes needed is the <strong>edit distance</strong>.', 'The table has a cell for every pair of beginnings. The edges are easy: turning nothing into EAT takes three inserts, and turning SEA into nothing takes three deletes.'],
-        note: { label: 'Where it shows up', text: 'Spell checkers, “did you mean…”, comparing files, matching DNA.' },
+        body: ['Turn SEA into EAT using three kinds of change: delete a letter, insert a letter, or replace one with another. The fewest changes needed is the <strong>edit distance</strong>.', 'The table has a cell for every pair of beginnings. The edges are easy: turning nothing into EAT takes three inserts, and turning SEA into nothing takes three deletes.'],
+        note: { label: 'Where you meet it', text: 'Spell checkers, “did you mean…”, comparing files, matching DNA.' },
         lines: [2], state: { values: upto(0) }, facts: facts(1, '–'),
       },
       {
@@ -41,12 +41,12 @@ edit_distance(a, b):
       },
       {
         label: 'The whole table', chip: 'Fill',
-        body: ['The last cell covers both full words. A and T differ, so it’s 1 plus the smallest of its three neighbours, which is the 1 on its left.', 'SEA becomes EAT in two changes.'],
+        body: ['The last cell covers both whole words. A and T differ, so it is 1 plus the smallest of its three neighbours, which is the 1 to its left.', 'SEA becomes EAT in two changes.'],
         lines: [11], state: { values: upto(3), lit: ['2,2', '2,3', '3,2'], found: ['3,3'], say: { at: '3,3', text: '1 + min(2, 3, 1) = 2' } }, facts: facts(4, 2),
       },
       {
         label: 'Which two changes', chip: 'Trace back',
-        body: ['Walk back from the corner, each time to the cell the answer came from. A step left is an insert, a step up is a delete, and a diagonal step is a match or a replace.', 'Left: insert T. Then two matches, A and E. Then up: delete S. Two changes, and the table has told us which.'],
+        body: ['Walk back from the corner, each time to the cell the answer came from. A step left is an insert, a step up a delete, a diagonal step a match or a replace.', 'Left: insert T. Then two matches, A and E. Then up: delete S. Two changes, and the table has said which.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(n × m) for words of length n and m.' },
         state: { values: upto(3), found: WALK, dim: OTHERS, say: { at: '2,1', text: 'delete S, insert T' } }, facts: facts(4, 2, 'SEA → EA → EAT'),
       },

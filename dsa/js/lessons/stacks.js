@@ -56,12 +56,12 @@
     s += `<circle class="tag__dot" cx="${dx}" cy="${dy}" r="4.3"/>`;
     s += `<g class="ops"><rect class="ops__frame" x="${px}" y="${py}" width="147" height="226" rx="11"/>`;
     s += `<path class="ops__head" d="M${px} ${py + 30}V${py + 11}A11 11 0 0 1 ${px + 11} ${py}H${px + 136}A11 11 0 0 1 ${px + 147} ${py + 11}V${py + 30}Z"/>`;
-    s += `<text class="ops__title" x="${px + 14}" y="${py + 16}">OPERATIONS</text>`;
+    s += `<text class="ops__title" x="${px + 14}" y="${py + 16}">${T('OPERATIONS')}</text>`;
     OPS.forEach((t, i) => {
       const y = py + 44 + i * 35.5;
       s += `<g class="ops__row${i === active ? ' is-active' : ''}"><rect x="${px + 14}" y="${y}" width="119" height="28" rx="6.5"/>` +
         `<svg class="ops__icon" x="${px + 24}" y="${y + 6.5}" width="15" height="15" viewBox="0 0 24 24">${ICONS[i]}</svg>` +
-        `<text x="${px + 52}" y="${y + 14.5}">${esc(t)}</text></g>`;
+        `<text x="${px + 52}" y="${y + 14.5}">${esc(T(t))}</text></g>`;
     });
     s += `<rect class="ops__outline" x="${px}" y="${py}" width="147" height="226" rx="11"/></g>`;
     return s + `<circle class="tag__dot" cx="${px}" cy="${hook}" r="4.3"/>`;
@@ -214,56 +214,56 @@
     build,
     parts: { PLAT, BASE_Z, platInner, guide }, // the platform, reused by Recursion's call stack
     side: null,
-    code: [
-      [0, 'push(x):'],
-      [4, 'put x on top'],
-      [0, ''],
-      [0, 'pop():'],
-      [4, '<kw>if</kw> the stack is empty: <kw>error</kw>'],
-      [4, 'take the top item off'],
-      [4, '<kw>return</kw> it'],
-      [0, ''],
-      [0, 'top():'],
-      [4, '<kw>return</kw> the top item, leave it in place'],
-      [0, ''],
-      [0, 'empty():'],
-      [4, '<kw>return</kw> whether nothing is left'],
-    ],
+    code: `
+push(x):
+    put x on top
+
+pop():
+    if the stack is empty: error
+    take the top item off
+    return it
+
+top():
+    return the top item, leaving it there
+
+empty():
+    return whether nothing is left
+`,
     steps: [
       {
         label: 'What is a stack?', chip: 'Concept', title: 'What is a stack?',
-        body: '<p>A stack is a pile. You can add to the top and take from the top, and nothing else. So the last thing you put on is the first thing you get back: <strong>LIFO</strong>, last in, first out.</p>',
-        note: { label: 'Picture it', icon: 'bulb', text: 'A stack of plates. Nobody pulls one from the middle.' },
+        body: '<p>A stack is a pile. You can add to the top and take from the top, and that is all.</p><p>So the last item you put on is the first one you get back: <strong>LIFO</strong>, last in, first out.</p>',
+        note: { label: 'Picture it', icon: 'bulb', text: 'A pile of plates. Nobody pulls one out from the middle.' },
         state: { stack: [10, 20, 30], inbox: 40 },
       },
       {
         label: 'Push', chip: 'Operation', title: 'Push',
-        body: '<p><code>push(x)</code> places a new item on top. Here 40 leaves the input tray and lands on the pile.</p><p>Nothing underneath has to move, so a push costs the same whether the stack holds three items or three million.</p>',
+        body: '<p><strong>push(x)</strong> puts a new item on top. Here 40 leaves the input tray and lands on the pile.</p><p>Nothing underneath has to move, so a push costs the same whether the stack holds three items or three million.</p>',
         note: { label: 'Cost', icon: 'bolt', text: 'O(1): one step, however tall the stack is.' },
         focus: [1, 2], state: { stack: [10, 20, 30, 40], active: 0 },
       },
       {
         label: 'Top', chip: 'Operation', title: 'Top',
-        body: '<p><code>top()</code> tells you what is on top without taking it off. You will also see it called <strong>peek</strong>.</p><p>Afterwards the stack is exactly as it was.</p>',
+        body: '<p><strong>top()</strong> tells you what is on top without taking it off. You will also see it called <em>peek</em>.</p><p>The stack is exactly as it was afterwards.</p>',
         note: { label: 'Cost', icon: 'bolt', text: 'O(1): the top is always in the same place.' },
         focus: [9, 10], state: { stack: [10, 20, 30, 40], active: 2, peek: true },
       },
       {
         label: 'Pop', chip: 'Operation', title: 'Pop',
-        body: '<p><code>pop()</code> takes the top item off and hands it back. It is the only way to get anything out of a stack.</p><p>40 went in last, so it comes out first.</p>',
+        body: '<p><strong>pop()</strong> removes the top item and hands it back. It is the only way to take anything out of a stack.</p><p>40 was the last block in, so it is the first one out.</p>',
         note: { label: 'Watch out', icon: 'warn', text: 'Popping an empty stack is an error. Check empty() first.' },
         focus: [4, 7], state: { stack: [10, 20, 30], outbox: [40], active: 1, popped: 40 },
       },
       {
         label: 'Last in, first out', chip: 'Idea', title: 'Last in, first out',
-        body: '<p>Pop again and out comes 30. The blocks went in as 10, 20, 30, 40 and are leaving as 40, 30, …</p><p>A stack always hands things back in the <strong>reverse</strong> of the order they arrived.</p>',
+        body: '<p>Pop again and 30 comes out. The blocks went in as 10, 20, 30, 40 and they are leaving as 40, 30, …</p><p>A stack always gives things back in the reverse of the order they arrived.</p>',
         note: { label: 'Notice', icon: 'bulb', text: 'To reach 10 at the bottom, everything above it has to come off first.' },
         focus: [4, 7], state: { stack: [10, 20], outbox: [40, 30], active: 1, popped: 30 },
       },
       {
         label: 'Where you meet them', chip: 'In practice', title: 'Where you meet them',
-        body: '<p>Whenever a function calls another, the computer pushes a frame onto the <strong>call stack</strong>. When that function returns, its frame is popped and the caller carries on.</p><p>Undo history and the browser’s Back button work the same way.</p>',
-        note: { label: 'By the way', icon: 'bulb', text: 'A “stack overflow” is this stack running out of room, usually from recursion that never stops.' },
+        body: '<p>Each time a function calls another, the computer pushes a frame onto the <strong>call stack</strong>. When the function returns, its frame is popped and the caller carries on.</p><p>Undo history and the browser’s Back button work the same way.</p>',
+        note: { label: 'By the way', icon: 'bulb', text: '“Stack overflow” is this stack running out of room, usually from recursion that never stops.' },
         state: { stack: ['main()', 'load()', 'parse()'], words: true },
       },
     ],

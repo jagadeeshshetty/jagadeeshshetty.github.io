@@ -154,54 +154,54 @@
   Lessons.memory = {
     build,
     side: { kind: 'facts', title: 'Who holds what' },
-    code: [
-      [0, 'x <op>←</op> 42'],
-      [0, 'p <op>←</op> the address of x'],
-      [0, 'read the value at p <cm>// 42</cm>'],
-      [0, 'the value at p <op>←</op> 7 <cm>// x is now 7</cm>'],
-      [0, 'q <op>←</op> p'],
-      [0, 'p <op>←</op> nothing'],
-    ],
+    code: `
+x ← 42
+p ← the address of x
+read the value at p        // 42
+the value at p ← 7         // x is now 7
+q ← p
+p ← nothing
+`,
     steps: [
       {
         label: 'Numbered cells', chip: 'Concept', title: 'Numbered cells',
-        body: '<p>Memory is a long row of cells. Each cell holds one value and has its own number, called its <strong>address</strong>.</p><p>We are looking at seven cells, addresses 100 to 106. A real machine has billions of them.</p>',
-        note: { label: 'Picture it', icon: 'bulb', text: 'Houses along a street: the house number says where, the house holds what.' },
+        body: '<p>A computer’s memory is one long row of cells. Every cell has a number, its <strong>address</strong>, and can hold one value.</p><p>Here are seven of them, at addresses 100 to 106. Real memory has billions.</p>',
+        note: { label: 'Picture it', icon: 'bulb', text: 'A street of houses. The address tells you where; the house holds what.' },
         state: S[0], facts: facts(S[0], null, 'Nothing is stored yet.'),
       },
       {
-        label: 'A named cell', chip: 'Store', title: 'A variable is a named cell',
-        body: '<p><code>x ← 42</code> finds a free cell, writes 42 into it, and records that the name <strong>x</strong> means that cell.</p><p>From now on, whenever you write x, the computer goes to address 102.</p>',
-        note: { label: 'Notice', icon: 'bulb', text: 'Names are for people. The machine only works with addresses.' },
+        label: 'A variable is a named cell', chip: 'Store', title: 'A variable is a named cell',
+        body: '<p>Writing <strong>x ← 42</strong> picks a free cell, puts 42 in it, and remembers that <em>x</em> means that cell.</p><p>You say x; the computer goes to address 102.</p>',
+        note: { label: 'Notice', icon: 'bulb', text: 'The name is for you. The machine only ever uses the address.' },
         focus: [1, 1], state: S[1], facts: facts(S[1], 'x'),
       },
       {
-        label: 'A pointer', chip: 'Point', title: 'A pointer holds an address',
-        body: '<p>A cell holds a number, and an address is just a number. So one cell can hold the address of another cell. That is a <strong>pointer</strong>.</p><p>Here p sits at 105 and holds 102, which means it points at x.</p>',
-        note: { label: 'Read it as', icon: 'bulb', text: '“p knows where x lives”, not “p is 42”.' },
+        label: 'A pointer holds an address', chip: 'Point', title: 'A pointer holds an address',
+        body: '<p>A cell can hold any number, and an address is a number. So a cell can hold the address of another cell.</p><p>That is a <strong>pointer</strong>. Here <em>p</em> lives at 105 and holds 102: it points at x.</p>',
+        note: { label: 'Read it as', icon: 'bulb', text: '“p knows where x is,” not “p is 42.”' },
         focus: [2, 2], state: S[2], facts: facts(S[2], 'p'),
       },
       {
-        label: 'Follow it', chip: 'Read', title: 'Follow the pointer',
-        body: '<p>Using a pointer means following it: read the address it holds, go to that cell, and take what you find.</p><p>Following p takes us to cell 102, where 42 is waiting.</p>',
-        note: { label: 'Cost', icon: 'bolt', text: 'One extra hop. A linked list pays that hop at every node.' },
+        label: 'Follow the pointer', chip: 'Read', title: 'Follow the pointer',
+        body: '<p>To use a pointer you <strong>follow</strong> it: read the address it holds, go to that cell, and take what is there.</p><p>Following p leads to cell 102, which holds 42.</p>',
+        note: { label: 'Cost', icon: 'bolt', text: 'One extra hop. This is the hop a linked list makes for every node.' },
         focus: [3, 3], state: S[3], facts: facts(S[3], 'p'),
       },
       {
         label: 'Write through it', chip: 'Write', title: 'Write through it',
-        body: '<p>You can store through a pointer too. Writing 7 “at p” goes to cell 102 and replaces what is there.</p><p>x was never mentioned, yet x is now 7, because it is the very same cell.</p>',
-        note: { label: 'Watch out', icon: 'warn', text: 'This is how one part of a program changes data that another part believed was its own.' },
+        body: '<p>You can also store through a pointer. Putting 7 “at p” goes to cell 102 and replaces what is there.</p><p>Nobody mentioned x, but x is now 7. It is the same cell.</p>',
+        note: { label: 'Watch out', icon: 'warn', text: 'This is how one part of a program changes data another part thought was its own.' },
         focus: [4, 4], state: S[4], facts: facts(S[4], 'x'),
       },
       {
-        label: 'Two pointers', chip: 'Copy', title: 'Two pointers, one cell',
-        body: '<p>Copying a pointer copies the address, not the thing it points at. After <code>q ← p</code>, q holds 102 as well.</p><p>Both now lead to the same cell, so a change made through either one is seen by both.</p>',
+        label: 'Two pointers, one cell', chip: 'Copy', title: 'Two pointers, one cell',
+        body: '<p>Copying a pointer copies the <em>address</em>, not the thing it points at. <strong>q ← p</strong> gives q the number 102 too.</p><p>Now p and q both lead to the same cell. Change it through either and both see the change.</p>',
         focus: [5, 5], state: S[5], facts: facts(S[5], 'q'),
       },
       {
         label: 'Pointing at nothing', chip: 'Null', title: 'Pointing at nothing',
-        body: '<p>A pointer is allowed to point nowhere. A special value, usually called <strong>null</strong>, stands for “nothing”.</p><p>p is null now. q still points at x, and x has not changed.</p>',
-        note: { label: 'Watch out', icon: 'warn', text: 'Following a null pointer is an error. It is also how a linked list marks its end.' },
+        body: '<p>A pointer does not have to point anywhere. A special value, usually called <strong>null</strong>, means “nothing”.</p><p>p is now null. q still points at x, and x is untouched.</p>',
+        note: { label: 'Watch out', icon: 'warn', text: 'Following a null pointer is an error. It is what ends a linked list.' },
         focus: [6, 6], state: S[6], facts: facts(S[6], 'p'),
       },
     ],

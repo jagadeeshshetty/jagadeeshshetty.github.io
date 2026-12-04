@@ -10,6 +10,7 @@
 <body>
   <div class="app">
     <header class="topbar">
+      <button class="tool-btn tool-btn--icon topbar__menu" type="button" data-menu aria-label="Course contents" data-i18n-aria aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
       <a class="brand" href="#/big-o/1" aria-label="Easy DSA, home">
         <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" class="brand__tile"/>
@@ -21,23 +22,22 @@
 
       <nav class="nav" aria-label="Main">
         <a class="nav__item is-active" href="#/big-o/1">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Learn</span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span data-i18n>Learn</span>
         </a>
-        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg><span>Practice</span></button>
-        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg><span>Cheatsheets</span></button>
-        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/></svg><span>Challenges</span></button>
-        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V11h4v10"/><path d="M10 21V4h4v17"/><path d="M14 21v-7h4v7"/></svg><span>Progress</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg><span data-i18n>Practice</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg><span data-i18n>Cheatsheets</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/></svg><span data-i18n>Challenges</span></button>
+        <button class="nav__item" title="Not built yet"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21V11h4v10"/><path d="M10 21V4h4v17"/><path d="M14 21v-7h4v7"/></svg><span data-i18n>Progress</span></button>
       </nav>
 
       <div class="topbar__tools">
-        <label class="search">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="search" class="search__hint" type="search" placeholder="Search topics, algorithms..." aria-label="Search lessons" autocomplete="off">
+        <button class="search" type="button" data-search aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Search topics and algorithms" data-i18n-aria>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.4-4.4"/></svg>
+          <span class="search__hint" data-i18n>Search topics, algorithms...</span>
           <kbd>⌘K</kbd>
-        </label>
-        <button class="tool-btn tool-btn--lang" title="Only English is available">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>EN
-          <svg class="icon tool-btn__caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button class="tool-btn tool-btn--lang" type="button" data-lang-menu aria-haspopup="dialog" aria-expanded="false" aria-label="Language: English">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3z"/></svg><span id="lang-code">EN</span><svg class="icon tool-btn__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
         </button>
         <button id="theme" class="tool-btn tool-btn--icon" aria-label="Toggle dark mode">
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -49,11 +49,11 @@
       <aside class="sidebar">
         <div class="sidebar__head">
           <svg class="icon sidebar__icon" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
-          <h2>Course</h2><span id="lesson-count"></span>
+          <h2 data-i18n>Course</h2><span id="lesson-count"></span>
         </div>
         <ul id="tree" class="tree"></ul>
         <div class="progress-pill">
-          <strong>Progress</strong>
+          <strong data-i18n>Progress</strong>
           <span class="meter"><span id="meter"></span></span>
           <span id="progress-count" class="progress-pill__count"></span>
         </div>
@@ -75,17 +75,21 @@
           <div class="system-view__stage">
             <svg id="grid" class="stage-grid" aria-hidden="true"></svg>
             <svg id="scene" class="scene" role="img" aria-label="Lesson illustration"></svg>
-            <p id="soon" class="soon" hidden>This lesson hasn’t been built yet.</p>
+            <p id="soon" class="soon" hidden data-i18n>This lesson hasn’t been built yet.</p>
           </div>
         </section>
 
         <section class="panel steps">
           <header class="steps__head">
-            <h2 class="eyebrow">In this lesson</h2>
-            <span class="steps__keys"><kbd>←</kbd><kbd>→</kbd> to step</span>
+            <h2 class="eyebrow" data-i18n>In this lesson</h2>
+            <span class="steps__keys"><kbd>←</kbd><kbd>→</kbd> <span data-i18n>to step</span></span>
             <span id="step-of"></span>
           </header>
-          <div class="steps__track"><ol id="steps" class="steps__rail"></ol></div>
+          <div class="steps__track">
+            <button class="steps__arrow" type="button" data-scroll="-1" aria-label="Show earlier steps" data-i18n-aria hidden disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 18-6-6 6-6"/></svg></button>
+            <ol id="steps" class="steps__rail"></ol>
+            <button class="steps__arrow" type="button" data-scroll="1" aria-label="Show later steps" data-i18n-aria hidden disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          </div>
         </section>
       </main>
 
@@ -93,7 +97,7 @@
         <article class="card step-card">
           <div id="pages" class="step-card__pages"></div>
           <div class="step-card__nav">
-            <button id="back" class="btn"><svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button>
+            <button id="back" class="btn"><svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span data-i18n>Back</span></button>
             <button id="next" class="btn btn--primary"><span></span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
@@ -101,11 +105,11 @@
         <section id="memory" class="card memory" hidden>
           <header class="memory__head">
             <svg class="icon memory__icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
-            <h2 class="card__title">In memory</h2>
+            <h2 class="card__title" data-i18n>In memory</h2>
             <span class="memory__start">head <b id="memory-head"></b></span>
           </header>
           <table>
-            <thead><tr><th>Address</th><th>Value</th><th>Next</th><th>Place in list</th></tr></thead>
+            <thead><tr><th data-i18n>Address</th><th data-i18n>Value</th><th data-i18n>Next</th><th data-i18n>Place in list</th></tr></thead>
             <tbody id="memory-rows"></tbody>
           </table>
         </section>
@@ -113,7 +117,10 @@
         <section class="card code-panel">
           <header class="code-panel__head">
             <svg class="icon code-panel__icon" viewBox="0 0 24 24"><path d="M10 6h11"/><path d="M10 12h11"/><path d="M10 18h11"/><path d="M4 6h1"/><path d="M4 12h1"/><path d="M4 18h1"/></svg>
-            <h2 class="card__title">Pseudocode</h2>
+            <h2 class="card__title" data-i18n>Pseudocode</h2>
+            <div id="code-lang" class="code-lang" role="group" data-i18n-aria aria-label="Pseudocode language" hidden>
+              <button type="button" data-code-lang="en">EN</button><button type="button" data-code-lang="site"></button>
+            </div>
           </header>
           <pre id="code" class="code"></pre>
         </section>
@@ -125,8 +132,12 @@
         </section>
       </section>
     </div>
+    <div class="scrim" data-menu-close></div>
   </div>
+  <div class="finder" hidden></div>
+  <div class="langs" hidden></div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/iso.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/shapes.js"></script>

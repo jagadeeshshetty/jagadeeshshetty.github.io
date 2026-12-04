@@ -79,31 +79,31 @@ best_run(a, k):
     best ← sum
     for each step to the right:
         sum ← sum − the item leaving
-        sum ← sum + the item arriving
+        sum ← sum + the item entering
         if sum > best: best ← sum
     return best
 `,
     steps: [
       {
         label: 'Best run of three', chip: 'Problem',
-        body: ['Seven numbers in a row. Which three <em>side by side</em> have the largest total?', 'You could total every run of three from scratch. But each run shares two numbers with the one before it, so most of that adding is repeated work.'],
-        note: { label: 'Picture it', icon: 'bulb', text: 'A frame three cells wide, sliding along the row.' },
+        body: ['Seven numbers in a row. Which three <em>next to each other</em> add up to the most?', 'You could add up every run of three from scratch. But each run shares two of its numbers with the one before, so most of that adding is repeated.'],
+        note: { label: 'Picture it', icon: 'bulb', text: 'A window three cells wide, sliding along the row.' },
         state: {}, facts: facts([]),
       },
       {
         label: 'The first window', chip: 'Start',
-        body: ['Lay the window over the first three values and add them up the normal way.', '4 + 2 + 7 = 13. It’s the best so far, simply because it’s the only one so far.'],
+        body: ['Put the window over the first three values and add them up, the ordinary way.', '4 + 2 + 7 = 13. That is the best so far, because it is the only one so far.'],
         lines: [2, 3], state: { frames: [{ start: 0, say: '4 + 2 + 7 = 13' }], best: { start: 0, sum: 13 } }, facts: facts([13]),
       },
       {
         label: 'Slide, don’t start over', chip: 'Slide',
-        body: ['Shift the window one cell to the right. One value drops out on the left and one comes in on the right; the two in the middle are already counted.', 'So take the old sum, subtract what left and add what arrived: 13 − 4 + 1 = 10.'],
-        note: { label: 'Notice', icon: 'bulb', text: 'Two operations per slide, however wide the window is.' },
+        body: ['Move the window one cell right. One value leaves on the left and one enters on the right; the two in the middle were already counted.', 'So take the old sum, subtract what left and add what came in: 13 − 4 + 1 = 10.'],
+        note: { label: 'Notice', icon: 'bulb', text: 'Two operations, however wide the window is.' },
         lines: [5, 6], state: { frames: [{ start: 1, say: '13 − 4 + 1 = 10' }], best: { start: 0, sum: 13 } }, facts: facts([13, 10]),
       },
       {
         label: 'Keep the best', chip: 'Slide',
-        body: ['Slide again: 10 − 2 + 8 = 16.', 'That beats 13, so it becomes the new best.'],
+        body: ['Slide again: 10 − 2 + 8 = 16.', 'That beats 13, so it becomes the best so far.'],
         lines: [7], state: { frames: [{ start: 2, say: '10 − 2 + 8 = 16' }], best: { start: 2, sum: 16 } }, facts: facts([13, 10, 16]),
       },
       {
@@ -113,8 +113,8 @@ best_run(a, k):
       },
       {
         label: 'Why it is fast', chip: 'Cost',
-        body: ['Each value entered the window once and left it once. That’s all the work there was: <strong>O(n)</strong>.', 'Totalling every run from scratch would be O(n × k), and worse the wider the window.'],
-        note: { label: 'Elsewhere', icon: 'bulb', text: 'The same idea finds the longest stretch of text with no repeated letter, where the window grows and shrinks.' },
+        body: ['Each value entered the window once and left it once. That is all the work there was: <strong>O(n)</strong>.', 'Adding every run from scratch would be O(n × k), and it gets worse the wider the window.'],
+        note: { label: 'Elsewhere', icon: 'bulb', text: 'The same idea finds the longest stretch of text without a repeated letter. There the window grows and shrinks.' },
         state: { frames: [{ start: 4, say: '12 − 1 + 6 = 17' }], best: { start: 4, sum: 17 }, recap: true }, facts: facts([13, 10, 16, 12, 17], 'Seven values, five windows, four slides.'),
       },
     ],

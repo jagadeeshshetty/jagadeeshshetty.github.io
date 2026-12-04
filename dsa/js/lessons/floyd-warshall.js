@@ -23,7 +23,7 @@
 all_pairs(graph):
     dist[i][j] ← the road from i to j, or ∞
     dist[i][i] ← 0
-    for each node k:   // one more stopover allowed
+    for each node k:              // one more stopover allowed
         for each node i:
             for each node j:
                 if dist[i][k] + dist[k][j] < dist[i][j]:
@@ -31,34 +31,34 @@ all_pairs(graph):
 `,
     steps: [
       {
-        label: 'All pairs together', chip: 'Problem',
-        body: ['Dijkstra and Bellman–Ford give distances from <em>one</em> start. A route planner needs the full table: from every town to every other.', 'Begin with what’s certain, the direct roads. Each row is where a trip starts and each column where it ends. No road means infinity.'],
+        label: 'Every pair at once', chip: 'Problem',
+        body: ['Dijkstra and Bellman–Ford give the distances from <em>one</em> start. A route planner wants the whole table: from every town to every other.', 'Start with what is certain: the direct roads. Each row is where a journey starts and each column where it ends. No road means infinity.'],
         lines: [2, 3], state: { values: cells(T0), dim: SELF, say: { at: '0,1', text: 'A to B: 3' } }, facts: facts([], T0),
       },
       {
-        label: 'One stopover', chip: 'Step',
-        body: ['Now let trips pass through A. For every pair, compare the table’s entry with going via A.', 'Only D has a road into A. D to A is 2 and A to B is 3, so D to B is 5. Likewise D to C is 2 + 7 = 9.'],
+        label: 'Allow one stopover', chip: 'Step',
+        body: ['Now let journeys pass through A. For each pair, compare what is in the table with going to A and on from there.', 'Only D has a road into A. D to A is 2 and A to B is 3, so D to B is 5. The same way, D to C is 2 + 7 = 9.'],
         lines: [4, 5, 6, 7, 8], state: { values: cells(T1), dim: SELF, lit: ['3,0', '0,1'], found: ['3,1', '3,2'], say: { at: '3,1', text: '2 + 3 = 5' } }, facts: facts(['A'], T1),
       },
       {
         label: 'Then a second', chip: 'Step',
-        body: ['Allow B too. A to C was 7 by the direct road; through B it’s 3 + 1 = 4, so the 7 is replaced.', 'D to C improves as well, from 9 to 6. That route runs D, A, B, C, reusing the stopover at A found just before.'],
+        body: ['Allow B as well. A to C was 7 by the direct road. Through B it is 3 + 1 = 4, so the 7 is replaced.', 'D to C improves too, from 9 to 6. That route goes D, A, B, C: it uses the stopover at A found a moment ago.'],
         lines: [7, 8], state: { values: cells(T2), dim: SELF, lit: ['0,1', '1,2'], found: ['0,2', '3,2'], say: { at: '0,2', text: '3 + 1 beats 7' } }, facts: facts(['A', 'B'], T2),
       },
       {
         label: 'And a third', chip: 'Step',
-        body: ['Allow C. A to C is 4 and C to D is 2, so A can finally reach D, for 6. B reaches D for 1 + 2 = 3.', 'Each round asks every pair just one thing: is it better to go via the new town?'],
+        body: ['Allow C. A to C is 4 and C to D is 2, so A can reach D at last, for 6. B reaches D for 1 + 2 = 3.', 'Each round only ever asks one question of each pair: is it better to go through the new town?'],
         lines: [7, 8], state: { values: cells(T3), dim: SELF, lit: ['0,2', '2,3'], found: ['0,3', '1,3'], say: { at: '0,3', text: '4 + 2 = 6' } }, facts: facts(['A', 'B', 'C'], T3),
       },
       {
-        label: 'The last town fills it in', chip: 'Step',
-        body: ['Allow D, the town with the road back to A. B to D is 3 and D to A is 2, so B to A is 5. C reaches A for 4 and B for 7.', 'Every town may now be a stopover, so every entry is a true shortest distance.'],
+        label: 'The last town fills the table', chip: 'Step',
+        body: ['Allow D, the town with the road back to A. B to D is 3 and D to A is 2: B to A is 5. C gets to A for 4, and to B for 7.', 'Every town may now be a stopover, so every entry is a true shortest distance.'],
         lines: [7, 8], state: { values: cells(T4), dim: SELF, lit: ['1,3', '3,0'], found: ['1,0', '2,0', '2,1'], say: { at: '1,0', text: '3 + 2 = 5' } }, facts: facts(['A', 'B', 'C', 'D'], T4),
       },
       {
         label: 'Three loops', chip: 'Result',
-        body: ['That’s the entire algorithm: for each stopover, each start and each end, one comparison. It’s dynamic programming: after round k the table holds the best routes using only the first k towns in between.', 'Negative roads are fine, provided no loop adds up to a negative total.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(V³) time and O(V²) memory. Fine up to a few hundred nodes; past that, run Dijkstra from each one.' },
+        body: ['That is the whole algorithm: for each stopover, for each start, for each end, one comparison. It is dynamic programming, and the table after round k holds the best routes that use only the first k towns in between.', 'Negative roads are fine, as long as no loop has a negative total.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(V³) time, O(V²) memory. Good up to a few hundred nodes; beyond that, run Dijkstra from each one.' },
         state: { values: cells(T4), dim: SELF }, facts: facts(['A', 'B', 'C', 'D'], T4),
       },
     ],

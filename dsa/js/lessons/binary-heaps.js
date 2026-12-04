@@ -9,49 +9,49 @@
     side: { kind: 'facts', title: 'The heap' },
     code: `
 insert(x):
-    place x in the next free spot
+    put x in the next free place
     while x is smaller than its parent:
-        swap them   // sift up
+        swap them                // sift up
 
 take_smallest():
-    hold on to the root to return it
-    move the last item up to the root
-    while it is larger than a child:
+    keep the root to hand back
+    move the last item to the root
+    while it is bigger than a child:
         swap it with its smaller child   // sift down
-    return what was held
+    return what was kept
 `,
     steps: [
       {
-        label: 'Smallest at the top', chip: 'Concept',
-        body: ['A <strong>heap</strong> is a binary tree with a single rule: each node is smaller than its children. That puts the smallest value of all at the root.', 'Nothing more is promised. 9 sits on the left and 8 on the right: a heap isn’t sorted and isn’t a search tree. It has just enough order to find the minimum immediately.'],
-        note: { label: 'Two flavours', icon: 'bulb', text: 'This is a min-heap. Flip the rule, parents larger than children, and you have a max-heap.' },
+        label: 'Smallest on top', chip: 'Concept',
+        body: ['A <strong>heap</strong> is a binary tree with one rule: every node is smaller than its children. So the smallest value of all is always at the root.', 'That is the only promise. 9 is on the left and 8 on the right; a heap is not sorted, and it is not a search tree. It is just enough order to find the minimum instantly.'],
+        note: { label: 'Two kinds', icon: 'bulb', text: 'This is a min-heap. Turn the rule round, parents bigger than children, and it is a max-heap.' },
         state: { tree: heap(3, 5, 8, 9, 7, 12), found: ['n3'], say: { at: 'n3', text: 'the smallest' } }, facts: facts([3, 5, 8, 9, 7, 12]),
       },
       {
-        label: 'Secretly an array', chip: 'Storage',
-        body: ['A heap always fills level by level, left to right, with no gaps. Number the nodes in that order and the tree fits in an ordinary array, with no pointers whatsoever.', 'The node at index i has children at 2i + 1 and 2i + 2, and its parent at (i − 1) ÷ 2 rounded down. Index 1 holds 5; its children sit at 3 and 4: 9 and 7.'],
-        state: { tree: heap(3, 5, 8, 9, 7, 12), marks: { n3: '0', n5: '1', n8: '2', n9: '3', n7: '4', n12: '5' } }, facts: facts([3, 5, 8, 9, 7, 12], 'Read the tree one level at a time.'),
+        label: 'Really an array', chip: 'Storage',
+        body: ['A heap is always filled level by level, left to right, with no gaps. Number the nodes in that order and the tree fits in a plain array: no pointers at all.', 'The node at index i has its children at 2i + 1 and 2i + 2, and its parent at (i − 1) ÷ 2, rounded down. Index 1 holds 5; its children are at 3 and 4: 9 and 7.'],
+        state: { tree: heap(3, 5, 8, 9, 7, 12), marks: { n3: '0', n5: '1', n8: '2', n9: '3', n7: '4', n12: '5' } }, facts: facts([3, 5, 8, 9, 7, 12], 'Read the tree level by level.'),
       },
       {
-        label: 'Add at the end', chip: 'Insert',
-        body: ['To add 4, drop it into the next free spot: the end of the array, the next gap on the bottom row.', 'The shape is fine, but the rule isn’t: 4 is smaller than its parent, 8.'],
+        label: 'Insert at the end', chip: 'Insert',
+        body: ['To add 4, put it in the next free place: the end of the array, the next gap in the bottom row.', 'The shape is right, but the rule is broken. 4 is smaller than its parent, 8.'],
         lines: [1, 2], state: { tree: heap(3, 5, 8, 9, 7, 12, 4), lit: ['n4', 'n8'], say: { at: 'n4', text: '4 < 8: wrong way round' } }, facts: facts([3, 5, 8, 9, 7, 12, 4]),
       },
       {
         label: 'Sift up', chip: 'Insert',
-        body: ['Swap 4 with its parent, then compare again a level higher: 4 is larger than 3, so it stops.', 'A new item only climbs its own path towards the root. The rest of the heap is left alone.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'No more than one swap per level: O(log n).' },
+        body: ['Swap 4 with its parent. Now compare again, one level up: 4 is bigger than 3, so it stops there.', 'A new item only ever climbs its own path towards the root. The rest of the heap is never touched.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'At most one swap per level: O(log n).' },
         lines: [3, 4], state: { tree: heap(3, 5, 4, 9, 7, 12, 8), lit: ['n4'], say: { at: 'n4', text: '4 > 3: stop' } }, facts: facts([3, 5, 4, 9, 7, 12, 8]),
       },
       {
-        label: 'Remove the smallest', chip: 'Remove',
-        body: ['The smallest is the root, so taking it is simple. But it leaves a gap at the top.', 'Fill it with the last item, 8. The shape stays complete, but the rule breaks again: 8 is larger than both children.'],
-        lines: [7, 8], state: { tree: heap(8, 5, 4, 9, 7, 12), lit: ['n8', 'n5', 'n4'], say: { at: 'n8', text: 'too big to be on top' } }, facts: facts([8, 5, 4, 9, 7, 12], 'Returned: 3.'),
+        label: 'Take the smallest', chip: 'Remove',
+        body: ['The smallest is the root, so taking it is easy. But that leaves a hole at the top.', 'Fill it with the last item, 8. That keeps the shape complete, and breaks the rule again: 8 is bigger than both its children.'],
+        lines: [7, 8], state: { tree: heap(8, 5, 4, 9, 7, 12), lit: ['n8', 'n5', 'n4'], say: { at: 'n8', text: 'too big to be on top' } }, facts: facts([8, 5, 4, 9, 7, 12], 'Handed back: 3.'),
       },
       {
         label: 'Sift down', chip: 'Remove',
-        body: ['Swap 8 with its <em>smaller</em> child, 4, so the new parent is smaller than both. Look again: 8 is smaller than 12, so it stops.', 'The next smallest value now sits on top, ready to be taken.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(log n) to insert or remove; O(1) to peek at the smallest.' },
+        body: ['Swap 8 with its <em>smaller</em> child, 4, so that the new parent is smaller than both. Then look again: 8 is smaller than 12, so it stops.', 'The next smallest value is now on top, ready to be taken.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(log n) to insert or remove, O(1) to look at the smallest.' },
         lines: [9, 10], state: { tree: heap(4, 5, 8, 9, 7, 12), found: ['n4'], lit: ['n8'], say: { at: 'n8', text: '8 < 12: stop' } }, facts: facts([4, 5, 8, 9, 7, 12]),
       },
     ],

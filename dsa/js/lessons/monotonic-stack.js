@@ -119,7 +119,7 @@
 
   Lessons['monotonic-stack'] = {
     scene,
-    side: { kind: 'facts', title: 'Progress so far' },
+    side: { kind: 'facts', title: 'Where it has got to' },
     code: `
 next_greater(a):
     for each x in a:
@@ -131,24 +131,24 @@ next_greater(a):
     steps: [
       {
         label: 'Next greater', chip: 'Problem',
-        body: ['For each number in 5, 3, 2, 6, 4, 8, find the <strong>next greater</strong> one: the first larger number that comes after it. For 5 that’s 6. For 4 it’s 8.', 'Checking every number against everything after it works, but it’s O(n²). A stack does it in a single pass.'],
-        note: { label: 'The idea', icon: 'bulb', text: 'Hold on to the numbers still waiting for an answer. Each block here is as wide as its value is large.' },
+        body: ['For every number in 5, 3, 2, 6, 4, 8, find the <strong>next greater</strong> one: the first bigger number that comes after it. For 5 that is 6. For 4 it is 8.', 'Checking each number against everything after it works, but that is O(n²). A stack does it in one pass.'],
+        note: { label: 'The idea', icon: 'bulb', text: 'Keep the numbers still waiting for an answer. A block here is as wide as its value is big.' },
         state: { stack: [], inbox: 'v5' }, facts: facts(0, [], []),
       },
       {
         label: 'Wait on the stack', chip: 'Push',
-        body: ['5 hasn’t seen anything bigger, because it hasn’t seen anything at all. It goes on the stack to wait.', 'The stack holds exactly the numbers that don’t have an answer yet.'],
+        body: ['5 has seen nothing bigger yet, because it has seen nothing at all. It goes on the stack to wait.', 'The stack holds exactly the numbers that have no answer so far.'],
         lines: [2, 5], state: { stack: ['v5'], inbox: 'v3' }, facts: facts(1, [5], []),
       },
       {
         label: 'Smaller ones wait', chip: 'Push',
-        body: ['3 arrives. Is it 5’s answer? No, it’s smaller. So 5 keeps waiting, and 3 waits too, on top of it.'],
+        body: ['3 arrives. Is it the answer for 5? No, it is smaller. So 5 keeps waiting, and 3 starts waiting too, on top of it.'],
         lines: [3, 5], state: { stack: ['v5', 'v3'], inbox: 'v2' }, facts: facts(2, [5, 3], []),
       },
       {
         label: 'Always in order', chip: 'Invariant',
-        body: ['2 is smaller again, so it waits as well. Look at the shape: every block is smaller than the one under it.', 'That’s what <strong>monotonic</strong> means, and it’s no coincidence. Anything that would break the order is handled before the new value goes on.'],
-        note: { label: 'Notice', icon: 'bulb', text: 'The smallest waiting value is always on top, so it’s the first one a new value should be compared with.' },
+        body: ['2 is smaller again, so it waits as well. Look at the shape: every block is smaller than the one beneath it.', 'That is what <strong>monotonic</strong> means, and it is no accident. Anything that would break the order is dealt with before the new value goes on.'],
+        note: { label: 'Notice', icon: 'bulb', text: 'The smallest waiting value is always on top, so it is the first one a new value should be compared with.' },
         lines: [3, 5], state: { stack: ['v5', 'v3', 'v2'], inbox: 'v6' }, facts: facts(3, [5, 3, 2], []),
       },
       {
@@ -157,19 +157,19 @@ next_greater(a):
         lines: [3, 4, 5], state: { stack: ['v6'], inbox: 'v4', out: 'v5', answer: '6' }, facts: facts(4, [6], A1),
       },
       {
-        label: 'Then a smaller one', chip: 'Push',
-        body: ['4 is smaller than 6, so nothing gets answered. It waits on top, and the stack is in order again.'],
+        label: 'And a smaller one', chip: 'Push',
+        body: ['4 is smaller than 6, so nothing is answered. It waits on top, and the stack is in order again.'],
         lines: [3, 5], state: { stack: ['v6', 'v4'], inbox: 'v8' }, facts: facts(5, [6, 4], A1),
       },
       {
         label: 'Clear it again', chip: 'Pop',
-        body: ['8 is bigger than 4 and bigger than 6: both come off, both with the answer 8.', 'Then 8 waits. It’s the last value, so nothing is coming to answer it.'],
+        body: ['8 is bigger than 4 and bigger than 6: both come off, both with the answer 8.', 'Then 8 waits. It is the last value, so nothing is coming to answer it.'],
         lines: [3, 4, 5], state: { stack: ['v8'], out: 'v6', answer: '8' }, facts: facts(6, [8], A2),
       },
       {
         label: 'One pass', chip: 'Result',
-        body: ['Whatever is still on the stack at the end never met anything bigger. 8 has no next greater value.', 'Every number was pushed once and popped once, however the pops were bunched. That’s 2n steps: <strong>O(n)</strong>.'],
-        note: { label: 'Where it’s used', icon: 'bulb', text: 'Days until a warmer day, a stock price’s span, the largest rectangle in a histogram.' },
+        body: ['Whatever is still on the stack at the end never met anything bigger. 8 has no next greater value.', 'Every number was pushed once and popped once, however the pops were bunched together. That is 2n steps: <strong>O(n)</strong>.'],
+        note: { label: 'Where you meet it', icon: 'bulb', text: 'Days until a warmer day, the span of a stock price, the largest rectangle in a histogram.' },
         lines: [6], state: { stack: [], out: 'v8', answer: 'none' }, facts: facts(6, [], [...A2, '8 → none'], 'Six values, six pushes, six pops.'),
       },
     ],

@@ -6,68 +6,68 @@
   const facts = (stored, looked, note) => ({
     rows: [
       { k: 'Keys stored', small: 'in 7 buckets', v: stored, meter: stored / 7 },
-      { k: 'Places checked', small: 'on the last request', v: looked, active: true },
+      { k: 'Places looked at', small: 'for the last request', v: looked, active: true },
     ],
     note,
   });
 
   Lessons['collision-handling'] = {
     scene: (grid, svg) => Iso.Hash(grid, svg, { keys: KEYS, cells: 7, rows: 2 }),
-    side: { kind: 'facts', title: 'Fullness and distance' },
+    side: { kind: 'facts', title: 'How full, how far' },
     code: `
-put, chaining(key):
-    append key to the list at bucket[hash(key)]
+put with chaining(key):
+    add key to the list at bucket[hash(key)]
 
-has, chaining(key):
+has with chaining(key):
     for each item in the list at bucket[hash(key)]:
         if item = key: return yes
     return no
 
-put, probing(key):
+put with probing(key):
     i ← hash(key)
-    while bucket[i] is occupied:
+    while bucket[i] is taken:
         i ← the next bucket
     bucket[i] ← key
 
-has, probing(key):
+has with probing(key):
     i ← hash(key)
-    while bucket[i] is occupied:
+    while bucket[i] is taken:
         if bucket[i] = key: return yes
         i ← the next bucket
     return no
 `,
     steps: [
       {
-        label: 'One bucket, two keys', chip: 'Problem',
-        body: ['Now store bee. Its letters sum to 300, and 300 mod 7 is 6. But dog is already sitting in bucket 6.', 'That’s a <strong>collision</strong>. The hash function isn’t broken: there are vastly more possible keys than buckets, so some must end up sharing.'],
-        state: { table: THREE, over: { id: 'bee', index: 6 } }, facts: facts(3, 1, 'Bucket 6 is occupied.'),
+        label: 'Two keys, one bucket', chip: 'Problem',
+        body: ['Store bee. Its letters add up to 300, and 300 mod 7 is 6. But dog is already in bucket 6.', 'This is a <strong>collision</strong>. It is not a bug in the hash function: there are far more possible keys than buckets, so some are bound to share.'],
+        state: { table: THREE, over: { id: 'bee', index: 6 } }, facts: facts(3, 1, 'Bucket 6 is taken.'),
       },
       {
         label: 'Chaining', chip: 'Fix one',
-        body: ['The first fix: let a bucket hold several keys. Each bucket starts a short linked list, and a key that collides is just added to it.', 'bee joins bucket 6’s chain, after dog.'],
+        body: ['One answer: let a bucket hold more than one key. Each bucket is the head of a small linked list, and a colliding key is simply added to it.', 'bee joins the chain at bucket 6, behind dog.'],
         lines: [1, 2], state: { table: CHAIN }, facts: facts(4, 1),
       },
       {
-        label: 'Walking a chain', chip: 'Lookup',
-        body: ['To find bee, hash it to bucket 6 as before, then follow that bucket’s chain and compare: dog, no. bee, yes.', 'Only the keys that collided get checked, never the rest of the table.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(1) to reach the bucket, plus the chain’s length. Keep chains short and it stays fast.' },
+        label: 'Looking along a chain', chip: 'Lookup',
+        body: ['To find bee, hash it to bucket 6 as usual, then walk that bucket’s chain comparing keys: dog, no; bee, yes.', 'Only the keys that collided are checked, never the whole table.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(1) to reach the bucket, plus the length of its chain. Short chains keep it fast.' },
         lines: [4, 5, 6, 7], state: { table: CHAIN, tray: 'qbee', look: { path: [[6, 0], [6, 1]], found: true, note: 'bee: found' } }, facts: facts(4, 2),
       },
       {
         label: 'Open addressing', chip: 'Fix two',
-        body: ['The second fix keeps exactly one key per bucket, with no lists at all. Start over without bee and store fox: it hashes to 4, which cat already holds.', 'There’s no chain to join, so fox needs some other bucket.'],
-        lines: [9, 10], state: { table: THREE, over: { id: 'fox', index: 4 } }, facts: facts(3, 1, 'Bucket 4 is occupied.'),
+        body: ['The other answer keeps one key per bucket, with no lists. Start again without bee, and store fox: it hashes to 4, where cat already is.', 'With nowhere to chain, fox must find a different bucket.'],
+        lines: [9, 10], state: { table: THREE, over: { id: 'fox', index: 4 } }, facts: facts(3, 1, 'Bucket 4 is taken.'),
       },
       {
-        label: 'Probe for a gap', chip: 'Fix two',
-        body: ['The simplest rule is <strong>linear probing</strong>: try the following bucket, then the one after, until one is empty. Bucket 5 is free, so fox goes in there.', 'That isn’t where its hash pointed, and that’s fine, provided lookups follow the same rule.'],
+        label: 'Probe for a free bucket', chip: 'Fix two',
+        body: ['The simplest rule is <strong>linear probing</strong>: try the next bucket along, and the next, until one is free. Bucket 5 is empty, so fox goes there.', 'It is not where its hash said. That is fine, as long as lookups follow the same rule.'],
         lines: [11, 12, 13], state: { table: PROBE, say: { at: [5, 0], text: 'next empty bucket' } }, facts: facts(4, 2),
       },
       {
         label: 'Find it the same way', chip: 'Lookup',
-        body: ['Looking for fox: hash to 4, find cat, not a match. Step on to 5: fox. Reaching an empty bucket would have meant “not stored”.', 'With either fix, a fuller table means longer chains or longer probes. So tables keep an eye on how full they are, and move into a bigger array before it gets slow.'],
-        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Stay below roughly two-thirds full. Beyond that, grow the table and rehash every key.' },
-        lines: [15, 16, 17, 18, 19], state: { table: PROBE, tray: 'qfox', look: { path: [[4, 0], [5, 0]], found: true, note: 'fox: found' } }, facts: facts(4, 2, 'Four of the seven buckets are used.'),
+        body: ['Looking for fox: hash to 4, find cat, not it. Move along to 5: fox. An empty bucket would have meant “not stored”.', 'Either way, the fuller the table, the longer the chains or the probing. So tables watch how full they are, and move everything into a bigger array before it hurts.'],
+        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Keep it under about two-thirds full. Past that, grow and re-hash every key.' },
+        lines: [15, 16, 17, 18, 19], state: { table: PROBE, tray: 'qfox', look: { path: [[4, 0], [5, 0]], found: true, note: 'fox: found' } }, facts: facts(4, 2, 'Four of seven buckets used.'),
       },
     ],
   };

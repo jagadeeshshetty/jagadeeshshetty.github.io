@@ -38,13 +38,19 @@
         min-width: var(--size);
         padding: 0;
         border-radius: 999px;
-        background: linear-gradient(135deg, #3d8bff, #8b5cf6 60%, #c056e0);
-        border: 1px solid rgba(255, 255, 255, 0.45);
+        /* liquid glass: a clear, blurred pane with light catching its top edge */
+        background:
+            radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%),
+            linear-gradient(135deg, rgba(120, 150, 255, 0.22), rgba(170, 110, 240, 0.22));
+        -webkit-backdrop-filter: blur(14px) saturate(180%);
+        backdrop-filter: blur(14px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.55),
-            0 6px 18px rgba(61, 80, 200, 0.38),
-            0 1px 2px rgba(0, 0, 0, 0.2);
-        color: #fff;
+            inset 0 1px 1px rgba(255, 255, 255, 0.9),
+            inset 0 -1px 2px rgba(80, 60, 160, 0.18),
+            0 6px 18px rgba(61, 80, 200, 0.18),
+            0 1px 2px rgba(0, 0, 0, 0.12);
+        color: #5b45d6;
         font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         text-decoration: none;
         overflow: hidden;
@@ -61,7 +67,7 @@
         animation: ring 4.5s ease-out 1.2s infinite;
         pointer-events: none;
     }
-    a:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 24px rgba(61, 80, 200, 0.45); }
+    a:hover { transform: translateY(-2px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(80, 60, 160, 0.18), 0 10px 24px rgba(61, 80, 200, 0.28); }
     a:active { transform: scale(0.96); }
     a:focus-visible { outline: 3px solid rgba(61, 139, 255, 0.6); outline-offset: 3px; }
     svg {
@@ -74,6 +80,17 @@
         stroke-linecap: round;
         stroke-linejoin: round;
     }
+    svg, .label { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7)); }
+    /* dark pages: a smoky pane and a light icon */
+    .dark a {
+        background:
+            radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%),
+            linear-gradient(135deg, rgba(120, 150, 255, 0.16), rgba(170, 110, 240, 0.16));
+        border-color: rgba(255, 255, 255, 0.28);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.35);
+        color: #e4dcff;
+    }
+    .dark svg, .dark .label { filter: none; }
     .roof { transform-origin: 12px 10px; animation: nod 4.5s ease-in-out 1.2s infinite; }
     .label {
         max-width: 0;
@@ -103,6 +120,17 @@
         <span class="label">Home</span>
     </a>
 </div>`;
+
+    // Follow the page's theme: its data-theme attribute if it has one, else the system setting.
+    const wrap = shadow.querySelector(".wrap");
+    const darkOS = matchMedia("(prefers-color-scheme: dark)");
+    const paint = () => {
+        const t = document.documentElement.dataset.theme;
+        wrap.classList.toggle("dark", t ? t === "dark" : darkOS.matches);
+    };
+    paint();
+    darkOS.addEventListener("change", paint);
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     if (mount) {
         host.style.cssText = "display:inline-flex;margin-right:14px;flex:0 0 auto";

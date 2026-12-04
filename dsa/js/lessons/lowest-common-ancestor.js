@@ -12,39 +12,39 @@ lca(node, p, q):
         return node
     left ← lca(node.left, p, q)
     right ← lca(node.right, p, q)
-    if both sides found something:
-        return node   // p and q sit on different sides
-    return whichever side did
+    if both found something:
+        return node            // p and q are on different sides
+    return whichever one did
 `,
     steps: [
       {
-        label: 'Where two paths meet', chip: 'Problem',
-        body: ['In a family tree, which is the nearest ancestor two people have in common? In a folder tree, which is the smallest folder holding two given files?', 'It’s one question in two outfits: the <strong>lowest common ancestor</strong> of two nodes.'],
+        label: 'Where two paths join', chip: 'Problem',
+        body: ['In a family tree, who is the closest ancestor two people share? In a folder tree, what is the smallest folder that contains two files?', 'Both are the same question: the <strong>lowest common ancestor</strong> of two nodes.'],
         state: { tree: TREE }, facts: facts('–', '–'),
       },
       {
         label: 'Ancestors', chip: 'Concept',
-        body: ['A node’s ancestors are all the nodes on its way up to the root. For D, that’s B and then A.', 'A node also counts as its own ancestor.'],
-        state: { tree: TREE, lit: ['d', 'b', 'a'], dim: ['c', 'e', 'f', 'g'], say: { at: 'd', text: 'D, B, A' } }, facts: facts('–', '–', 'Ancestors of D: D, B, A.'),
+        body: ['A node’s ancestors are everything on the way from it up to the root. For D that is B, then A.', 'Every node counts as an ancestor of itself.'],
+        state: { tree: TREE, lit: ['d', 'b', 'a'], dim: ['c', 'e', 'f', 'g'], say: { at: 'd', text: 'D, B, A' } }, facts: facts('–', '–', 'D’s ancestors: D, B, A.'),
       },
       {
-        label: 'The first one shared', chip: 'Answer',
-        body: ['Pick D and G. D’s ancestors are D, B, A; G’s are G, C, A. Climbing from each, the first node on both lists is A.', 'D lies in A’s left subtree and G in its right. That’s the test: the lowest common ancestor is the node where the two fall on <em>opposite sides</em>.'],
+        label: 'The first one they share', chip: 'Answer',
+        body: ['Take D and G. D’s ancestors are D, B, A. G’s are G, C, A. Going up from each, the first node on both lists is A.', 'D is in A’s left subtree and G in its right. That is the test: the lowest common ancestor is where the two nodes fall on <em>different sides</em>.'],
         lines: [6, 7], state: { tree: TREE, lit: ['d', 'b', 'g', 'c'], found: ['a'], dim: ['e', 'f'], say: { at: 'a', text: 'they part here' } }, facts: facts('D and G', 'A'),
       },
       {
-        label: 'Further down', chip: 'Answer',
-        body: ['Now D and E. Both sit under B, one on each side. So B is their lowest common ancestor. A is a common ancestor too, just not the lowest.'],
+        label: 'Lower down', chip: 'Answer',
+        body: ['Now D and E. Both are under B, one on each side of it. So B is their lowest common ancestor. A is also a common ancestor, but it is not the lowest.'],
         lines: [4, 5, 6, 7], state: { tree: TREE, lit: ['d', 'e'], found: ['b'], dim: ['a', 'c', 'f', 'g'], say: { at: 'b', text: 'they part here' } }, facts: facts('D and E', 'B'),
       },
       {
-        label: 'One under the other', chip: 'Edge case',
-        body: ['And B with E? E lies beneath B, so B is an ancestor of both, counting itself. The answer is B.', 'The search stops the moment it reaches either node: nothing further down can change the result.'],
+        label: 'One above the other', chip: 'Edge case',
+        body: ['What about B and E? E is underneath B, so B is an ancestor of both, itself included. The answer is B.', 'The search stops as soon as it reaches either node: whatever is below it cannot change the answer.'],
         lines: [2, 3], state: { tree: TREE, lit: ['e'], found: ['b'], dim: ['a', 'c', 'd', 'f', 'g'], say: { at: 'b', text: 'its own ancestor' } }, facts: facts('B and E', 'B'),
       },
       {
-        label: 'A single walk', chip: 'Result',
-        body: ['One depth-first walk is enough: every node tells its parent whether either target turned up beneath it, and the first node to hear back from both sides is the answer.', 'A binary search tree makes it simpler again: go down from the root until the two values head in different directions.'],
+        label: 'One walk of the tree', chip: 'Result',
+        body: ['A single depth-first walk answers it: each node reports upward whether one of the two was found beneath it, and the first node to hear from both sides is the answer.', 'In a binary search tree it is easier still: walk down from the root until the two values fall on opposite sides.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(n) in any tree, O(height) in a search tree.' },
         state: { tree: TREE, found: ['a'], lit: ['d', 'g'] }, facts: facts('D and G', 'A'),
       },

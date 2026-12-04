@@ -124,7 +124,7 @@
         cells.forEach((c, k) => { c.classList.toggle('is-out', out.includes(k)); c.classList.toggle('is-mid', k === mid && k !== found); c.classList.toggle('is-found', k === found); });
         el.querySelector('[data-looks]').textContent = `${looks} ${looks === 1 ? 'look' : 'looks'}`;
         el.querySelector('[data-left]').textContent = left;
-        el.querySelector('[data-caption]').textContent = found === null ? (left === n ? `of ${n} might be it` : `of ${n} still possible`) : 'left, and it’s the one';
+        el.querySelector('[data-caption]').textContent = found === null ? (left === n ? `of ${n} could be it` : `of ${n} still possible`) : 'left, and it is the one';
         const trail = [];
         for (const s of L.steps.slice(0, i + 1)) { const k = n - (s.search.out?.length ?? 0); if (k !== trail[trail.length - 1]) trail.push(k); }
         el.querySelector('.search-card__trail').innerHTML = trail.map((k) => `<li>${k}</li>`).join('');
@@ -135,7 +135,7 @@
   const scaleCard = (L) => {
     const el = document.createElement('section');
     el.className = 'card scale-card';
-    el.innerHTML = `<h2 class="card__title">How far it reaches</h2><p class="scale-card__lede">The most looks binary search can ever need:</p>
+    el.innerHTML = `<h2 class="card__title">How far it stretches</h2><p class="scale-card__lede">The most looks binary search can need:</p>
       <dl>${SCALE.map(([items, looks]) => `<div><dt>${items} <span>items</span></dt><dd><span class="meter"><span style="width:${(looks / 30) * 100}%"></span></span><b>${looks}</b></dd></div>`).join('')}</dl>`;
     return { el, update(i) { el.classList.toggle('is-lit', !!L.steps[i].search.scale); } };
   };
@@ -146,43 +146,43 @@
     steps: [
       {
         label: 'A sorted shelf', chip: 'Concept',
-        body: ['Nine numbers, arranged from smallest to largest. We want to find where <strong>34</strong> is.', 'Checking each block from the left would get there eventually. Because the shelf is sorted, we can do much better.'],
-        note: { label: 'Requires', icon: 'warn', text: 'Binary search only works on sorted data.' },
+        body: ['Nine numbers, in order from smallest to largest. We want to know where <strong>34</strong> is.', 'Checking every block from the left would get there in the end. Because the shelf is sorted, we can do far better.'],
+        note: { label: 'Needs', icon: 'warn', text: 'Binary search only works when the data is sorted.' },
         state: {}, search: { looks: 0 },
       },
       {
-        label: 'Check the middle', chip: 'Compare',
-        body: ['Mark the whole shelf as the search window, from <strong>low</strong> to <strong>high</strong>, and hold 34 against the middle block.', 'It’s 28, which is less than 34.'],
-        note: { label: 'So', icon: 'bulb', text: 'On a sorted shelf, everything left of 28 is smaller still. 34 can’t be there.' },
+        label: 'Look in the middle', chip: 'Compare',
+        body: ['Mark the whole shelf as the search window, from <strong>low</strong> to <strong>high</strong>, and hold 34 up against the block in the middle.', 'It is 28. That is less than 34.'],
+        note: { label: 'So', icon: 'bulb', text: 'On a sorted shelf, everything to the left of 28 is smaller still. 34 cannot be there.' },
         state: { low: 0, high: 8, mid: 4, say: '28 < 34' }, search: { mid: 4, looks: 1 },
       },
       {
-        label: 'Discard half', chip: 'Narrow',
-        body: ['28 and everything to its left are ruled out at once. Move <strong>low</strong> to just past the middle.', 'The window is now four blocks wide.'],
-        note: { label: 'Notice', icon: 'bulb', text: 'One look removed five candidates. Checking one at a time removes just one.' },
+        label: 'Throw away half', chip: 'Narrow',
+        body: ['28 and everything to its left is ruled out in one go. Move <strong>low</strong> to just past the middle.', 'The window is now four blocks wide.'],
+        note: { label: 'Notice', icon: 'bulb', text: 'One look removed five candidates. Checking one by one, it would have removed one.' },
         state: { low: 5, high: 8, out: LEFT, over: 4 }, search: { out: LEFT, looks: 1 },
       },
       {
-        label: 'The middle again', chip: 'Compare',
-        body: ['Repeat exactly the same thing on what’s left. The window’s middle is now 42.', 'That’s more than 34, so 42 and everything to its right are too big.'],
-        note: { label: 'Notice', icon: 'bulb', text: 'That hop was half the length of the first. The next one halves again.' },
+        label: 'Middle again', chip: 'Compare',
+        body: ['Do exactly the same thing on what is left. The middle of the window is now 42.', 'That is more than 34, so 42 and everything to its right is too big.'],
+        note: { label: 'Notice', icon: 'bulb', text: 'That hop was half as long as the first. The next will be half as long again.' },
         state: { low: 5, high: 8, out: LEFT, mid: 6, say: '42 > 34' }, search: { out: LEFT, mid: 6, looks: 2 },
       },
       {
-        label: 'Now the other side', chip: 'Narrow',
-        body: ['Move <strong>high</strong> to just before the middle. Low and high now point at the same block.', 'Only one candidate remains.'],
+        label: 'And the other side', chip: 'Narrow',
+        body: ['Move <strong>high</strong> to just before the middle. Low and high now point at the same block.', 'One candidate is left.'],
         state: { low: 5, high: 5, out: BOTH, over: 6 }, search: { out: BOTH, looks: 2 },
       },
       {
         label: 'Found', chip: 'Result',
-        body: ['Hold it up once more: <strong>34 = 34</strong>. Found at index 5, after three looks.', 'For any other number the window would have closed empty, telling us 34 isn’t on the shelf.'],
-        note: { label: 'Compare', icon: 'bulb', text: 'Going one by one from the left would have needed six looks.' },
+        body: ['Hold it up one last time: <strong>34 = 34</strong>. Found at index 5, after three looks.', 'Had it been some other number, the window would have closed with nothing in it, and we would know 34 is not on the shelf.'],
+        note: { label: 'Compare', icon: 'bulb', text: 'Going one by one from the left would have taken six looks.' },
         state: { low: 5, high: 5, out: BOTH, mid: 5, found: 5, say: '34 = 34', claimed: true }, search: { out: BOTH, found: 5, looks: 3 },
       },
       {
-        label: 'Why it’s fast', chip: 'Cost',
-        body: ['Each look halves the window, so the number of looks is how many times n can be halved before one block remains: <strong>O(log n)</strong>.', 'Make the shelf twice as long and the search needs just one more look.'],
-        note: { label: 'Scale', icon: 'bolt', text: 'A million sorted items never need more than 20 looks.' },
+        label: 'Why it is fast', chip: 'Cost',
+        body: ['Every look halves the window. So the number of looks depends on how many times you can halve n before one block is left: <strong>O(log n)</strong>.', 'Double the length of the shelf and the search needs just one more look.'],
+        note: { label: 'Scale', icon: 'bolt', text: 'A million sorted items never take more than 20 looks.' },
         state: { found: 5, claimed: true }, search: { found: 5, looks: 3, scale: true },
       },
     ],

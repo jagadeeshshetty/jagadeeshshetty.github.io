@@ -103,57 +103,57 @@
   Lessons.arrays = {
     build,
     side: { kind: 'cost', title: 'What it costs' },
-    code: [
-      [0, 'read(i):'],
-      [4, '<kw>return</kw> a[i]'],
-      [0, ''],
-      [0, 'insert(i, x):'],
-      [4, '<kw>for each</kw> item from the last one down to i:'],
-      [8, 'shift it one cell right'],
-      [4, 'a[i] <op>←</op> x'],
-      [0, ''],
-      [0, 'remove(i):'],
-      [4, '<kw>for each</kw> item after i, left to right:'],
-      [8, 'shift it one cell left'],
-      [0, ''],
-      [0, 'append(x):'],
-      [4, 'put x in the first free cell'],
-    ],
+    code: `
+read(i):
+    return a[i]
+
+insert(i, x):
+    for each item from the last down to i:
+        move it one cell right
+    a[i] ← x
+
+remove(i):
+    for each item after i, from left to right:
+        move it one cell left
+
+append(x):
+    put x in the first free cell
+`,
     steps: [
       {
         label: 'Cells in a row', chip: 'Concept', title: 'Cells in a row',
-        body: '<p>An array is a single block of memory split into equal cells, numbered from 0. The values sit next to each other, in order, with no gaps.</p><p>This one has room for seven values and is holding five. We’ll call it <strong>a</strong>.</p>',
-        note: { label: 'Picture it', icon: 'bulb', text: 'A row of numbered lockers, all exactly the same size.' },
+        body: '<p>An array is one block of memory cut into equal cells, numbered from 0. The values sit side by side, in order, with no gaps.</p><p>This one has room for seven values and is holding five. Call it <strong>a</strong>.</p>',
+        note: { label: 'Picture it', icon: 'bulb', text: 'A row of numbered lockers, all the same size.' },
         state: { vals: [7, 12, 19, 25, 31] }, facts: cost(-1, 'Step on to see what each one takes.'),
       },
       {
         label: 'Jump straight there', chip: 'Read', title: 'Jump straight there',
-        body: '<p>Every cell is the same size, so the computer can work out where cell 3 lives: the start of the array, plus three cells. It goes <strong>straight there</strong>.</p><p>It never passes through cells 0, 1 and 2 on the way, however long the array is.</p>',
-        note: { label: 'Cost', icon: 'bolt', text: 'O(1). A linked list would have to walk there one node at a time.' },
+        body: '<p>Because every cell is the same size, the computer can work out where cell 3 is: the start of the array, plus three cells along.</p><p>So it goes straight there. It does not visit cells 0, 1 and 2 on the way, however long the array is.</p>',
+        note: { label: 'Cost', icon: 'bolt', text: 'O(1). A linked list would have to hop there node by node.' },
         focus: [1, 2], state: { vals: [7, 12, 19, 25, 31], read: 3 }, facts: cost(0, 'This time, nothing else had to move.'),
       },
       {
         label: 'Insert in the middle', chip: 'Insert', title: 'Insert in the middle',
-        body: '<p>To put 15 at index 2, cell 2 has to be free first. So 31, 25 and 19 each shift one cell to the right, starting from the end.</p><p>Only then does 15 go in.</p>',
-        note: { label: 'Cost', icon: 'bolt', text: 'O(n): the closer to the front you insert, the more there is to shift.' },
+        body: '<p>To put 15 at index 2, cell 2 has to be empty first. So 31, 25 and 19 each move one cell to the right, starting from the end.</p><p>Only then can 15 go in.</p>',
+        note: { label: 'Cost', icon: 'bolt', text: 'O(n): the nearer the front you insert, the more there is to move.' },
         focus: [4, 7], state: { vals: [7, 12, 15, 19, 25, 31] }, facts: cost(1, 'This time, 3 other values had to move.'),
       },
       {
         label: 'Remove from the middle', chip: 'Remove', title: 'Remove from the middle',
-        body: '<p>Taking 12 out leaves a hole at index 1, and an array can’t have holes. So everything after it shifts one cell to the left to close the gap.</p>',
-        note: { label: 'Cost', icon: 'bolt', text: 'O(n) again: four values moved so one could leave.' },
+        body: '<p>Taking 12 out leaves a hole at index 1, and an array may not have holes.</p><p>So everything after it moves one cell to the left to close the gap.</p>',
+        note: { label: 'Cost', icon: 'bolt', text: 'O(n) again: four values moved to remove one.' },
         focus: [9, 11], state: { vals: [7, 15, 19, 25, 31] }, facts: cost(2, 'This time, 4 other values had to move.'),
       },
       {
         label: 'Add at the end', chip: 'Append', title: 'Add at the end',
-        body: '<p>Appending is the cheap case. 40 drops into the first free cell, and <strong>nothing else moves</strong>.</p>',
-        note: { label: 'Cost', icon: 'bolt', text: 'O(1), as long as there is still a free cell.' },
+        body: '<p>Adding at the end is the cheap case. 40 goes into the first free cell, and nothing else has to move.</p>',
+        note: { label: 'Cost', icon: 'bolt', text: 'O(1), as long as there is a free cell.' },
         focus: [13, 14], state: { vals: [7, 15, 19, 25, 31, 40] }, facts: cost(3, 'This time, nothing else had to move.'),
       },
       {
         label: 'When it is full', chip: 'Limit', title: 'When it is full',
-        body: '<p>Add 52 and every cell is taken. An array can’t grow where it stands: the memory just past it belongs to something else.</p><p>To hold more you need a <strong>bigger array</strong>, and a copy of everything in it. A dynamic array does that for you.</p>',
-        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Lots of “give me item i”: use an array. Lots of inserting in the middle: consider a linked list.' },
+        body: '<p>Add 52 and every cell is used. An array cannot grow where it stands: the memory just past it belongs to something else.</p><p>To hold more you need a bigger array, and to copy everything across. A dynamic array does that for you.</p>',
+        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Lots of “give me item i”: array. Lots of inserting in the middle: linked list.' },
         focus: [13, 14], state: { vals: [7, 15, 19, 25, 31, 40, 52], full: true }, facts: cost(3, 'This time, nothing else had to move.'),
       },
     ],

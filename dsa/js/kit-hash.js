@@ -11,7 +11,7 @@
   const K = Iso.K, T = Iso.Strip, B = T.BOX;
   const TRAY = { side: 96, h: 22, r: 9 }, TRAY_Z = -30 + TRAY.h, HELD = B.h + 26;
   const ARC = { ease: 'inOut', dur: 760, arc: 40 }, LAND = { ease: 'drop', dur: 300, land: 0.13 }, THINK = 1100, STEP = 380;
-  const sumText = (t, el) => { const parts = t.split('|'); el.querySelectorAll('text').forEach((e, i) => (e.textContent = parts[i] ?? '')); K.refit(el); };
+  const sumText = (t, el) => { const parts = t.split('|').map((x) => T(x)); el.querySelectorAll('text').forEach((e, i) => (e.textContent = parts[i] ?? '')); K.refit(el); };
 
   function Hash(grid, svg, { keys, cells, rows = 1 }) {
     const ids = Object.keys(keys), w = T.width(cells), d = T.ROW * 2 + rows * T.PITCH, tray = { x: w / 2 + 60, y: d + 60 };
