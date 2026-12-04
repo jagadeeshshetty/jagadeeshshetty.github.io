@@ -178,7 +178,10 @@
       li.classList.toggle('is-done', k < i);
       li.classList.toggle('is-active', k === i);
     });
-    $('steps').children[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    { // centre the active step in the rail, as the reference does
+      const rail = $('steps'), li = rail.children[i];
+      rail.scrollTo({ left: li.offsetLeft - (rail.clientWidth - li.offsetWidth) / 2, behavior: curStep < 0 ? 'auto' : 'smooth' });
+    }
     $('step-of').innerHTML = `Step <span class="is-ticked">${i + 1}</span> of ${n}`;
 
     // Code focus
@@ -256,6 +259,32 @@
     if (e.key === 'ArrowRight' && curStep < Lessons[cur.id].steps.length - 1) go(curStep + 1);
     if (e.key === 'ArrowLeft' && curStep > 0) go(curStep - 1);
   });
+
+  /* ---------- Course drawer (narrow windows) ---------- */
+  const app = document.querySelector('.app'), menuBtn = document.querySelector('[data-menu]');
+  const narrow = matchMedia('(width <= 1259.98px)');
+  const setMenu = (open) => { app.classList.toggle('is-menu-open', open); menuBtn.setAttribute('aria-expanded', open); };
+  menuBtn.addEventListener('click', () => setMenu(!app.classList.contains('is-menu-open')));
+  document.querySelector('[data-menu-close]').addEventListener('click', () => setMenu(false));
+  addEventListener('hashchange', () => setMenu(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  narrow.addEventListener('change', () => setMenu(false));
+  // The tree the search filters lives in the drawer, so open it while searching.
+  $('search').addEventListener('focus', () => narrow.matches && setMenu(true));
+  $('search').addEventListener('input', () => narrow.matches && setMenu(true));
+
+  /* ---------- Step rail arrows and edge fades ---------- */
+  const rail = $('steps'), arrows = [...document.querySelectorAll('.steps__arrow')];
+  const paintRail = () => {
+    const over = rail.scrollWidth > rail.clientWidth + 1, x = Math.abs(rail.scrollLeft), max = rail.scrollWidth - rail.clientWidth;
+    rail.classList.toggle('has-earlier', over && x > 1);
+    rail.classList.toggle('has-later', over && x < max - 1);
+    arrows.forEach((b) => { b.hidden = !over; b.disabled = +b.dataset.scroll < 0 ? x <= 1 : x >= max - 1; });
+  };
+  arrows.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.scroll * rail.clientWidth * 0.6, behavior: 'smooth' })));
+  rail.addEventListener('scroll', paintRail, { passive: true });
+  new ResizeObserver(paintRail).observe(rail);
+  new MutationObserver(paintRail).observe(rail, { childList: true });
 
   /* ---------- Theme ---------- */
   const themeBtn = $('theme');
