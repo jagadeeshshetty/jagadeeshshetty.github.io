@@ -1,0 +1,59 @@
+(function () {
+  const NODES = { a: { label: 'A', at: [0, 8] }, b: { label: 'B', at: [9, 2] }, c: { label: 'C', at: [9, 14] }, d: { label: 'D', at: [18, -2] }, e: { label: 'E', at: [18, 6] }, f: { label: 'F', at: [18, 14] } };
+  const EDGES = [['a', 'b'], ['a', 'c'], ['b', 'd'], ['b', 'e'], ['c', 'f'], ['e', 'f']];
+  const facts = (path, done, note) => ({
+    rows: [
+      { k: 'Path from the start', small: 'the stack', chips: path.length ? path.map((text, i) => ({ text, tone: i === path.length - 1 ? 'best' : '' })) : [{ text: 'empty', tone: 'quiet' }], active: true },
+      { k: 'Finished', chips: done.length ? done.map((text) => ({ text })) : [{ text: 'none yet', tone: 'quiet' }] },
+    ],
+    note,
+  });
+  const ORDER = { a: 1, b: 2, d: 3, e: 4, f: 5, c: 6 }, ALL = ['a', 'b', 'c', 'd', 'e', 'f'], DONE = ['D', 'C', 'F', 'E', 'B', 'A'];
+
+  Lessons['depth-first-search'] = {
+    scene: (grid, svg) => Iso.Graph(grid, svg, { nodes: NODES, edges: EDGES }),
+    side: { kind: 'facts', title: 'Where it’s been' },
+    code: `
+dfs(node):
+    mark node as seen
+    for each neighbour of node:
+        if it hasn't been seen:
+            dfs(neighbour)   // go deeper
+    // nothing new from here: go back
+`,
+    steps: [
+      {
+        label: 'As far as it goes', chip: 'Concept',
+        body: ['Breadth-first search spreads out evenly. <strong>Depth-first search</strong> does the reverse: choose a way and follow it as far as possible, coming back only when there’s nowhere new left.', 'It’s how you’d explore a maze holding a ball of string.'],
+        state: { lit: ['a'], say: { at: 'a', text: 'start here' } }, facts: facts([], []),
+      },
+      {
+        label: 'Go deep', chip: 'Step',
+        body: ['From A take the first unseen neighbour, B, and leave A’s other neighbour for later. From B take its first unseen neighbour, D.', 'The numbers show the order in which nodes were first reached.'],
+        lines: [2, 3, 4, 5], state: { lit: ['a', 'b', 'd'], marks: { a: 1, b: 2, d: 3 }, hot: ['a-b', 'b-d'], tour: [{ to: 'a' }, { to: 'b' }, { to: 'd' }] }, facts: facts(['A', 'B', 'D'], []),
+      },
+      {
+        label: 'Dead end: go back', chip: 'Step',
+        body: ['D has no unseen neighbours, so it’s done. Head <strong>back</strong> the way you came, to B, and try B’s next neighbour: E.', 'Going back is rewinding the string. In code it’s a function returning, or a stack popping.'],
+        lines: [6], state: { found: ['d'], lit: ['a', 'b', 'e'], marks: { a: 1, b: 2, d: 3, e: 4 }, hot: ['a-b', 'b-d', 'b-e'], tour: [{ to: 'd' }, { to: 'b' }, { to: 'e' }] }, facts: facts(['A', 'B', 'E'], ['D']),
+      },
+      {
+        label: 'Deep once more', chip: 'Step',
+        body: ['From E to F, then from F to C. Each time the search simply takes the next available step.', 'Look at C: it’s right beside A, yet it’s the last node reached.'],
+        lines: [3, 4, 5], state: { found: ['d'], lit: ['a', 'b', 'e', 'f', 'c'], marks: ORDER, hot: ['a-b', 'b-d', 'b-e', 'e-f', 'c-f'], tour: [{ to: 'e' }, { to: 'f' }, { to: 'c' }] }, facts: facts(['A', 'B', 'E', 'F', 'C'], ['D']),
+      },
+      {
+        label: 'Unwind', chip: 'Step',
+        body: ['C’s only other neighbour is A, already seen. So back to F, to E, to B and to A, none with anything new.', 'Back at the start with nothing left: every node was visited exactly once.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(V + E), just like breadth-first. Only the order is different.' },
+        lines: [6], state: { found: ALL, marks: ORDER, hot: ['a-b', 'b-d', 'b-e', 'e-f', 'c-f'], cold: ['a-c'], tour: [{ to: 'c' }, { to: 'f' }, { to: 'e' }, { to: 'b' }, { to: 'a' }] }, facts: facts([], DONE, 'Deepest finished first.'),
+      },
+      {
+        label: 'A route, not the best', chip: 'Compare',
+        body: ['Depth-first search got to C via B, E and F: four edges, though C is one edge from A. It finds <em>a</em> route, not the shortest.', 'Its strength is questions about structure: is there any way through, is there a loop, what must come before what. And it only needs a stack, which recursion supplies for free.'],
+        note: { label: 'Rule of thumb', icon: 'bulb', text: 'Closest or fewest steps: breadth-first. Everything in some order, or anything about loops: depth-first.' },
+        state: { found: ALL, marks: ORDER, hot: ['a-b', 'b-e', 'e-f', 'c-f'], cold: ['a-c', 'b-d'], say: { at: 'c', text: '4 edges, not 1' } }, facts: facts([], DONE),
+      },
+    ],
+  };
+})();

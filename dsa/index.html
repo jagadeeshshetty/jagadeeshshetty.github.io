@@ -98,6 +98,18 @@
           </div>
         </article>
 
+        <section id="memory" class="card memory" hidden>
+          <header class="memory__head">
+            <svg class="icon memory__icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+            <h2 class="card__title">In memory</h2>
+            <span class="memory__start">head <b id="memory-head"></b></span>
+          </header>
+          <table>
+            <thead><tr><th>Address</th><th>Value</th><th>Next</th><th>Place in list</th></tr></thead>
+            <tbody id="memory-rows"></tbody>
+          </table>
+        </section>
+
         <section class="card code-panel">
           <header class="code-panel__head">
             <svg class="icon code-panel__icon" viewBox="0 0 24 24"><path d="M10 6h11"/><path d="M10 12h11"/><path d="M10 18h11"/><path d="M4 6h1"/><path d="M4 12h1"/><path d="M4 18h1"/></svg>
@@ -116,6 +128,18 @@
   </div>
 
   <script src="js/iso.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/kit-strip.js"></script>
+  <script src="js/kit-sort.js"></script>
+  <script src="js/kit-table.js"></script>
+  <script src="js/kit-list.js"></script>
+  <script src="js/kit-chain.js"></script>
+  <script src="js/kit-stack.js"></script>
+  <script src="js/kit-queue.js"></script>
+  <script src="js/kit-hash.js"></script>
+  <script src="js/kit-tree.js"></script>
+  <script src="js/kit-graph.js"></script>
   <script src="js/course.js"></script>
   <script src="js/lessons/big-o.js"></script>
   <script src="js/lessons/arrays.js"></script>
@@ -123,6 +147,86 @@
   <script src="js/lessons/memory.js"></script>
   <script src="js/lessons/recursion.js"></script>
   <script src="js/lessons/divide-and-conquer.js"></script>
+  <script src="js/lessons/dynamic-arrays.js"></script>
+  <script src="js/lessons/two-pointers.js"></script>
+  <script src="js/lessons/sliding-window.js"></script>
+  <script src="js/lessons/prefix-sums.js"></script>
+  <script src="js/lessons/maximum-subarray.js"></script>
+  <script src="js/lessons/merge-intervals.js"></script>
+  <script src="js/lessons/pattern-matching.js"></script>
+  <script src="js/lessons/kmp.js"></script>
+  <script src="js/lessons/matrices.js"></script>
+  <script src="js/lessons/linked-lists.js"></script>
+  <script src="js/lessons/doubly-linked-lists.js"></script>
+  <script src="js/lessons/fast-slow.js"></script>
+  <script src="js/lessons/reversing-a-list.js"></script>
+  <script src="js/lessons/merge-sorted-lists.js"></script>
+  <script src="js/lessons/lru-cache.js"></script>
+  <script src="js/lessons/balanced-brackets.js"></script>
+  <script src="js/lessons/queues.js"></script>
+  <script src="js/lessons/circular-buffer.js"></script>
+  <script src="js/lessons/deques.js"></script>
+  <script src="js/lessons/monotonic-stack.js"></script>
+  <script src="js/lessons/monotonic-queue.js"></script>
+  <script src="js/lessons/hash-tables.js"></script>
+  <script src="js/lessons/collision-handling.js"></script>
+  <script src="js/lessons/resizing.js"></script>
+  <script src="js/lessons/sets-and-maps.js"></script>
+  <script src="js/lessons/bloom-filters.js"></script>
+  <script src="js/lessons/binary-trees.js"></script>
+  <script src="js/lessons/tree-traversals.js"></script>
+  <script src="js/lessons/lowest-common-ancestor.js"></script>
+  <script src="js/lessons/binary-search-trees.js"></script>
+  <script src="js/lessons/bst-deletion.js"></script>
+  <script src="js/lessons/balanced-trees.js"></script>
+  <script src="js/lessons/tries.js"></script>
+  <script src="js/lessons/segment-trees.js"></script>
+  <script src="js/lessons/binary-heaps.js"></script>
+  <script src="js/lessons/building-a-heap.js"></script>
+  <script src="js/lessons/priority-queues.js"></script>
+  <script src="js/lessons/top-k.js"></script>
+  <script src="js/lessons/median-of-a-stream.js"></script>
+  <script src="js/lessons/heap-sort.js"></script>
+  <script src="js/lessons/graph-representation.js"></script>
+  <script src="js/lessons/breadth-first-search.js"></script>
+  <script src="js/lessons/depth-first-search.js"></script>
+  <script src="js/lessons/connected-components.js"></script>
+  <script src="js/lessons/cycle-detection.js"></script>
+  <script src="js/lessons/topological-sort.js"></script>
+  <script src="js/lessons/strongly-connected-components.js"></script>
+  <script src="js/lessons/shortest-paths.js"></script>
+  <script src="js/lessons/bellman-ford.js"></script>
+  <script src="js/lessons/floyd-warshall.js"></script>
+  <script src="js/lessons/union-find.js"></script>
+  <script src="js/lessons/minimum-spanning-trees.js"></script>
+  <script src="js/lessons/prims-algorithm.js"></script>
+  <script src="js/lessons/binary-search.js"></script>
+  <script src="js/lessons/binary-search-on-answer.js"></script>
+  <script src="js/lessons/simple-sorts.js"></script>
+  <script src="js/lessons/merge-sort.js"></script>
+  <script src="js/lessons/quick-sort.js"></script>
+  <script src="js/lessons/quickselect.js"></script>
+  <script src="js/lessons/counting-radix-sort.js"></script>
+  <script src="js/lessons/stability-and-limits.js"></script>
+  <script src="js/lessons/interval-scheduling.js"></script>
+  <script src="js/lessons/huffman-coding.js"></script>
+  <script src="js/lessons/when-greedy-fails.js"></script>
+  <script src="js/lessons/subsets.js"></script>
+  <script src="js/lessons/permutations.js"></script>
+  <script src="js/lessons/n-queens.js"></script>
+  <script src="js/lessons/maze.js"></script>
+  <script src="js/lessons/memoization.js"></script>
+  <script src="js/lessons/tabulation.js"></script>
+  <script src="js/lessons/grid-paths.js"></script>
+  <script src="js/lessons/knapsack.js"></script>
+  <script src="js/lessons/coin-change.js"></script>
+  <script src="js/lessons/longest-increasing-subsequence.js"></script>
+  <script src="js/lessons/sequences.js"></script>
+  <script src="js/lessons/edit-distance.js"></script>
+  <script src="js/lessons/bits-and-masks.js"></script>
+  <script src="js/lessons/bit-tricks.js"></script>
+  <script src="js/lessons/bitsets.js"></script>
+  <script src="js/lessons/p-vs-np.js"></script>
   <script src="js/app.js"></script>
   <script src="../assets/home-button.js" data-mount=".topbar" defer></script>
 </body>

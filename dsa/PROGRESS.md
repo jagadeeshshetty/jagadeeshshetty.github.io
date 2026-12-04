@@ -2,7 +2,7 @@
 
 This is the project's memory. **Read it before starting work, and update it before you finish.** Every lesson adds an entry to the lesson log and lists any new reusable pattern. The next lesson then starts from everything already built, instead of rebuilding it.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Status
 
@@ -14,8 +14,88 @@ Last updated: 2026-12-03
 | 4 | Memory & Pointers | [js/lessons/memory.js](js/lessons/memory.js) | 7 | Done; forward transitions measured, backward ones extrapolated |
 | 5 | Recursion | [js/lessons/recursion.js](js/lessons/recursion.js) | 7 | Done; forward transitions measured, backward ones extrapolated |
 | 6 | Divide & Conquer | [js/lessons/divide-and-conquer.js](js/lessons/divide-and-conquer.js) | 7 | Done; forward transitions measured, backward ones extrapolated |
+| 7 | Dynamic Arrays | [js/lessons/dynamic-arrays.js](js/lessons/dynamic-arrays.js) | 7 | Done (Scene engine); every step compared with the reference |
+| 8 | Two Pointers | [js/lessons/two-pointers.js](js/lessons/two-pointers.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 9 | Sliding Window | [js/lessons/sliding-window.js](js/lessons/sliding-window.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 10 | Prefix Sums | [js/lessons/prefix-sums.js](js/lessons/prefix-sums.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 11 | Maximum Subarray | [js/lessons/maximum-subarray.js](js/lessons/maximum-subarray.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 12 | Merge Intervals | [js/lessons/merge-intervals.js](js/lessons/merge-intervals.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 13 | Pattern Matching | [js/lessons/pattern-matching.js](js/lessons/pattern-matching.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 14 | KMP Search | [js/lessons/kmp.js](js/lessons/kmp.js) | 6 | Done (Scene engine); every step compared with the reference |
+| 15 | 2D Arrays | [js/lessons/matrices.js](js/lessons/matrices.js) | 5 | Done (Scene engine); every step compared with the reference |
+| 16 | Singly Linked Lists | [js/lessons/linked-lists.js](js/lessons/linked-lists.js) | 7 | Done (Scene engine); compared with the reference |
+| 17 | Doubly Linked Lists | [js/lessons/doubly-linked-lists.js](js/lessons/doubly-linked-lists.js) | 6 | Done (Scene engine); compared with the reference |
+| 18 | Fast & Slow Pointers | [js/lessons/fast-slow.js](js/lessons/fast-slow.js) | 7 | Done (Scene engine); compared with the reference |
+| 19 | Reversing a List | [js/lessons/reversing-a-list.js](js/lessons/reversing-a-list.js) | 8 | Done (Scene engine); compared with the reference |
+| 20 | Merging Sorted Lists | [js/lessons/merge-sorted-lists.js](js/lessons/merge-sorted-lists.js) | 6 | Done (Scene engine); compared with the reference |
+| 21 | LRU Cache | [js/lessons/lru-cache.js](js/lessons/lru-cache.js) | 6 | Done (Scene engine); compared with the reference |
+| 22 | Balanced Brackets | [js/lessons/balanced-brackets.js](js/lessons/balanced-brackets.js) | 6 | Done (Scene engine); compared with the reference |
+| 23 | Queues | [js/lessons/queues.js](js/lessons/queues.js) | 6 | Done (Scene engine); compared with the reference |
+| 24 | Circular Buffer | [js/lessons/circular-buffer.js](js/lessons/circular-buffer.js) | 6 | Done (Scene engine); compared with the reference |
+| 25 | Deques | [js/lessons/deques.js](js/lessons/deques.js) | 8 | Done (Scene engine); compared with the reference |
+| 26 | Monotonic Stack | [js/lessons/monotonic-stack.js](js/lessons/monotonic-stack.js) | 8 | Done (Scene engine); compared with the reference |
+| 27 | Monotonic Queue | [js/lessons/monotonic-queue.js](js/lessons/monotonic-queue.js) | 6 | Done (Scene engine); compared with the reference |
+| 28 | Hash Tables | [js/lessons/hash-tables.js](js/lessons/hash-tables.js) | 6 | Done (Scene engine); compared with the reference |
+| 29 | Collision Handling | [js/lessons/collision-handling.js](js/lessons/collision-handling.js) | 6 | Done (Scene engine); compared with the reference |
+| 30 | Resizing & Rehashing | [js/lessons/resizing.js](js/lessons/resizing.js) | 5 | Done (Scene engine); compared with the reference |
+| 31 | Sets & Maps | [js/lessons/sets-and-maps.js](js/lessons/sets-and-maps.js) | 6 | Done (Scene engine); compared with the reference |
+| 32 | Bloom Filters | [js/lessons/bloom-filters.js](js/lessons/bloom-filters.js) | 6 | Done (Scene engine); compared with the reference |
+| 33 | Binary Trees | [js/lessons/binary-trees.js](js/lessons/binary-trees.js) | 6 | Done (Scene engine); compared with the reference |
+| 34 | Tree Traversals | [js/lessons/tree-traversals.js](js/lessons/tree-traversals.js) | 5 | Done (Scene engine); compared with the reference |
+| 35 | Lowest Common Ancestor | [js/lessons/lowest-common-ancestor.js](js/lessons/lowest-common-ancestor.js) | 6 | Done (Scene engine); compared with the reference |
+| 36 | Binary Search Trees | [js/lessons/binary-search-trees.js](js/lessons/binary-search-trees.js) | 6 | Done (Scene engine); compared with the reference |
+| 37 | BST Deletion | [js/lessons/bst-deletion.js](js/lessons/bst-deletion.js) | 6 | Done (Scene engine); compared with the reference |
+| 38 | Balanced Trees | [js/lessons/balanced-trees.js](js/lessons/balanced-trees.js) | 6 | Done (Scene engine); compared with the reference |
+| 39 | Tries | [js/lessons/tries.js](js/lessons/tries.js) | 6 | Done (Scene engine); compared with the reference |
+| 40 | Segment Trees | [js/lessons/segment-trees.js](js/lessons/segment-trees.js) | 6 | Done (Scene engine); compared with the reference |
+| 41 | Binary Heaps | [js/lessons/binary-heaps.js](js/lessons/binary-heaps.js) | 6 | Done (Scene engine); compared with the reference |
+| 42 | Building a Heap | [js/lessons/building-a-heap.js](js/lessons/building-a-heap.js) | 6 | Done (Scene engine); compared with the reference |
+| 43 | Priority Queues | [js/lessons/priority-queues.js](js/lessons/priority-queues.js) | 6 | Done (Scene engine); compared with the reference |
+| 44 | Top-K Problems | [js/lessons/top-k.js](js/lessons/top-k.js) | 6 | Done (Scene engine); compared with the reference |
+| 45 | Median of a Stream | [js/lessons/median-of-a-stream.js](js/lessons/median-of-a-stream.js) | 6 | Done (Scene engine); compared with the reference |
+| 46 | Heap Sort | [js/lessons/heap-sort.js](js/lessons/heap-sort.js) | 6 | Done (Scene engine); compared with the reference |
+| 47 | Graph Representation | [js/lessons/graph-representation.js](js/lessons/graph-representation.js) | 6 | Done (Scene engine); compared with the reference |
+| 48 | Breadth-First Search | [js/lessons/breadth-first-search.js](js/lessons/breadth-first-search.js) | 5 | Done (Scene engine); compared with the reference |
+| 49 | Depth-First Search | [js/lessons/depth-first-search.js](js/lessons/depth-first-search.js) | 6 | Done (Scene engine); compared with the reference |
+| 50 | Connected Components | [js/lessons/connected-components.js](js/lessons/connected-components.js) | 5 | Done (Scene engine); compared with the reference |
+| 51 | Cycle Detection | [js/lessons/cycle-detection.js](js/lessons/cycle-detection.js) | 5 | Done (Scene engine); compared with the reference |
+| 52 | Topological Sort | [js/lessons/topological-sort.js](js/lessons/topological-sort.js) | 6 | Done (Scene engine); compared with the reference |
+| 53 | Strongly Connected Components | [js/lessons/strongly-connected-components.js](js/lessons/strongly-connected-components.js) | 7 | Done (Scene engine); compared with the reference |
+| 54 | Shortest Paths | [js/lessons/shortest-paths.js](js/lessons/shortest-paths.js) | 6 | Done (Scene engine); compared with the reference |
+| 55 | Bellman–Ford | [js/lessons/bellman-ford.js](js/lessons/bellman-ford.js) | 6 | Done (Scene engine); compared with the reference |
+| 56 | Floyd–Warshall | [js/lessons/floyd-warshall.js](js/lessons/floyd-warshall.js) | 6 | Done (Scene engine); compared with the reference |
+| 57 | Union-Find | [js/lessons/union-find.js](js/lessons/union-find.js) | 6 | Done (Scene engine); compared with the reference |
+| 58 | Minimum Spanning Trees | [js/lessons/minimum-spanning-trees.js](js/lessons/minimum-spanning-trees.js) | 5 | Done (Scene engine); compared with the reference |
+| 59 | Prim’s Algorithm | [js/lessons/prims-algorithm.js](js/lessons/prims-algorithm.js) | 6 | Done (Scene engine); compared with the reference |
+| 60 | Binary Search | [js/lessons/binary-search.js](js/lessons/binary-search.js) | 7 | Done (Scene engine); compared with the reference |
+| 61 | Binary Search on the Answer | [js/lessons/binary-search-on-answer.js](js/lessons/binary-search-on-answer.js) | 6 | Done (Scene engine); compared with the reference |
+| 62 | Simple Sorts | [js/lessons/simple-sorts.js](js/lessons/simple-sorts.js) | 8 | Done (Scene engine); compared with the reference |
+| 63 | Merge Sort | [js/lessons/merge-sort.js](js/lessons/merge-sort.js) | 6 | Done (Scene engine); compared with the reference |
+| 64 | Quick Sort | [js/lessons/quick-sort.js](js/lessons/quick-sort.js) | 6 | Done (Scene engine); compared with the reference |
+| 65 | Quickselect | [js/lessons/quickselect.js](js/lessons/quickselect.js) | 6 | Done (Scene engine); compared with the reference |
+| 66 | Counting & Radix Sort | [js/lessons/counting-radix-sort.js](js/lessons/counting-radix-sort.js) | 8 | Done (Scene engine); compared with the reference |
+| 67 | Stability & the Sorting Limit | [js/lessons/stability-and-limits.js](js/lessons/stability-and-limits.js) | 7 | Done (Scene engine); compared with the reference |
+| 68 | Interval Scheduling | [js/lessons/interval-scheduling.js](js/lessons/interval-scheduling.js) | 6 | Done (Scene engine); compared with the reference |
+| 69 | Huffman Coding | [js/lessons/huffman-coding.js](js/lessons/huffman-coding.js) | 6 | Done (Scene engine); compared with the reference |
+| 70 | When Greedy Fails | [js/lessons/when-greedy-fails.js](js/lessons/when-greedy-fails.js) | 6 | Done (Scene engine); compared with the reference |
+| 71 | Subsets | [js/lessons/subsets.js](js/lessons/subsets.js) | 5 | Done (Scene engine); compared with the reference |
+| 72 | Permutations | [js/lessons/permutations.js](js/lessons/permutations.js) | 7 | Done (Scene engine); compared with the reference |
+| 73 | N-Queens | [js/lessons/n-queens.js](js/lessons/n-queens.js) | 6 | Done (Scene engine); compared with the reference |
+| 74 | Solving a Maze | [js/lessons/maze.js](js/lessons/maze.js) | 6 | Done (Scene engine); compared with the reference |
+| 75 | Memoization | [js/lessons/memoization.js](js/lessons/memoization.js) | 6 | Done (Scene engine); compared with the reference |
+| 76 | Tabulation | [js/lessons/tabulation.js](js/lessons/tabulation.js) | 6 | Done (Scene engine); compared with the reference |
+| 77 | Grid Paths | [js/lessons/grid-paths.js](js/lessons/grid-paths.js) | 6 | Done (Scene engine); compared with the reference |
+| 78 | Knapsack | [js/lessons/knapsack.js](js/lessons/knapsack.js) | 6 | Done (Scene engine); compared with the reference |
+| 79 | Coin Change | [js/lessons/coin-change.js](js/lessons/coin-change.js) | 6 | Done (Scene engine); compared with the reference |
+| 80 | Longest Increasing Subsequence | [js/lessons/longest-increasing-subsequence.js](js/lessons/longest-increasing-subsequence.js) | 6 | Done (Scene engine); compared with the reference |
+| 81 | Sequences | [js/lessons/sequences.js](js/lessons/sequences.js) | 6 | Done (Scene engine); compared with the reference |
+| 82 | Edit Distance | [js/lessons/edit-distance.js](js/lessons/edit-distance.js) | 5 | Done (Scene engine); compared with the reference |
+| 83 | Bits & Masks | [js/lessons/bits-and-masks.js](js/lessons/bits-and-masks.js) | 6 | Done (Scene engine); compared with the reference |
+| 84 | Bit Tricks | [js/lessons/bit-tricks.js](js/lessons/bit-tricks.js) | 7 | Done (Scene engine); compared with the reference |
+| 85 | Bitsets | [js/lessons/bitsets.js](js/lessons/bitsets.js) | 6 | Done (Scene engine); compared with the reference |
+| 86 | P vs NP | [js/lessons/p-vs-np.js](js/lessons/p-vs-np.js) | 6 | Done (Scene engine); compared with the reference |
 
-The Foundations chapter is complete. The other 80 lessons in [js/course.js](js/course.js) are listed in the tree but not built.
+All 86 lessons in [js/course.js](js/course.js) (chapters 1–14) are built.
 
 ## Shared foundation (built once, reused by every lesson)
 
@@ -39,6 +119,28 @@ The Foundations chapter is complete. The other 80 lessons in [js/course.js](js/c
 - Exits: `rise`, `fade` or `pop` (reverse pop), per key, through `play(actors, { exits })`. `pow`/`fpow` shape a rise (Recursion's returning frame: p³ climb, 1 − p² fade). A node that is already hidden is removed at once.
 - Camera: fits the scene, never closer than 2 px per unit; `cam: { at, dur }` times the zoom.
 - Handles interruption (a click mid-animation), resize and reduced motion.
+
+**Scene engine ([js/scene.js](js/scene.js), `Iso.Scene`)**: the second engine, used by every lesson from Dynamic Arrays on. It mirrors the reference's own model, so lessons port from its source with the same numbers.
+- `add(id, { className, markup, props, depth, pivot, draw, setText, update })` once; then `set({ id: target | [segments] })` per step. A segment sets props (x, y, z, o, s, g, custom) with `delay, dur, ease (linear|in|out|inOut|back|drop), arc, path, land, bob, enter, from, fx [squash|shake|hop], cls, text, depth, data`. Actors left out of a step fade out over 260 ms.
+- Camera fits each step (380 ms lead when zooming out); `spot()` glow plate; `flow()` beads.
+- `Iso.timeline([{ at, dur, … }])` turns one clock into chained segments.
+- Lessons on it are `{ scene: (grid, svg) => ({ show(state, { intro }), destroy }), side, code (string), steps: [{ label, chip, body: [p], note: { label, icon: bulb|bolt|warn, text }, lines, state, facts }] }`. `code` may be left out (the panel hides).
+
+**Scene kits**
+- [js/shapes.js](js/shapes.js) `Iso.K`: block, slab, slabParts/sizeSlab, plate, prism, band, guide, feed, pointer/aim, tag/tagText/refit.
+- [js/kit-strip.js](js/kit-strip.js) `Iso.Strip`: the array strip (68.75 pitch), cube placement `cell/top/under`, `DROP`/`POP`/`SLAB_DROP`, the hatched window `band`, `markIndex` to dim index labels.
+- [js/kit-sort.js](js/kit-sort.js) `Iso.SortRow`: a row of cubes (and optional row behind) driven by `{ key, after, row, piles, held, script, bands, marks, lit, found, dim, say }`. When `after` names the previous step, `script` plays swaps, hops, shifts, lifts and looks in order. `face` relabels the cells (Binary Search on the Answer shows sizes 5–12); `behind: { cells, rows }` adds the bucket row. Used by Maximum Subarray, Pattern Matching, KMP and the Sorting & Searching chapter.
+- [js/kit-table.js](js/kit-table.js) `Iso.Table`: rows × cols of small cubes with column labels and quiet row tags (`tag--row`), state `{ values, lit, found, dim, say }`. Used by Merge Intervals and 2D Arrays; meant for the DP tables.
+- [js/kit-list.js](js/kit-list.js) `Iso.List`: linked list on a resizing platform. Nodes in a row or floating off it (`off`), one pointer actor per lane whose `link` swings between targets, head/tail/null/prev tags, a `walk` with cur tag + runner, bead flows along the chain. `{ double: true }` adds prev pointers. Used by Singly/Doubly Linked Lists, Merging Sorted Lists, LRU Cache.
+- [js/kit-chain.js](js/kit-chain.js) `Iso.Chain`: a fixed row of nodes with named cursors (`hops` animate them node to node), straight pointers to neighbours and a wire routed over the back for any other pointer (loops). Used by Fast & Slow Pointers, Reversing a List.
+- [js/kit-stack.js](js/kit-stack.js) `Iso.Stack`: a stack on a platform with an inbox, an out tray, the ops panel and the LIFO tag, state `{ stack, inbox, out, peek, say, cascade, op }`. `Iso.Stack.platTop` is the bare ring platform (used by Monotonic Stack). Used by Balanced Brackets.
+- [js/kit-queue.js](js/kit-queue.js) `Iso.Queue` (front/rear lane, state `{ line, inbox, out, peek, say, cascade }`) and `Iso.Deque` (both ends open, state `{ line, start, back, front, say }`). Used by Queues and Deques.
+- [js/kit-hash.js](js/kit-hash.js) `Iso.Hash`: numbered buckets (one row, or two deep for chains) plus a HASH tray that shows a key's letter sum before it drops in; lookups send a runner along `look.path`; map values ride as tags. `Iso.Hash.key(label, total)` builds a key. Used by Hash Tables, Collision Handling, Sets & Maps.
+- [js/kit-tree.js](js/kit-tree.js) `Iso.Tree`: nodes placed by path ('', 'L', 'LR', '^' = above the root) with `spread` per level; branches drawn on the floor; `walk` + `notes` + `ghost` for searches, `tour` (pre/in/post/level) numbers nodes, `levels` adds depth tags, `marks` puts coral numbers on top, nodes that change place glide (or re-drop when paths would collide). Used by the Trees and Heaps chapters.
+- [js/kit-graph.js](js/kit-graph.js) `Iso.Graph`: nodes at grid points, edges as lines or arrows (`directed`) with optional weight tags; `hot`/`cold` edges, `marks`, and a `tour` of `{ to, from }` hops for a runner. Used by the Graphs chapter. Floyd–Warshall uses `Iso.Table`.
+- Extra cards: a lesson's `cards: [(lesson) => ({ el, update(i) })]` are mounted above the side card and updated each step (Binary Search's search-space and scale cards).
+- The "Order" side card (`side.kind: 'order'`) shows chips that enter with tone `new`; `{ none }` gives a quiet placeholder.
+- The "In memory" card (`steps[i].memory = { head, rows }`) sits between the step card and the pseudocode.
 
 ## Lesson log
 
@@ -100,7 +202,49 @@ The Foundations chapter is complete. The other 80 lessons in [js/course.js](js/c
   - **Level by level:** each depth hops (8 units, 280 ms) 400 ms after the one above, and its "depth k" tag pops.
   - **One branch:** the path gets `is-active`; everything else, edges included, goes `is-out`.
 
+### 7–15. Arrays & Strings (Scene engine)
+- Each is a straight port of the reference scene onto `Iso.Scene` + kits, with paraphrased text. Two Pointers and Sliding Window use the strip directly (sliding window plays several window frames in one step, 1500 ms apart). Prefix Sums uses two strips (totals behind at y 0, values in front at y 192.5).
+- Maximum Subarray, Pattern Matching, KMP: `Iso.SortRow`. Merge Intervals, 2D Arrays: `Iso.Table`.
+
+### 16–21. Linked Lists (Scene engine)
+- Straight ports of the reference's two list kits (`Iso.List`, `Iso.Chain`). Singly Linked Lists adds the memory table card. `Iso.Scene.add` now returns the actor (pointers carry a `link`).
+
+### 22–27. Stacks & Queues (Scene engine)
+- Balanced Brackets: `Iso.Stack`. Queues: `Iso.Queue` + order card. Deques: `Iso.Deque`. Circular Buffer and Monotonic Queue: `Iso.SortRow` (with `markers` head/tail). Monotonic Stack: its own scene on `Iso.Stack.platTop`, input pad → waiting stack → answered pad.
+
+### 28–32. Hashing (Scene engine)
+- Hash Tables, Collision Handling, Sets & Maps: `Iso.Hash`. Resizing: `Iso.SortRow` with a `behind` row of 8 (keys hop back). Bloom Filters: `Iso.SortRow` with `h1`/`h2` markers.
+
+### 33–40. Trees (Scene engine)
+- All on `Iso.Tree`. Pattern: a step's `tree` map says where each node is; moves, drops and branch rewiring fall out of the diff. Tries use `ends` (`is-covered`) for word ends.
+
+### 41–46. Heaps (Scene engine)
+- All on `Iso.Tree` (heap = complete tree). Top-K uses `waiting: true` and the '^' slot for the newcomer.
+
+### 47–59. Graphs (Scene engine)
+- All on `Iso.Graph` except Floyd–Warshall (`Iso.Table`). Graph Representation has no code card.
+
+### 60–67. Sorting & Searching (Scene engine)
+- Binary Search has its own shelf scene (a port of the reference's) with a target block, low/high tags, and two extra cards via `cards`; no code card.
+- The rest run on `Iso.SortRow`: scripted swaps/lifts/shifts/hops continue from the previous step (`after`); merge and counting/radix sorts use the `behind` bucket row. Stability & the Sorting Limit has no code card.
+
+### 68–70. Greedy Algorithms (Scene engine)
+- Interval Scheduling on `Iso.Table` (one cube per booked hour); Huffman Coding and When Greedy Fails on `Iso.Tree` (marks for counts, codes and best totals; `walk` decodes a letter).
+
+### 71–74. Backtracking (Scene engine)
+- Subsets on `Iso.Tree` (`room` sized for the full tree, `tour: 'pre'`); Permutations on `Iso.SortRow` with a lettered `behind` row; N-Queens and Solving a Maze on `Iso.Table` (× for attacked squares, blank blocks for walls).
+
+### 75–82. Dynamic Programming (Scene engine)
+- Memoization on `Iso.Tree` (the memo hit prunes a subtree); the rest on `Iso.Table`, filling rows or cells per step, with `dim` everything off the trace-back path.
+
+### 83–86. Bit Manipulation and Hard Problems (Scene engine)
+- The bit lessons use `Iso.SortRow` with place-value faces (`face`) on both rows: the number in front, the mask or second set behind; shifts run as parallel `shift` scripts. P vs NP uses `Iso.Graph` with a runner `tour` for the checked route.
+
 ## Decisions
+- **Two engines.** The first six lessons stay on `Iso.Stage`. New lessons use `Iso.Scene`, which matches the reference's own tween model, so its numbers port one to one. app.js switches between them per lesson.
+- **Quiet-tag leaders** are grey only on Stage lessons (`.tag--quiet:not([data-actor])`); Scene lessons keep the reference's dark dot.
+- **Active fact rows** tint the row; only a lone chip (or a `best` chip) turns coral, as in the reference. The cost card still colours every chip in its active row.
+- **Measuring = reading the reference's source in the browser** (never downloaded or executed), then comparing every step side by side in screenshots.
 
 - The brand is **Easy DSA**, tagline "Visualize the DSA". Lesson text is paraphrased, never copied.
 - Light is the default theme. The moon button saves the choice under `localStorage["dsa-theme"]`, its own key because the home page shares the origin (it uses `home-theme`).
@@ -122,12 +266,7 @@ The Foundations chapter is complete. The other 80 lessons in [js/course.js](js/c
 
 ## Next up
 
-Foundations is done. The next lesson isn't chosen yet. Likely candidates that reuse what exists:
-- **Dynamic Arrays:** the Arrays strip plus "copy into a bigger array" (move + enter on a second strip).
-- **Queues:** the Stacks trays and hops, with the exit at the other end (FIFO).
-- **Two Pointers:** the Arrays strip with two reader markers.
-- **Linked Lists:** Memory's pointer blocks, sockets and growing arrows, with nodes instead of cells.
-- **Merge Sort / Binary Search:** the Divide & Conquer tree, its walk and the one-branch look.
+Every lesson is built. Next: polish passes (dark mode, backward transitions, deep links) and the placeholder tabs (Practice, Cheatsheets, Challenges, Progress) if wanted.
 
 ## How to add a lesson (checklist)
 
