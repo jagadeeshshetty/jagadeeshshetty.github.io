@@ -12,7 +12,7 @@ You are working on **Easy DSA**, a vanilla HTML/CSS/JS course on data structures
 
 - **No frameworks, build tools, packages or CDNs.** Plain `<script>` files that share globals: `Iso`, `Course`, `Lessons`.
 - **Match the reference closely, down to small details.** Measure its timings and geometry in a browser instead of guessing.
-- **Don't copy the reference's words or brand.** Paraphrase lesson text. The brand is "Easy DSA".
+- **Step text follows the reference.** Step titles, body paragraphs and notes match the reference's wording (the user's call, 2026-12-04). Don't copy its brand: ours is "Easy DSA".
 - **Steps diff, they never rebuild.** Keep actor keys stable; animate only what the step changes. See DESIGN.md §3.
 - **Colours come from CSS tokens and classes**, never inline fills in lesson SVG.
 - **Ask the user before** downloading anything (fonts included), publishing or deploying, or adding a dependency.

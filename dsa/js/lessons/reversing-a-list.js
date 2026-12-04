@@ -20,43 +20,43 @@ reverse(head):
     steps: [
       {
         label: 'Turn every pointer round', chip: 'Problem',
-        body: ['This list reads 12, 20, 27, 33. Reverse it so it reads 33, 27, 20, 12.', 'With an array you’d swap values. With a linked list the nodes can stay exactly where they are: only the <strong>pointers</strong> have to turn around.'],
+        body: ['This list reads 12, 20, 27, 33. Reverse it, so it reads 33, 27, 20, 12.', 'With an array you would swap values. With a linked list the nodes can stay exactly where they are: only the <strong>pointers</strong> need to turn round.'],
         state: { next: N('b', 'c', 'd', null), head: 'a', flow: true }, facts: facts('nothing yet', '12 → 20 → 27 → 33'),
       },
       {
         label: 'Three cursors', chip: 'Setup',
-        body: ['Turning 12’s pointer around would cut off the rest of the list, so grab it first: <em>next</em> remembers the node after <em>cur</em>.', '<em>prev</em> is what cur should point to instead. For the first node that’s nothing at all: it will become the new end.'],
-        note: { label: 'Watch out', icon: 'warn', text: 'Forget to save next and the rest of the list is lost the instant you rewrite the pointer.' },
+        body: ['Turning 12’s pointer round would cut off the rest of the list, so first take hold of it: <em>next</em> remembers the node after <em>cur</em>.', '<em>prev</em> is what cur should point at instead. For the first node that is nothing at all: it will be the new end.'],
+        note: { label: 'Watch out', icon: 'warn', text: 'Forget to save next and the rest of the list is unreachable the moment you rewrite the pointer.' },
         lines: [2, 3, 5], state: { next: N('b', 'c', 'd', null), head: 'a', cursors: { prev: 'before', cur: 'a', next: 'b' } }, facts: facts('nothing yet', '12 → 20 → 27 → 33'),
       },
       {
         label: 'Turn the pointer', chip: 'Rewrite',
-        body: ['Now it’s safe. <strong>cur.next ← prev</strong>: 12 stops pointing to 20 and points back at nothing.', 'For the moment the list is in two pieces, and the cursors hold one end of each.'],
+        body: ['Now it is safe. <strong>cur.next ← prev</strong>: 12 stops pointing at 20 and points back at nothing.', 'The list is in two pieces for the moment, and the cursors are holding one end of each.'],
         lines: [6], state: { next: N(null, 'c', 'd', null), head: 'a', cursors: { prev: 'before', cur: 'a', next: 'b' }, fresh: ['a'] }, facts: facts('12', '20 → 27 → 33'),
       },
       {
         label: 'Step along', chip: 'Advance',
-        body: ['All three cursors move on one node: prev takes cur’s place, cur takes next’s, and next looks one further ahead.', 'Everything behind cur is already reversed. Everything from cur onward is untouched.'],
+        body: ['All three cursors move one node on: prev takes cur’s place, cur takes next’s, and next looks one further.', 'Everything behind cur is already reversed. Everything from cur onwards is untouched.'],
         lines: [7, 8, 5], state: { next: N(null, 'c', 'd', null), head: 'a', cursors: { prev: 'a', cur: 'b', next: 'c' } }, facts: facts('12', '20 → 27 → 33'),
       },
       {
         label: 'Again', chip: 'Rewrite',
-        body: ['The same two moves. 20’s pointer swings back to 12, then the cursors step along.', 'Each time, one more node joins the reversed part.'],
+        body: ['The same two moves. 20’s pointer swings back to 12, then the cursors step along.', 'One node joins the reversed part each time.'],
         lines: [5, 6, 7, 8], state: { next: N(null, 'a', 'd', null), head: 'a', cursors: { prev: 'b', cur: 'c', next: 'd' }, fresh: ['b'] }, facts: facts('20 → 12', '27 → 33'),
       },
       {
         label: 'And again', chip: 'Rewrite',
-        body: ['27 now points back to 20. Looking ahead, next finds nothing after 33: one node left.'],
+        body: ['27 now points back at 20. Looking ahead, next finds nothing after 33: one node to go.'],
         lines: [5, 6, 7, 8], state: { next: N(null, 'a', 'b', null), head: 'a', cursors: { prev: 'c', cur: 'd', next: 'after' }, fresh: ['c'] }, facts: facts('27 → 20 → 12', '33'),
       },
       {
         label: 'Off the end', chip: 'Rewrite',
-        body: ['33 turns to point at 27, and cur steps off the end of the list. Nothing is left to turn around, so the loop ends.', 'prev is standing on 33: the last node handled.'],
+        body: ['33 turns to point at 27, and cur steps off the end of the list. There is nothing left to turn round, so the loop stops.', 'prev is standing on 33: the last node that was handled.'],
         lines: [4, 6, 7, 8], state: { next: N(null, 'a', 'b', 'c'), head: 'a', cursors: { prev: 'd', cur: 'after' }, fresh: ['d'] }, facts: facts('33 → 27 → 20 → 12', 'nothing'),
       },
       {
         label: 'A new head', chip: 'Result',
-        body: ['One thing is still wrong: head points to 12, which is now the end. Move it to where prev is.', 'The list reads 33, 27, 20, 12. No node moved and none was copied: one pass and three cursors of extra memory.'],
+        body: ['One thing is still wrong: head points at 12, which is now the end. Move it to where prev is.', 'The list reads 33, 27, 20, 12. No node moved and none was copied: one pass, and three cursors of extra memory.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(n) time, O(1) extra space.' },
         lines: [9], state: { next: N(null, 'a', 'b', 'c'), head: 'd', flow: true }, facts: facts('33 → 27 → 20 → 12', 'nothing', 'Reversed in place.'),
       },

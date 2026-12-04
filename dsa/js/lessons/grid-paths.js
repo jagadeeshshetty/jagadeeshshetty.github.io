@@ -16,23 +16,23 @@ count_paths(rows, cols):
 `,
     steps: [
       {
-        label: 'Only right, only forward', chip: 'Problem',
-        body: ['A robot stands on the back-left square of a 3 × 4 grid. It can step one square right or one square forward, never back. How many different routes lead it to the opposite corner?', 'Begin with what’s certain: there’s exactly one way to be where it already stands.'],
+        label: 'Only right, only down', chip: 'Problem',
+        body: ['A robot stands on the back-left square of a 3 × 4 grid. It can step one square right or one square forward, never back. How many different routes take it to the opposite corner?', 'Start with what is certain: there is exactly one way to be where it already is.'],
         state: { values: where((r, c) => r === 0 && c === 0), say: { at: '0,0', text: 'start' } }, facts: facts(1, '–'),
       },
       {
         label: 'The edges are easy', chip: 'Base case',
-        body: ['Along the back row the robot can only have kept moving right. Down the left column it can only have kept moving forward.', 'So there’s one route to each of those squares.'],
+        body: ['Along the back row the robot can only have kept going right. Along the left column it can only have kept coming forward.', 'One route to each of those squares.'],
         lines: [2], state: { values: where((r, c) => r === 0 || c === 0) }, facts: facts(6, '–'),
       },
       {
-        label: 'From behind or from the left', chip: 'Rule',
-        body: ['Every other square can be entered in just two ways: from the square behind it, or from the square on its left.', 'So its routes are the routes to those two, added together. For this square, 1 + 1 = 2.'],
+        label: 'Arrive from behind or from the left', chip: 'Rule',
+        body: ['Any other square can be entered in only two ways: from the square behind it, or from the square to its left.', 'So the routes to it are the routes to those two, added together. For this square, 1 + 1 = 2.'],
         lines: [5], state: { values: where((r, c) => r === 0 || c === 0 || (r === 1 && c === 1)), lit: ['0,1', '1,0'], found: ['1,1'], say: { at: '1,1', text: '1 + 1 = 2' } }, facts: facts(7, '–'),
       },
       {
         label: 'Fill the row', chip: 'Step',
-        body: ['Continue along the row. Each square adds the one behind it and the one on its left, both already filled in.', '2 + 1 = 3, then 3 + 1 = 4.'],
+        body: ['Carry on along the row. Each square adds the one behind it and the one to its left, both already filled in.', '2 + 1 = 3, then 3 + 1 = 4.'],
         lines: [3, 4, 5], state: { values: where((r, c) => r < 2 || c === 0), lit: ['0,3', '1,2'], found: ['1,3'], say: { at: '1,3', text: '1 + 3 = 4' } }, facts: facts(9, '–'),
       },
       {
@@ -42,7 +42,7 @@ count_paths(rows, cols):
       },
       {
         label: 'One table, many questions', chip: 'Result',
-        body: ['Each square was filled once, from two neighbours. The same table copes with the usual variations.', 'A blocked square just gets 0. If squares have costs and you want the cheapest route, take the <em>smaller</em> of the two neighbours instead of adding them.'],
+        body: ['Each square was filled once, from two neighbours. The same table handles the usual twists.', 'A blocked square simply gets 0. If squares have costs and you want the cheapest route, take the <em>smaller</em> of the two neighbours instead of adding them.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(rows × columns) time. Only the previous row is ever read, so one row of memory is enough.' },
         state: { values: where(() => true), found: ['2,3'] }, facts: facts(12, 10),
       },

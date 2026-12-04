@@ -246,7 +246,7 @@ All 86 lessons in [js/course.js](js/course.js) (chapters 1–14) are built.
 - **Active fact rows** tint the row; only a lone chip (or a `best` chip) turns coral, as in the reference. The cost card still colours every chip in its active row.
 - **Measuring = reading the reference's source in the browser** (never downloaded or executed), then comparing every step side by side in screenshots.
 
-- The brand is **Easy DSA**, tagline "Visualize the DSA". Lesson text is paraphrased, never copied.
+- The brand is **Easy DSA**, tagline "Visualize the DSA". Step text (titles, body paragraphs, notes) follows the reference’s wording, by the user’s choice (2026-12-04). All 529 steps were checked against it in the browser. Side-card facts and code are still our own.
 - Light is the default theme. The moon button saves the choice under `localStorage["dsa-theme"]`, its own key because the home page shares the origin (it uses `home-theme`).
 - The site-wide home button (`../assets/home-button.js`, outside this folder) mounts inline at the start of `.topbar` via `data-mount`. It is the only script from outside `dsa/`.
 - Local only: not published or deployed.

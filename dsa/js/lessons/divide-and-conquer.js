@@ -167,28 +167,28 @@
     ],
     steps: [
       {
-        label: 'Too big', chip: 'Concept', title: 'Too big to do at once',
-        body: '<p>Plenty of problems are hard at full size and trivial when tiny. Sorting eight cards takes some thought; sorting one card takes none.</p><p><strong>Divide and conquer</strong> is the recipe that gets you from one to the other: split the problem, solve the pieces, then join their answers.</p>',
+        label: 'Too big to do at once', chip: 'Concept', title: 'Too big to do at once',
+        body: '<p>Some problems are hard at full size and easy when they are tiny. Sorting eight cards takes thought. Sorting one card takes none.</p><p><strong>Divide and conquer</strong> is a recipe for getting from the first to the second: split the problem, solve the pieces, and join their answers.</p>',
         state: { depth: 0, say: 'a problem of size 8' }, facts: shape(1, 8, 1),
       },
       {
         label: 'Divide', chip: 'Step', title: 'Divide',
-        body: '<p>Cut the problem into smaller problems of the same kind, usually two halves: two problems of size 4.</p><p>Nothing is solved yet. But each half can now be treated with exactly the same method, and that is where recursion comes in.</p>',
+        body: '<p>Cut the problem into smaller problems of the same kind. Most often that means in half: two problems of size 4.</p><p>Nothing has been solved yet. But each half can now be handled by the very same method, which is where recursion comes in.</p>',
         focus: [4, 4], state: { depth: 1, look: 'split' }, facts: shape(2, 4, 2),
       },
       {
-        label: 'Until trivial', chip: 'Step', title: 'Until it is trivial',
-        body: '<p>Halve each half, then halve again, until the pieces can’t get any smaller. A piece of size 1 needs no work at all: that is the <strong>base case</strong>.</p><p>Going from 8 to 1 takes three cuts. Going from n to 1 takes log n.</p>',
+        label: 'Until it is trivial', chip: 'Step', title: 'Until it is trivial',
+        body: '<p>Each half is halved again, and again, until the pieces cannot get smaller. A piece of size 1 needs no work: that is the <strong>base case</strong>.</p><p>Halving 8 reaches 1 in three cuts. Halving n takes log n.</p>',
         focus: [2, 5], state: { depth: 3, look: 'leaves' }, facts: shape(8, 1, 4),
       },
       {
-        label: 'Combine', chip: 'Step', title: 'Combine on the way back',
-        body: '<p>Now the answers flow upward. Two finished pieces are joined into the answer for the piece above them, all the way to the top.</p><p>The numbers show the order pieces finish in. A whole is never finished before both of its halves.</p>',
+        label: 'Combine on the way back', chip: 'Step', title: 'Combine on the way back',
+        body: '<p>Now the answers travel upward. Two solved pieces are joined into the answer for the piece above them, and so on to the top.</p><p>The numbers show the order pieces are finished in. Both halves are always done before the whole they belong to.</p>',
         focus: [5, 6], state: { depth: 3, look: 'marks' }, facts: shape(8, 1, 4, 'In merge sort, this joining step is the merge.'),
       },
       {
-        label: 'Add it up', chip: 'Cost', title: 'Add it up level by level',
-        body: '<p>How much work was that? Look along each level. However the 8 has been cut, the sizes on one level always add up to 8.</p><p>If joining costs time in proportion to the size of the piece, as merging does, each level costs n. There are log n + 1 levels, so the total is about <strong>n log n</strong>.</p>',
+        label: 'Add it up level by level', chip: 'Cost', title: 'Add it up level by level',
+        body: '<p>How much work is that? Look across each level. However the 8 is cut up, the sizes on one level still add up to 8.</p><p>If joining takes time in proportion to the size of the piece, as merging does, every level costs n. There are log n + 1 levels, so the total is about n log n.</p>',
         state: { depth: 3, look: 'levels' },
         facts: { rows: [
           { k: 'Depth 0', v: '1 × 8 = 8' }, { k: 'Depth 1', v: '2 × 4 = 8' }, { k: 'Depth 2', v: '4 × 2 = 8' }, { k: 'Depth 3', v: '8 × 1 = 8' },
@@ -196,14 +196,14 @@
         ] },
       },
       {
-        label: 'One branch', chip: 'Variation', title: 'Or follow only one branch',
-        body: '<p>Some methods split the problem and then only need one of the pieces. Binary search checks the middle and discards the other half.</p><p>That leaves one piece per level, so the work is <strong>log n</strong>. Counting the pieces on each level and the work per piece is how every cost like this is worked out.</p>',
+        label: 'Or follow only one branch', chip: 'Variation', title: 'Or follow only one branch',
+        body: '<p>Some methods split the problem and then need only <em>one</em> of the pieces. Binary search looks at the middle and throws the other half away.</p><p>Then the work is one piece per level: log n in all. Counting pieces per level and work per piece is how every cost of this kind is found.</p>',
         state: { depth: 3, look: 'branch' }, facts: strategies(1),
       },
       {
         label: 'When it fits', chip: 'Result', title: 'When it fits',
-        body: '<p>The recipe works when the pieces are independent: solving one tells you nothing about another. Merge sort, quick sort, binary search and quickselect all follow it.</p><p>When the same small piece keeps turning up inside different big ones, solving it again each time is wasted effort. That is the cue for <strong>dynamic programming</strong>.</p>',
-        note: { label: 'The four strategies', icon: 'bulb', text: 'Divide and conquer, greedy, backtracking and dynamic programming. Most algorithms in this course use one of them.' },
+        body: '<p>It works when the pieces are <strong>independent</strong>: solving one tells you nothing about another. Merge sort, quick sort, binary search and quickselect are all this recipe.</p><p>When the same small piece keeps turning up inside different big ones, solving it afresh each time is wasteful. That is the sign to switch to dynamic programming.</p>',
+        note: { label: 'The four strategies', icon: 'bulb', text: 'Divide and conquer, greedy, backtracking and dynamic programming. Most algorithms in this course are one of them.' },
         state: { depth: 3 }, facts: strategies(-1),
       },
     ],

@@ -29,33 +29,33 @@ code(letter):
     steps: [
       {
         label: 'Short codes for common letters', chip: 'Problem',
-        body: ['A 13-letter message uses just four letters: A eight times, B three times, C and D once each. Giving every letter a 2-bit code costs 26 bits.', 'It would be shorter if A, most of the message, had a 1-bit code. The cost is longer codes for the rare letters. <strong>Huffman coding</strong> finds the best balance.'],
+        body: ['A message of 13 letters uses only four: A eight times, B three times, C and D once each. Giving every letter a 2-bit code takes 26 bits.', 'It would be shorter if A, which is most of the message, had a 1-bit code. The price is longer codes for the rare letters. <strong>Huffman coding</strong> finds the best trade.'],
         state: { tree: START, marks: COUNTS }, facts: facts(['00', '01', '10', '11'], 26, 'Two bits apiece.'),
       },
       {
         label: 'Join the two rarest', chip: 'Step',
-        body: ['Find the two smallest counts: C and D, 1 each. Hang them under a new node worth their sum, 2.', 'From here on the pair counts as one item that appears twice.'],
+        body: ['Find the two smallest counts: C and D, 1 each. Hang them from a new node worth their sum, 2.', 'From now on that pair is treated as a single item that appears twice.'],
         lines: [4, 5, 6, 7], state: { tree: PAIR, marks: COUNTS, lit: ['c', 'd'], found: ['two'], say: { at: 'two', text: '1 + 1 = 2' } }, facts: facts(null, '–'),
       },
       {
         label: 'And again', chip: 'Step',
-        body: ['Three items remain: A at 8, B at 3 and the pair at 2. The two smallest are B and the pair. Join them under a node worth 5.', 'C and D have just dropped a level deeper. Each join makes everything beneath it one bit longer.'],
+        body: ['Three items are left: A at 8, B at 3 and the pair at 2. The two smallest are B and the pair. Join them under a node worth 5.', 'C and D have just sunk a level deeper. Every time something is joined, everything under it gets one bit longer.'],
         lines: [3, 4, 5, 6, 7], state: { tree: FIVE, marks: COUNTS, lit: ['b', 'two'], found: ['five'], say: { at: 'five', text: '3 + 2 = 5' } }, facts: facts(null, '–'),
       },
       {
-        label: 'Until one tree remains', chip: 'Step',
-        body: ['Two items left: A at 8 and the node at 5. Join them into 13, the length of the whole message. That node is the root.', 'A was never one of the two smallest, so it was joined last and sits just under the root.'],
+        label: 'Until one tree is left', chip: 'Step',
+        body: ['Two items left, A at 8 and the node at 5. Join them: 13, the length of the whole message. That node is the root.', 'A was never one of the two smallest, so it was joined last and sits right under the root.'],
         lines: [8], state: { tree: ROOT, marks: COUNTS, lit: ['a', 'five'], found: ['all'] }, facts: facts(null, '–'),
       },
       {
-        label: 'Read codes off the branches', chip: 'Result',
-        body: ['A left step is a 0 and a right step is a 1. Each letter’s code is its path from the root.', 'A is 0. B is 10. C is 110 and D is 111. The message now takes 8 × 1 + 3 × 2 + 1 × 3 + 1 × 3 = 20 bits, down from 26.'],
+        label: 'Read the codes off the branches', chip: 'Result',
+        body: ['Going left is a 0 and going right is a 1. A letter’s code is the path to it from the root.', 'A is 0. B is 10. C is 110 and D is 111. The message takes 8 × 1 + 3 × 2 + 1 × 3 + 1 × 3 = 20 bits, down from 26.'],
         lines: [10, 11, 12], state: { tree: ROOT, marks: CODES, found: ['a', 'b', 'c', 'd'] }, facts: facts(FINAL, 20, 'Six bits saved across thirteen letters.'),
       },
       {
-        label: 'No separators needed', chip: 'Decoding',
-        body: ['Letters only ever sit at branch ends, so no code is the start of another. To decode, begin at the root and follow the bits until you reach a letter: 1, 1, 0 is C. Then begin again at the root.', 'Always joining the two rarest is a greedy rule, and here greedy is provably the best possible.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(n log n) with a min-heap. It’s the final stage of ZIP, JPEG and MP3.' },
+        label: 'No commas needed', chip: 'Decoding',
+        body: ['Letters only ever sit at the ends of branches, so no code is the beginning of another. To decode, start at the root and follow the bits until you land on a letter: 1, 1, 0 is C. Then start again at the root.', 'Always joining the two rarest is a greedy rule, and here greedy is provably the best possible.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(n log n) with a min-heap. It is the last stage of ZIP, JPEG and MP3.' },
         state: { tree: ROOT, marks: CODES, walk: ['all', 'five', 'two', 'c'], found: ['c'] }, facts: facts(FINAL, 20),
       },
     ],

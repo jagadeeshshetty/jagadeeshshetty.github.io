@@ -23,33 +23,33 @@ delete(node):
     steps: [
       {
         label: 'Three cases', chip: 'Problem',
-        body: ['Removing a value from a binary search tree is trickier than adding one, because the gap must be filled without upsetting the order.', 'The method depends on how many children the node has: zero, one or two.'],
+        body: ['Taking a value out of a binary search tree is harder than putting one in, because the hole has to be filled without breaking the order.', 'What to do depends on how many children the node has: none, one or two.'],
         state: { tree: FULL }, facts: facts(8, '–'),
       },
       {
         label: 'No children', chip: 'Case one',
-        body: ['20 is a leaf. Nothing hangs beneath it, so nothing can be upset: detach it from its parent and it’s gone.'],
+        body: ['20 is a leaf. Nothing hangs below it, so nothing can be disturbed: unhook it from its parent and it is gone.'],
         lines: [2, 3], state: { tree: NO20, say: { at: 'n30', text: '20 detached' } }, facts: facts(7, 'a leaf'),
       },
       {
         label: 'One child', chip: 'Case two',
-        body: ['60 has just one child, 65. Everything below 60 already belongs on this side of 70, so the child can move straight up into 60’s spot.'],
+        body: ['60 has a single child, 65. Everything under 60 already belongs on that side of 70, so the child can simply move up into its place.'],
         lines: [4, 5], state: { tree: NO60, lit: ['n65'], say: { at: 'n65', text: 'replaces 60' } }, facts: facts(6, 'one child'),
       },
       {
-        label: 'Two children: a stand-in', chip: 'Case three',
-        body: ['Now remove 50, the root. It has two subtrees and just one spot to hang them from.', 'So keep the node and replace its <em>value</em> with the next one up in order: step right once, then left as far as you can. That gives 65, larger than everything on the left and smaller than the rest on the right.'],
+        label: 'Two children: find a stand-in', chip: 'Case three',
+        body: ['Now delete 50, the root. It has two subtrees and only one place for them to hang.', 'So the node is kept and its <em>value</em> replaced, with the next value up in order: go right once, then left as far as possible. That is 65. It is bigger than everything on the left and smaller than everything else on the right.'],
         lines: [7], state: { tree: NO60, lit: ['n50'], walk: ['n70', 'n65'], notes: ['right once', 'then left to the end'], found: ['n65'] }, facts: facts(6, 'two children'),
       },
       {
-        label: 'Move it in', chip: 'Case three',
-        body: ['65 takes over the root. Removing the stand-in was itself easy: as the leftmost node of its subtree it had no left child, so it fell under one of the first two cases.'],
+        label: 'Swap it in', chip: 'Case three',
+        body: ['65 takes the root’s place. The stand-in was itself easy to remove: being the leftmost of its subtree, it had no left child, so it was one of the first two cases.'],
         lines: [8, 9], state: { tree: NO50, found: ['n65'] }, facts: facts(5, 'two children'),
       },
       {
-        label: 'Order kept', chip: 'Result',
-        body: ['Walk what remains in order: 30, 40, 65, 70, 80. Still sorted, so it’s still a search tree.', 'Every case followed at most one path down the tree.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(height), the same as search and insert.' },
+        label: 'Still in order', chip: 'Result',
+        body: ['Walk what is left in order: 30, 40, 65, 70, 80. Still sorted, so it is still a search tree.', 'Each case walked at most one path down the tree.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(height), like search and insert.' },
         state: { tree: NO50, tour: 'in' }, facts: facts(5, '–', 'Three gone, order intact.'),
       },
     ],

@@ -7,7 +7,7 @@ These rules hold Easy DSA together. Each new lesson follows them, and a change t
 The reference is [Byte-Sized Algorithms](https://byte-sized-algorithms.vercel.app/). We match its layout, data, drawings, animation timings and feel down to small details.
 
 - **Measure, don't guess.** Timings and geometry come from recording the original in a browser: each actor's transform and opacity frame by frame, keyed by its `data-actor`. Where we could not measure (for example, stepping backward in Arrays and Stacks), we extrapolate from the measured rules and say so in [PROGRESS.md](../PROGRESS.md).
-- **Copy the structure, not the words or brand.** Lesson text is paraphrased. The brand is "Easy DSA", not the original's name or designer credit.
+- **Copy the structure and step text, not the brand.** Step titles, bodies and notes follow the reference (the user's choice, 2026-12-04). The brand is "Easy DSA", not the original's name or designer credit.
 - **Within one click of the original.** Measured timings agree within roughly 20–60 ms, which is click latency.
 
 ## 2. Visual language

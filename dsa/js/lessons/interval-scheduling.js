@@ -22,33 +22,33 @@ most_meetings(requests):
     steps: [
       {
         label: 'One room, five requests', chip: 'Problem',
-        body: ['Five meetings all want the same room. Each row is one request, and each block is an hour it needs. No two meetings may overlap.', 'Which should be accepted to fit in <strong>as many meetings as possible</strong>?'],
+        body: ['Five meetings want the same room. Each row is one request, and each block is an hour it needs. Two meetings cannot overlap.', 'Which ones should be accepted to fit in <strong>as many meetings as possible</strong>?'],
         state: { values: HOURS }, facts: facts([], [], 'hour 0'),
       },
       {
-        label: 'A rule that sounds sensible', chip: 'Wrong turn',
-        body: ['A <strong>greedy</strong> algorithm makes one simple choice after another and never undoes any of them. Everything depends on the rule it chooses by.', 'Try “whichever starts first”. That’s D, which keeps the room for six hours. Every other request overlaps it, so just one meeting.'],
+        label: 'A rule that sounds right', chip: 'Wrong turn',
+        body: ['A <strong>greedy</strong> algorithm makes one simple choice after another and never takes one back. The whole question is which rule to choose by.', 'Try “whichever starts first”. That is D, and D holds the room for six hours. Every other request overlaps it: one meeting.'],
         state: { values: HOURS, found: of('D'), dim: of('A', 'B', 'C', 'E'), say: { at: '3,2', text: 'starts first, blocks four' } }, facts: facts(['D'], ['A', 'B', 'C', 'E'], 'hour 6'),
       },
       {
         label: 'Whichever finishes first', chip: 'Rule',
-        body: ['The rule that works: take the meeting that <strong>finishes soonest</strong>. It gives the room back earliest, leaving the most time for the rest.', 'The rows are already in that order. A finishes first, at hour 3. Take it.'],
+        body: ['The rule that works: take the meeting that <strong>finishes earliest</strong>. It hands the room back soonest, leaving the most time for everything else.', 'The rows are already in that order. A finishes first, at hour 3. Take it.'],
         lines: [2, 3, 6, 7], state: { values: HOURS, found: of('A'), say: { at: '0,1', text: 'finishes first' } }, facts: facts(['A'], [], 'hour 3'),
       },
       {
-        label: 'Skip anything that overlaps', chip: 'Step',
-        body: ['Work down the list. B starts at hour 2, while A still has the room. Turn it down.', 'C starts at hour 3, just as A leaves. Take it. Now the room is busy until hour 5.'],
+        label: 'Skip what overlaps', chip: 'Step',
+        body: ['Go down the list. B starts at hour 2, while A still has the room. Turn it down.', 'C starts at hour 3, exactly as A leaves. Take it. The room is now busy until hour 5.'],
         lines: [4, 5, 6, 7], state: { values: HOURS, found: of('A', 'C'), dim: of('B'), say: { at: '2,3', text: 'starts as A ends' } }, facts: facts(['A', 'C'], ['B'], 'hour 5'),
       },
       {
         label: 'One pass to the end', chip: 'Step',
-        body: ['D began back at hour 0: turned down. E starts at hour 5, as C leaves: taken.', 'Three meetings, A, C and E, and every request was looked at once.'],
+        body: ['D started back at hour 0: turned down. E starts at hour 5, as C leaves: taken.', 'Three meetings, A, C and E, and each request was looked at once.'],
         lines: [4, 5, 6, 7], state: { values: HOURS, found: of('A', 'C', 'E'), dim: of('B', 'D'), say: { at: '4,5', text: 'starts as C ends' } }, facts: facts(['A', 'C', 'E'], ['B', 'D'], 'hour 8'),
       },
       {
-        label: 'Why nothing beats it', chip: 'Result',
-        body: ['Take any best possible schedule and look at its first meeting. Swap it for A. A finishes no later, so nothing after it is disturbed, and the schedule is just as long.', 'So some best schedule always starts with the greedy choice. The same argument then covers whatever follows A.'],
-        note: { label: 'Cost', icon: 'bolt', text: 'O(n log n) to sort, then a single pass.' },
+        label: 'Why it cannot be beaten', chip: 'Result',
+        body: ['Take any best possible schedule and look at its first meeting. Swap it for A. A finishes no later, so nothing after it is disturbed, and the schedule is just as long.', 'So there is always a best schedule that starts with the greedy choice. The same argument then applies to whatever comes after A.'],
+        note: { label: 'Cost', icon: 'bolt', text: 'O(n log n) to sort, then one pass.' },
         state: { values: HOURS, found: of('A', 'C', 'E'), dim: of('B', 'D') }, facts: facts(['A', 'C', 'E'], ['B', 'D'], 'hour 8', 'No schedule fits four.'),
       },
     ],
