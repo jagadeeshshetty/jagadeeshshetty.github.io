@@ -10,7 +10,7 @@
     ['id', 'ID', 'Bahasa Indonesia', 'Indonesian'], ['vi', 'VI', 'Tiếng Việt', 'Vietnamese'], ['el', 'EL', 'Ελληνικά', 'Greek'],
     ['uk', 'UA', 'Українська', 'Ukrainian'], ['ru', 'RU', 'Русский', 'Russian'], ['zh-Hans', '简', '简体中文', 'Simplified Chinese'],
     ['zh-Hant', '繁', '繁體中文', 'Traditional Chinese'], ['ja', 'JA', '日本語', 'Japanese'], ['ko', 'KO', '한국어', 'Korean'],
-    ['hi', 'HI', 'हिन्दी', 'Hindi'], ['ar', 'AR', 'العربية', 'Arabic'], ['he', 'HE', 'עברית', 'Hebrew'],
+    ['hi', 'HI', 'हिन्दी', 'Hindi'], ['kn', 'KN', 'ಕನ್ನಡ', 'Kannada'], ['ar', 'AR', 'العربية', 'Arabic'], ['he', 'HE', 'עברית', 'Hebrew'],
   ];
   const RTL = new Set(['ar', 'he']);
   const dicts = {};

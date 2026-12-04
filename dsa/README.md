@@ -24,7 +24,8 @@ Opening `index.html` straight from disk also works in most browsers.
 | Step forward / back | **→** / **←**, the Next and Back buttons, or click a step in "In this lesson" |
 | Jump to a lesson | Click it in the Course tree, or go to `#/<lesson-id>/<step>` (e.g. `#/stacks/3`) |
 | Search lessons | **⌘K** / **Ctrl K** or the search box: recent lessons, chapters, and matches in names, step titles and step text |
-| Language | The globe button: 21 languages, switched in place (remembered in `localStorage`) |
+| Language | The globe button: 22 languages (21 from the reference, plus hand-written Kannada), switched in place (remembered in `localStorage`) |
+| Pseudocode language | The **EN / <language>** switch on the Pseudocode card (shown when the page is not in English). Pseudocode is English by default; the choice is remembered in `localStorage` |
 | Dark mode | The moon button (remembered in `localStorage`) |
 
 ## What's built

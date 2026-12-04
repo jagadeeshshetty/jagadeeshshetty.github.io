@@ -69,8 +69,10 @@
   const codeHtml = (html) => html.replace(/<(\/?)(kw|op|cm)>/g, (_, c, t) => (c ? '</span>' : `<span class="tok-${t}">`));
   // Plain pseudocode: indentation from leading spaces, keywords, arrows and // comments marked up.
   const KW = /\b(?:for each|repeat|return|while|until|error|else|for|if)\b/g;
+  // Pseudocode stays English unless the reader picks the page language for it.
+  const codeInLang = () => localStorage.getItem('dsa-code-lang') === 'site';
   const parseCode = (src) => src.replace(/^\n+|\s+$/g, '').split('\n').map((ln) => {
-    const t = T(ln.trim()), cut = t.indexOf('//'), code = cut < 0 ? t : t.slice(0, cut);
+    const t = codeInLang() ? T(ln.trim()) : ln.trim(), cut = t.indexOf('//'), code = cut < 0 ? t : t.slice(0, cut);
     const html = Iso.esc(code).replace(KW, '<kw>$&</kw>').replace(/[←→]/g, '<op>$&</op>') + (cut < 0 ? '' : `<cm>${Iso.esc(t.slice(cut))}</cm>`);
     return [ln.length - ln.trimStart().length, html];
   });
@@ -377,7 +379,24 @@
     const L = I18N.LANGS.find((x) => x[0] === I18N.lang);
     $('lang-code').textContent = L[1];
     langBtn.setAttribute('aria-label', I18N.f('Language: {name}', { name: L[2] }));
+    paintCodeLang();
   }
+  // EN | <page language> switch for the pseudocode; hidden while the page is in English.
+  const codeLangBox = $('code-lang');
+  function paintCodeLang() {
+    const L = I18N.LANGS.find((x) => x[0] === I18N.lang);
+    codeLangBox.hidden = I18N.lang === 'en';
+    const site = codeLangBox.querySelector('[data-code-lang="site"]');
+    site.textContent = L[1]; site.title = L[2]; site.lang = L[0];
+    const on = codeInLang() ? 'site' : 'en';
+    codeLangBox.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.codeLang === on)));
+  }
+  codeLangBox.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-code-lang]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    localStorage.setItem('dsa-code-lang', b.dataset.codeLang);
+    relang();
+  });
   function openLangs() {
     const per = Math.ceil(I18N.LANGS.length / 2);
     langs.innerHTML = `<div class="langs__panel" role="dialog" aria-label="${Iso.esc(T('Language'))}"><h2 class="eyebrow langs__head">${Iso.esc(T('Language'))}</h2>

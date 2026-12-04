@@ -582,6 +582,11 @@ kbd {
 .code-panel { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 140px; overflow: hidden; }
 .code-panel__head { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; height: 51px; padding: 5px 12px 0 20px; }
 .code-panel__head .card__title { flex: 1 1 0%; }
+.code-lang { display: flex; padding: 2px; border: 1px solid var(--line-strong); border-radius: 8px; }
+.code-lang button { min-width: 30px; height: 22px; padding: 0 7px; border: 0; border-radius: 6px; background: none; color: var(--ink-3); font: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; cursor: pointer; }
+.code-lang button:hover { color: var(--ink); }
+.code-lang button[aria-pressed="true"] { background: var(--coral); color: #fff; cursor: default; }
+.code-lang button:focus-visible { outline: 2px solid var(--coral); outline-offset: 1px; }
 .code-panel__icon { color: var(--coral); font-size: 19px; stroke-width: 2px; }
 .code {
   position: relative;
