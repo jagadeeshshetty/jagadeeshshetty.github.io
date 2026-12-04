@@ -123,6 +123,12 @@
     return s;
   }
 
+  // Leaderless label: a rounded box whose bottom edge is centred on (x, y). o = { x, y, text, w }
+  function pill(o) {
+    const w = Math.max(o.w || 0, Math.round(textWidth(String(o.text)) + 20)), x = o.x - w / 2, y = o.y - 27;
+    return `<rect class="tag__box" x="${r2(x)}" y="${r2(y)}" width="${w}" height="27" rx="7"/><text class="t-tag" x="${r2(o.x)}" y="${r2(y + 14)}">${esc(o.text)}</text>`;
+  }
+
   /* ---------- Stage ---------- */
 
   const DEFS = `<defs>
@@ -162,14 +168,20 @@
    * Actor timing specs (all optional, times in ms from the start of the step):
    *   enter  { type: drop|pop|grow|fade|slide|hover, at, … }   only when the key is new on stage
    *   move   { from:[dx,dy], at, dur, ease, h, squash }         slide or hop in from the old place
-   *   lift   { at, L, ramp }   lifted and hovering (ramp:false = already drawn lifted, hover only)
+   *   lift   { at, L, ramp, bob }   lifted and hovering (ramp:false = already drawn lifted, hover only;
+   *                                   bob:false = hold still, no hover)
    *   unlift { at, L, dur }    come down from a lift
    *   ride   { from, keys:[{ at, to, dur, ease }] }            vertical offset keyframes, ending at 0
    *   waves  [{ at, h, dur }]  little hops;  pulses [{ at, dx, dy }]  nudge and return
    *   shocks [{ at, A }]       knocks from a block landing above
+   *   shake  { at, A, period, dur }  sideways judder that dies away (a stack overflowing)
+   *   leave  { at, dur }       shrink out and hide within the step (give the key a per-step name
+   *                            if it should pop in again on a later step)
    *   morph  { at, dur, ease, draw(e, t) }                     redraw from parameters
    *   clsAt / swapAt           when the new class / new drawing replaces the old one
-   * Exits are given per key to play(): { type: rise|fade, at, dur, dist }.
+   *   clsSteps [{ at, cls }]   a timed run of classes (the last one reached wins; overrides cls)
+   * Exits are given per key to play(): { type: rise|fade|pop, at, dur, dist, pow, fpow }.
+   * rise climbs dist·p^pow (default 2) while opacity falls as 1 - p^fpow (default 1); pop shrinks out.
    */
   function stateAt(n, t) {
     const a = n.a, st = { show: true, op: 1, dx: 0, dy: 0, sx: 1, sy: 1, s: 1, shadow: 0, sAt: a.anchor };
@@ -216,7 +228,7 @@
     if (a.lift && t >= a.lift.at) {
       const u = t - a.lift.at;
       if (a.lift.ramp) st.dy -= a.lift.L * EASE.backOut(Math.min(1, u / 450));
-      if (!reduced.matches) st.dy += bob(u);
+      if (!reduced.matches && a.lift.bob !== false) st.dy += bob(u);
     }
     if (a.unlift) st.dy -= a.unlift.L * (1 - EASE.inOutCubic(prog(t, a.unlift.at, a.unlift.dur || 300)));
     if (a.ride) {
@@ -232,16 +244,24 @@
     for (const w of a.waves || []) { const u = t - w.at; if (u > 0 && u < w.dur) st.dy -= w.h * Math.sin((Math.PI * u) / w.dur); }
     for (const p of a.pulses || []) { const k = nudge(t - p.at); st.dx += p.dx * k; st.dy += p.dy * k; }
     for (const sh of a.shocks || []) squash(st, t - sh.at, sh.A);
+    if (a.shake) { const u = t - a.shake.at, d = a.shake.dur || 520; if (u > 0 && u < d) st.dx += a.shake.A * Math.sin((2 * Math.PI * u) / (a.shake.period || 170)) * (1 - u / d); }
+    if (a.leave) {
+      const p = prog(t, a.leave.at, a.leave.dur || 230);
+      if (p >= 1) return { ...st, show: false };
+      st.op *= 1 - p;
+      st.s *= 1 - 0.6 * p;
+    }
     if (a.blink) st.op *= t < a.blink.in ? 1 - prog(t, a.blink.out, 150) : prog(t, a.blink.in, 180);
     return st;
   }
 
   function exitState(n, t) {
-    const x = n.exit, st = { show: true, op: 1, dx: 0, dy: 0, sx: 1, sy: 1, s: 1, shadow: 0 };
+    const x = n.exit, st = { show: true, op: 1, dx: 0, dy: 0, sx: 1, sy: 1, s: 1, shadow: 0, sAt: n.a.anchor };
     const p = prog(t, x.at || 0, x.dur || 300);
-    if (p >= 1) return { ...st, show: false, gone: true };
-    st.op = 1 - p;
-    if (x.type === 'rise') st.dy = -(x.dist || 40) * p * p;
+    if (p >= 1 || n.hidden) return { ...st, show: false, gone: true }; // nothing to see leave
+    st.op = 1 - Math.pow(p, x.fpow || 1);
+    if (x.type === 'rise') st.dy = -(x.dist || 40) * Math.pow(p, x.pow || 2);
+    if (x.type === 'pop') st.s = 1 - 0.6 * p;
     return st;
   }
 
@@ -250,7 +270,7 @@
     const e = isNew && a.enter;
     if (e) end = (e.at || 0) + (e.type === 'drop' ? Math.sqrt((2 * e.dist) / (e.g || G)) + 500 : e.type === 'hover' ? e.dropAt - (e.at || 0) + 800 : 600);
     if (a.move) end = Math.max(end, a.move.at + a.move.dur + 500);
-    if (a.lift) return Infinity; // keeps hovering
+    if (a.lift) { if (a.lift.bob !== false) return Infinity; end = Math.max(end, a.lift.at + 450); } // a bobbing lift keeps hovering
     if (a.unlift) end = Math.max(end, a.unlift.at + (a.unlift.dur || 300));
     if (a.ride) end = Math.max(end, ...a.ride.keys.map((k) => k.at + (k.dur || 300)));
     if (a.blink) end = Math.max(end, a.blink.in + 180);
@@ -258,7 +278,9 @@
     for (const p of a.pulses || []) end = Math.max(end, p.at + 500);
     for (const sh of a.shocks || []) end = Math.max(end, sh.at + 500);
     if (a.morph) end = Math.max(end, a.morph.at + a.morph.dur);
-    return Math.max(end, a.clsAt || 0, a.swapAt || 0);
+    if (a.shake) end = Math.max(end, a.shake.at + (a.shake.dur || 520));
+    if (a.leave) end = Math.max(end, a.leave.at + (a.leave.dur || 230));
+    return Math.max(end, a.clsAt || 0, a.swapAt || 0, ...(a.clsSteps || []).map((c) => c.at));
   }
 
   // Bring `el` in line with `next` while keeping the same nodes, so CSS transitions can run.
@@ -304,6 +326,7 @@
       for (const [k, n] of this.nodes) {
         if (keys.has(k)) continue;
         n.exit = (opts.exits && opts.exits[k]) || { type: 'rise', at: 20, dist: 40, dur: 300 };
+        n.hidden = n.g.style.display === 'none';
         n.last = '';
         exiting.push(n);
       }
@@ -318,7 +341,7 @@
           if (n.drawn != null) { n.body.innerHTML = n.svg; n.drawn = null; } // an interrupted morph
           n.morphDone = false;
           n.pendingCls = 'actor ' + (a.cls || '');
-          if (!a.clsAt) n.g.setAttribute('class', n.pendingCls);
+          if (!a.clsAt && !a.clsSteps) n.g.setAttribute('class', n.pendingCls);
           n.pendingSvg = a.svg !== n.svg ? a.svg : null;
           if (n.pendingSvg != null && !a.swapAt && !a.morph) { patch(n.body, a.svg); n.svg = a.svg; n.pendingSvg = null; }
           if (a.morph) { n.body.innerHTML = a.svg; n.svg = a.svg; n.pendingSvg = null; }
@@ -394,6 +417,11 @@
     apply(n, st, t) {
       const a = n.a;
       if (n.pendingCls && a.clsAt && t >= a.clsAt) { n.g.setAttribute('class', n.pendingCls); n.pendingCls = null; }
+      if (a.clsSteps && !n.exit) {
+        let c = null;
+        for (const k of a.clsSteps) if (t >= k.at) c = 'actor ' + k.cls;
+        if (c && n.g.getAttribute('class') !== c) n.g.setAttribute('class', c);
+      }
       if (n.pendingSvg != null && a.swapAt && t >= a.swapAt) { patch(n.body, n.pendingSvg); n.svg = n.pendingSvg; n.pendingSvg = null; }
       if (a.morph && !n.exit) {
         const m = a.morph, p = prog(t, m.at, m.dur);
@@ -420,7 +448,8 @@
       }
     }
 
-    // The finished scene plus 58 units of air at the sides and 54 above and below, sitting 16 high.
+    // The finished scene plus 58 units of air at the sides and 54 above and below, sitting 16 high,
+    // and zoomed in no further than 2 px per unit (a lone cube stays cube-sized).
     target() {
       const b = this.box;
       if (!b || !isFinite(b[0])) return this.vb || [0, 0, 100, 100];
@@ -428,6 +457,7 @@
       const aspect = r.width && r.height ? r.width / r.height : 1.63;
       let w = b[2] - b[0] + 116, h = b[3] - b[1] + 108;
       if (w / h < aspect) w = h * aspect; else h = w / aspect;
+      if (r.width && w < r.width / 2) { w = r.width / 2; h = w / aspect; } // never closer than 2 px per unit
       const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2 - 16;
       return [cx - w / 2, cy - h / 2, w, h];
     }
@@ -439,5 +469,5 @@
     }
   }
 
-  window.Iso = { C, S, CELL, P, poly, outline, rect, faceText, slab, slabShadow, plate, block, blockShadow, tag, esc, Stage, EASE };
+  window.Iso = { C, S, CELL, P, poly, outline, rect, faceText, slab, slabShadow, plate, block, blockShadow, tag, pill, esc, Stage, EASE };
 })();

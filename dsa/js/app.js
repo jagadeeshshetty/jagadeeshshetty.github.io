@@ -2,7 +2,8 @@
   const $ = (id) => document.getElementById(id);
   const all = Course.flatMap((c) => c.lessons);
   const built = all.filter((l) => Lessons[l.id]);
-  const stage = new Iso.Stage($('grid'), $('scene'));
+  // Two engines: Iso.Stage for lessons with build(), Iso.Scene for lessons with scene().
+  let stage = new Iso.Stage($('grid'), $('scene')), scene = null, intro = false;
 
   const icon = (d, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24">${d}</svg>`;
   const ICONS = {
@@ -21,7 +22,7 @@
   const done = new Set(JSON.parse(localStorage.getItem('done') || '[]'));
   const save = () => localStorage.setItem('done', JSON.stringify([...done]));
 
-  let cur = null, curStep = -1, lastFacts = null;
+  let cur = null, curStep = -1, lastFacts = null, extras = [];
 
   /* ---------- Sidebar ---------- */
   function renderTree() {
@@ -85,7 +86,19 @@
   }
 
   /* ---------- Lesson ---------- */
-  const codeHtml = (html) => html.replace(/<(\/?)(kw|op)>/g, (_, c, t) => (c ? '</span>' : `<span class="tok-${t}">`));
+  const codeHtml = (html) => html.replace(/<(\/?)(kw|op|cm)>/g, (_, c, t) => (c ? '</span>' : `<span class="tok-${t}">`));
+  // Plain pseudocode: indentation from leading spaces, keywords, arrows and // comments marked up.
+  const KW = /\b(?:for each|repeat|return|while|until|error|else|for|if)\b/g;
+  const parseCode = (src) => src.replace(/^\n+|\s+$/g, '').split('\n').map((ln) => {
+    const t = ln.trim(), cut = t.indexOf('//'), code = cut < 0 ? t : t.slice(0, cut);
+    const html = Iso.esc(code).replace(KW, '<kw>$&</kw>').replace(/[←→]/g, '<op>$&</op>') + (cut < 0 ? '' : `<cm>${Iso.esc(t.slice(cut))}</cm>`);
+    return [ln.length - ln.trimStart().length, html];
+  });
+  const chipHtml = (r) => r.none ? `<span class="order-card__none">${Iso.esc(r.none)}</span>`
+    : r.muted ? `<span class="chip chip--muted">${Iso.esc(r.muted)}</span>`
+    : r.chips ? r.chips.map((c) => `<span class="chip${c.tone ? ' is-' + c.tone : ''}">${c.text}</span>`).join('')
+    : r.v === undefined ? '' : [].concat(r.v).map((v) => `<span class="chip">${Iso.esc(v)}</span>`).join('');
+  const rowKey = (r) => (r.chips ? r.chips.map((c) => c.text).join(' ') : String(r.v));
   const noteHtml = (n) => n ? `<div class="note"><span class="note__icon">${icon(ICONS[n.icon] || ICONS.bulb)}</span><div><span class="eyebrow">${n.label}</span><p>${n.text}</p></div></div>` : '';
 
   function nextBuilt(l) {
@@ -110,10 +123,21 @@
     $('soon').hidden = !!L;
     document.querySelector('.steps').hidden = !L;
     document.querySelector('.rail').hidden = !L;
-    if (!L) { stage.play([]); $('scene').innerHTML = ''; return; }
+    if (!L) { if (scene) { scene.destroy(); scene = null; } stage.token++; stage.dead = true; $('scene').innerHTML = ''; return; }
 
-    $('code').innerHTML = L.code.map(([ind, html], i) =>
+    if (scene) { scene.destroy(); scene = null; }
+    if (L.scene) { stage.token++; scene = L.scene($('grid'), $('scene')); intro = true; }
+    else if (!stage.grid.isConnected || stage.dead) { stage = new Iso.Stage($('grid'), $('scene')); }
+    if (L.scene) stage.dead = true;
+    const code = typeof L.code === 'string' ? parseCode(L.code) : L.code || [];
+    document.querySelector('.code-panel').hidden = !L.code;
+    $('memory').hidden = !L.steps[0].memory;
+    $('code').innerHTML = code.map(([ind, html], i) =>
       `<span class="code__line${ind === 0 && html ? ' is-head' : ''}" style="--indent:${ind}"><i>${i + 1}</i><span>${codeHtml(html) || ' '}</span></span>`).join('');
+    // Lesson-made cards: L.cards = [(lesson) => ({ el, update(step) })], placed before the side card.
+    document.querySelectorAll('.lesson-extra').forEach((el) => el.remove());
+    extras = (L.cards || []).map((make) => make(L));
+    for (const c of extras) { c.el.classList.add('lesson-extra'); $('side').before(c.el); }
     const side = $('side');
     side.hidden = !L.side;
     if (L.side) { side.className = `card ${L.side.kind}-card`; $('side-title').textContent = L.side.title; }
@@ -124,8 +148,8 @@
     $('pages').innerHTML = L.steps.map((s, i) => `
       <div class="step-card__page" aria-hidden="true">
         <header class="step-card__head"><span class="eyebrow">Step ${i + 1} / ${n}</span><span class="chip chip--tag">${Iso.esc(s.chip)}</span></header>
-        <h2 class="step-card__title">${s.title}</h2>
-        <div class="step-card__body">${s.body}</div>
+        <h2 class="step-card__title">${s.title || s.label}</h2>
+        <div class="step-card__body">${Array.isArray(s.body) ? s.body.map((p) => `<p>${p}</p>`).join('') : s.body}</div>
         ${noteHtml(s.note)}
       </div>`).join('');
 
@@ -159,18 +183,31 @@
 
     // Code focus
     const code = $('code');
-    code.classList.toggle('has-focus', !!s.focus);
-    [...code.children].forEach((ln, k) => ln.classList.toggle('is-focus', !!s.focus && k + 1 >= s.focus[0] && k + 1 <= s.focus[1]));
-    code.querySelector('.is-focus')?.scrollIntoView({ block: 'nearest' });
+    const focus = s.lines || (s.focus ? Array.from({ length: s.focus[1] - s.focus[0] + 1 }, (_, k) => s.focus[0] + k) : []);
+    code.classList.toggle('has-focus', focus.length > 0);
+    [...code.children].forEach((ln, k) => ln.classList.toggle('is-focus', focus.includes(k + 1)));
+    const lit = code.querySelectorAll('.is-focus');
+    lit[lit.length - 1]?.scrollIntoView({ block: 'nearest' }); // whole block in view, first line winning
+    lit[0]?.scrollIntoView({ block: 'nearest' });
+
+    // Memory card: { head, rows: [{ addr, value, next, order, mark: new|here|next|dead }] }
+    if (s.memory) {
+      $('memory-head').textContent = s.memory.head;
+      $('memory-rows').innerHTML = s.memory.rows.map((r) => `<tr class="${r.mark ? 'is-' + r.mark : ''}"><td>${r.addr}</td><td class="memory__value">${r.value}</td>` +
+        `<td class="memory__next">${r.next === null ? '<span class="memory__null">null</span>' : r.next}</td><td class="memory__order">${r.order ?? '–'}</td></tr>`).join('');
+    }
+
+    for (const c of extras) c.update(i);
 
     // Side card
     if (L.side && s.facts) {
       $('side-rows').innerHTML = s.facts.rows.map((r, k) => {
-        const changed = lastFacts && lastFacts[k] !== r.v;
-        return `<div class="${r.active ? 'is-active' : ''}${changed ? ' is-changed' : ''}"><dt>${Iso.esc(r.k)}${r.small ? `<small>${Iso.esc(r.small)}</small>` : ''}</dt><dd><span class="chip">${Iso.esc(r.v)}</span></dd></div>`;
+        const changed = lastFacts && k in lastFacts && lastFacts[k] !== rowKey(r);
+        const meter = r.meter === undefined ? '' : `<span class="meter"><span style="width:${Math.round(r.meter * 100)}%"></span></span>`;
+        return `<div class="${r.active ? 'is-active' : ''}${changed ? ' is-changed' : ''}"><dt>${Iso.esc(r.k)}${r.small ? `<small>${Iso.esc(r.small)}</small>` : ''}</dt><dd>${meter}${chipHtml(r)}</dd></div>`;
       }).join('');
       $('side-note').textContent = s.facts.note || '';
-      lastFacts = s.facts.rows.map((r) => r.v);
+      lastFacts = s.facts.rows.map(rowKey);
     }
 
     // Buttons
@@ -187,6 +224,7 @@
     // Same lesson: animate from what is on stage. New lesson: build the scene from scratch.
     const prev = curStep >= 0 && curStep !== i ? L.steps[curStep].state : null;
     curStep = i;
+    if (L.scene) { scene.show(s.state, { intro }); intro = false; return; }
     const { actors, exits } = L.build(s.state, prev);
     stage.play(actors, { fresh: !prev, exits });
   }

@@ -27,9 +27,9 @@
     return `<g class="feed"><path class="s-arrow" d="${poly([[x0, y0], [x1, y1]])}"/><path class="f-ink s-ink" d="${poly([tip, [x1 + n[0], y1 + n[1]], [x1 - n[0], y1 - n[1]]], true)}"/></g>`;
   }
 
-  function guide() {
+  function guide(height = GUIDE_H) {
     const corner = (a, b, z) => P(a, b, z);
-    const top = BASE_Z + GUIDE_H;
+    const top = BASE_Z + height;
     let s = `<path class="f-ink s-ink" d="${poly([corner(-48, 48, BASE_Z), corner(48, 48, BASE_Z), corner(48, -48, BASE_Z), corner(-48, -48, BASE_Z)], true)}"/>`;
     s += '<g class="s-dash">';
     s += `<path d="${poly([corner(-48, -48, top), corner(-48, -48, BASE_Z)])}"/>`;
@@ -212,6 +212,7 @@
 
   Lessons.stacks = {
     build,
+    parts: { PLAT, BASE_Z, platInner, guide }, // the platform, reused by Recursion's call stack
     side: null,
     code: [
       [0, 'push(x):'],
