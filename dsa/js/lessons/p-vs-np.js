@@ -18,14 +18,14 @@
     code: `
 check(route, budget):
     total ← add up the roads along the route
-    return total ≤ budget        // one pass: quick
+    return total ≤ budget          // one pass: quick
 
 find_best(towns):
     best ← nothing
     for each order the towns could be visited in:
         if that round trip is cheaper than best:
             best ← that round trip
-    return best                  // every order: hopeless
+    return best                    // every order: hopeless
 `,
     steps: [
       {

@@ -17,11 +17,11 @@
 top_k(stream, k):
     heap ← an empty min-heap
     for each x in the stream:
-        if the heap has fewer than k: insert x
+        if the heap holds fewer than k: insert x
         else if x > the heap's smallest:
-            remove the smallest, insert x
-        // otherwise x can't be in the top k: drop it
-    return the heap's contents
+            take the smallest out, insert x
+        // otherwise x is not in the top k: drop it
+    return what the heap holds
 `,
     steps: [
       {
@@ -54,7 +54,7 @@ top_k(stream, k):
         label: 'The answer so far', chip: 'Result',
         body: ['8 beats 5, so 5 goes and 8 comes in. The heap now holds 9, 8 and 7: the three biggest of everything seen.', 'Stop the stream at any moment and the answer is ready.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(n log k) time and only O(k) memory, where sorting needs O(n log n) and all n items.' },
-        lines: [8], state: { tree: { n7: '', n9: 'L', n8: 'R' }, lit: ['n7', 'n9', 'n8'], say: { at: 'n7', text: 'third largest' } }, facts: facts(6, [9, 8, 7], 'Six numbers seen, three kept.'),
+        lines: [8], state: { tree: { n7: '', n9: 'L', n8: 'R' }, lit: ['n7', 'n9', 'n8'], say: { at: 'n7', text: 'third largest' } }, facts: facts(6, [9, 8, 7], 'Six numbers seen, three remembered.'),
       },
     ],
   };

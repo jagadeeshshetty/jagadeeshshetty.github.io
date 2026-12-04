@@ -10,8 +10,8 @@
     code: `
 prim(graph, start):
     tree ← { start }
-    while a node is outside the tree:
-        choose the cheapest edge linking
+    while some node is outside the tree:
+        pick the cheapest edge that joins
         a node inside to a node outside
         add that edge, and its outside node,
         to the tree

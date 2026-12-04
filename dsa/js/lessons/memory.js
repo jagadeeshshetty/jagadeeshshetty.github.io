@@ -154,14 +154,14 @@
   Lessons.memory = {
     build,
     side: { kind: 'facts', title: 'Who holds what' },
-    code: [
-      [0, 'x <op>←</op> 42'],
-      [0, 'p <op>←</op> the address of x'],
-      [0, 'read the value at p <cm>// 42</cm>'],
-      [0, 'the value at p <op>←</op> 7 <cm>// x is now 7</cm>'],
-      [0, 'q <op>←</op> p'],
-      [0, 'p <op>←</op> nothing'],
-    ],
+    code: `
+x ← 42
+p ← the address of x
+read the value at p        // 42
+the value at p ← 7         // x is now 7
+q ← p
+p ← nothing
+`,
     steps: [
       {
         label: 'Numbered cells', chip: 'Concept', title: 'Numbered cells',

@@ -5,7 +5,7 @@
     rows: [
       { k: 'Greedy path', chips: greedy.map((text) => ({ text })) },
       { k: 'Greedy total', v: gTotal, active: bTotal === '–' },
-      { k: 'Best path', chips: best.length ? best.map((text) => ({ text, tone: 'best' })) : [{ text: 'not searched', tone: 'quiet' }] },
+      { k: 'Best path', chips: best.length ? best.map((text) => ({ text, tone: 'best' })) : [{ text: 'not looked for', tone: 'quiet' }] },
       { k: 'Best total', v: bTotal, active: bTotal !== '–' },
     ],
     note,

@@ -22,14 +22,14 @@ smallest_that_works(lo, hi):
     while lo < hi:
         mid ← halfway between lo and hi
         if works(mid):
-            hi ← mid        // mid could be the answer
+            hi ← mid          // mid may be the answer
         else:
-            lo ← mid + 1    // mid is too small
+            lo ← mid + 1      // mid is too small
     return lo
 
 works(size):
-    load parcels in order, opening a new
-    trip whenever the next one won't fit
+    load the parcels in order, starting a new
+    trip when the next one will not fit
     return trips used ≤ trips allowed
 `,
     steps: [
@@ -56,7 +56,7 @@ works(size):
       {
         label: 'The sorted row was hidden', chip: 'Why it works',
         body: ['Write down the answer to “does this size work?” for every size, and the row reads no, no, yes, yes, yes… All the noes come first, then all the yeses.', 'That is a sorted row. Binary search needs nothing more: it is looking for the place where no turns into yes.'],
-        state: { key: 'a5', row: ALL, found: ['t7'], dim: ['t5', 't6'], marks: { lo: 2, hi: 2 } }, facts: facts('7', T3, 'Never checked: 5, 9, 10, 11 and 12.'),
+        state: { key: 'a5', row: ALL, found: ['t7'], dim: ['t5', 't6'], marks: { lo: 2, hi: 2 } }, facts: facts('7', T3, 'Never worked out: 5, 9, 10, 11, 12.'),
       },
       {
         label: 'Smallest that works', chip: 'Pattern',

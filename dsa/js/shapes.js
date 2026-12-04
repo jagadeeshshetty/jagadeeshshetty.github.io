@@ -64,7 +64,7 @@
       `<path class="block__shadow" d="${p.base}"/><path class="block__face" d="${p.left.d}"/>${sideFace(p.right.d)}` +
       `<path class="block__top" d="${p.top.d}"/><path class="block__rim" d="${p.top.d}"/>` +
       `<path class="s-ink" d="${p.base}"/><path class="s-ink" d="${p.edges.left}"/><path class="s-ink" d="${p.edges.front}"/><path class="s-ink" d="${p.edges.right}"/>` +
-      `<text class="t-face ${text}" transform="${onFace.left(p.center.left)}">${label}</text>`;
+      `<text class="t-face ${text}" transform="${onFace.left(p.center.left)}">${T(label)}</text>`;
   }
   // A fixed slab (platform, tray, strip) with a label on its dark face. top/face: extra markup.
   function slab({ w, d, h, r = 0, label = '', text = 't-plate', top = '', face = '' }) {
@@ -73,14 +73,14 @@
       `<path class="f-ink" d="${p.left.d}"/><path class="f-top" d="${p.top.d}"/>${top}` +
       `<path class="s-ink" d="${p.crown}"/><path class="s-ink s-stitch" d="${p.rim}"/><path class="s-ink" d="${p.base}"/>` +
       `<path class="s-ink" d="${p.edges.left}"/><path class="s-ink" d="${p.edges.right}"/>` +
-      (face || `<text class="t-face ${text}" transform="${onFace.left(p.center.left)}">${label}</text>`);
+      (face || `<text class="t-face ${text}" transform="${onFace.left(p.center.left)}">${T(label)}</text>`);
   }
   // A slab whose size changes: markup with named parts, then sizeSlab(el, box) each frame.
   const slabParts = ({ label = '', text = 't-plate' } = {}) =>
     '<path class="shadow" filter="url(#sc-soft)" data-part="ground"/><path class="f-blush" data-part="right"/><path fill="url(#sc-hatch-wide)" data-part="right"/>' +
     '<path class="f-ink" data-part="left"/><path class="f-top" data-part="top"/><path class="s-ink" data-part="crown"/><path class="s-ink s-stitch" data-part="rim"/>' +
     '<path class="s-ink" data-part="base"/><path class="s-ink" data-part="edge-left"/><path class="s-ink" data-part="edge-right"/>' +
-    (label ? `<text class="t-face ${text}" data-part="label">${label}</text>` : '');
+    (label ? `<text class="t-face ${text}" data-part="label">${T(label)}</text>` : '');
   function sizeSlab(el, { x = 0, y = 0, w, d, h, r = 0 }) {
     const parts = (el.slabParts ??= [...el.querySelectorAll('[data-part]')]);
     const rr = Math.min(r, w / 2, d / 2), p = prism({ x, y, w, d, h, r: rr });
@@ -135,6 +135,7 @@
   const leadEnd = (dx, dy, w, h) => [Math.min(Math.max(0, dx + 10), dx + w - 10), dy + h <= 0 ? dy + h : dy >= 0 ? dy : 0];
   // A label box at (dx, dy) from the actor's origin, with a leader from a dot at the origin.
   function tag({ lines, dx, dy, w, lead = true }) {
+    lines = lines.map((t) => T(t));
     const h = lines.length > 1 ? 44 : 27, f = widen(dx, w, lines), [lx, ly] = leadEnd(f.dx, dy, f.w, h);
     const text = lines.map((t, i) => `<text class="t-tag" x="${f.dx + f.w / 2}" y="${dy + (lines.length > 1 ? 15 + i * 15.5 : h / 2 + 0.5)}">${t}</text>`).join('');
     return (lead ? `<path class="s-lead" d="M0 0L${lx} ${ly}"/><circle class="tag__dot" r="4"/>` : '') +
@@ -150,7 +151,7 @@
     if (lead) { const [lx, ly] = leadEnd(f.dx, dy, f.w, h); lead.setAttribute('d', `M0 0L${lx} ${ly}`); }
   }
   // setText for single-line tags.
-  function tagText(t, el) { el.querySelector('text').textContent = t; refit(el); }
+  function tagText(t, el) { el.querySelector('text').textContent = T(t); refit(el); }
   // Common tag placements: { lines, dx, dy, w }.
   const TAG = {
     up: (w = 74) => ({ dx: -w / 2, dy: -54, w }), down: (w = 60) => ({ dx: -w / 2, dy: 16, w }),

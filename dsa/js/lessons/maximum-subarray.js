@@ -14,7 +14,7 @@ max_subarray(a):
     for each x in a:
         run ← run + x
         if run > best: best ← run
-        if run < 0: run ← 0   // a run in debt is dropped
+        if run < 0: run ← 0     // a run in debt is dropped
     return best
 `,
     steps: [

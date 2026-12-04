@@ -2,18 +2,18 @@
   const LABELS = { root: '·', c: 'C', a: 'A', t: 'T', r: 'R', d: 'D', o: 'O', g: 'G' };
   const CAT = { root: '', c: 'L', a: 'LL', t: 'LLL' }, CAR = { ...CAT, r: 'LLR' }, ALL = { ...CAR, d: 'R', o: 'RR', g: 'RRR' };
   const ENDS = ['t', 'r', 'o', 'g'];
-  const facts = (words, letters, note) => ({ rows: [{ k: 'Words stored', chips: words.map((text) => ({ text })) }, { k: 'Letters stored', small: `of ${words.join('').length} spelled out`, v: letters }], note });
+  const facts = (words, letters, note) => ({ rows: [{ k: 'Words stored', chips: words.map((text) => ({ text })) }, { k: 'Letters stored', small: `of ${words.join('').length} written out`, v: letters }], note });
 
   Lessons.tries = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [220, 110, 68.75] }),
-    side: { kind: 'facts', title: 'What it holds' },
+    side: { kind: 'facts', title: 'What is stored' },
     code: `
 insert(word):
     node ← root
     for each letter in word:
         if node has no child for it: add one
         node ← that child
-    mark node as a word's end
+    mark node as the end of a word
 
 contains(word):
     node ← root
@@ -54,7 +54,7 @@ contains(word):
         label: 'Everything that starts with…', chip: 'Result',
         body: ['And that is what a trie is best at. Walk to the end of a prefix, and every word that starts with it is in the subtree below: CAT and CAR.', 'A hash table can tell you whether CAT is stored. It cannot tell you what begins with CA without checking every key.'],
         note: { label: 'Where you meet them', icon: 'bulb', text: 'Autocomplete, spell checkers, the routing tables that send packets across the internet.' },
-        state: { tree: ALL, ends: ENDS, lit: ['c', 'a'], found: ['t', 'r'], dim: ['d', 'o', 'g'], say: { at: 'a', text: 'starts with CA' } }, facts: facts(['cat', 'car'], 7, 'The two words below C, A.'),
+        state: { tree: ALL, ends: ENDS, lit: ['c', 'a'], found: ['t', 'r'], dim: ['d', 'o', 'g'], say: { at: 'a', text: 'starts with CA' } }, facts: facts(['cat', 'car'], 7, 'The two words under C, A.'),
       },
     ],
   };

@@ -6,7 +6,7 @@
   const facts = (stored, looked, note) => ({
     rows: [
       { k: 'Keys stored', v: stored },
-      { k: 'Buckets checked', small: 'on the last request', v: looked, active: looked !== '–' },
+      { k: 'Buckets looked in', small: 'for the last request', v: looked, active: looked !== '–' },
       { k: 'In a plain list', small: 'worst case', v: stored || '–' },
     ],
     note,
@@ -14,11 +14,11 @@
 
   Lessons['hash-tables'] = {
     scene: (grid, svg) => Iso.Hash(grid, svg, { keys: KEYS, cells: 7 }),
-    side: { kind: 'facts', title: 'Looking up a key' },
+    side: { kind: 'facts', title: 'Finding a key' },
     code: `
 hash(key):
-    add up the letter codes of key
-    return that sum mod the number of buckets
+    add up the codes of its letters
+    return the sum mod the number of buckets
 
 put(key):
     bucket[hash(key)] ← key
@@ -30,7 +30,7 @@ has(key):
       {
         label: 'Find without searching', chip: 'Problem',
         body: ['An array finds things instantly, but only by index: “what is in cell 4?”. Real questions are about <em>names</em>: “is cat in here?”. Answering that from a list means checking it item by item.', 'A <strong>hash table</strong> gets the speed of an index for any kind of key. It starts as a plain array of <strong>buckets</strong>.'],
-        state: {}, facts: facts(0, '–', 'Seven buckets, nothing in them yet.'),
+        state: {}, facts: facts(0, '–', 'Seven buckets, all empty.'),
       },
       {
         label: 'Turn the key into a number', chip: 'Hash',

@@ -21,7 +21,7 @@ place(row):
         if no queen attacks that square:
             put a queen there
             place(row + 1)
-            take it off again    // backtrack
+            take it off again        // backtrack
 `,
     steps: [
       {

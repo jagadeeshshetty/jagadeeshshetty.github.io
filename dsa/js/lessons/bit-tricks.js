@@ -19,7 +19,7 @@ halve(x):
 count_ones(x):
     count ← 0
     while x is not 0:
-        x ← x AND (x − 1)    // drops the lowest 1
+        x ← x AND (x − 1)     // drops the lowest 1
         count ← count + 1
     return count
 

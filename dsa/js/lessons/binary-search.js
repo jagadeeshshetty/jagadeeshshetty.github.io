@@ -124,7 +124,7 @@
         cells.forEach((c, k) => { c.classList.toggle('is-out', out.includes(k)); c.classList.toggle('is-mid', k === mid && k !== found); c.classList.toggle('is-found', k === found); });
         el.querySelector('[data-looks]').textContent = `${looks} ${looks === 1 ? 'look' : 'looks'}`;
         el.querySelector('[data-left]').textContent = left;
-        el.querySelector('[data-caption]').textContent = found === null ? (left === n ? `of ${n} might be it` : `of ${n} still possible`) : 'left, and it’s the one';
+        el.querySelector('[data-caption]').textContent = found === null ? (left === n ? `of ${n} could be it` : `of ${n} still possible`) : 'left, and it is the one';
         const trail = [];
         for (const s of L.steps.slice(0, i + 1)) { const k = n - (s.search.out?.length ?? 0); if (k !== trail[trail.length - 1]) trail.push(k); }
         el.querySelector('.search-card__trail').innerHTML = trail.map((k) => `<li>${k}</li>`).join('');
@@ -135,7 +135,7 @@
   const scaleCard = (L) => {
     const el = document.createElement('section');
     el.className = 'card scale-card';
-    el.innerHTML = `<h2 class="card__title">How far it reaches</h2><p class="scale-card__lede">The most looks binary search can ever need:</p>
+    el.innerHTML = `<h2 class="card__title">How far it stretches</h2><p class="scale-card__lede">The most looks binary search can need:</p>
       <dl>${SCALE.map(([items, looks]) => `<div><dt>${items} <span>items</span></dt><dd><span class="meter"><span style="width:${(looks / 30) * 100}%"></span></span><b>${looks}</b></dd></div>`).join('')}</dl>`;
     return { el, update(i) { el.classList.toggle('is-lit', !!L.steps[i].search.scale); } };
   };

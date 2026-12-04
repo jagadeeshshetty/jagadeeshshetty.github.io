@@ -15,8 +15,8 @@ selection_sort(a):
 insertion_sort(a):
     for each item, from the second onwards:
         lift it out
-        slide every bigger item before it one cell right
-        drop it into the gap
+        shift every bigger item before it one cell right
+        put it down in the gap
 `,
     steps: [
       {

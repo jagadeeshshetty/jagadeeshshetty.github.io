@@ -7,16 +7,16 @@
 
   Lessons['breadth-first-search'] = {
     scene: (grid, svg) => Iso.Graph(grid, svg, { nodes: NODES, edges: EDGES }),
-    side: { kind: 'facts', title: 'Waiting in line' },
+    side: { kind: 'facts', title: 'Waiting their turn' },
     code: `
 bfs(start):
-    mark start as seen and put it in a queue
-    while the queue has nodes:
+    mark start as seen, put it in a queue
+    while the queue is not empty:
         node ← take the front of the queue
         for each neighbour of node:
-            if it hasn't been seen:
+            if it has not been seen:
                 mark it as seen
-                add it to the back of the queue
+                put it at the back of the queue
 `,
     steps: [
       {

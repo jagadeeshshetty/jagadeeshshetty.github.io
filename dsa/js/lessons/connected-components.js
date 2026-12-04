@@ -13,8 +13,8 @@ components(graph):
     for each node:
         if it has no label yet:
             count ← count + 1
-            spread out from it, giving everything
-            it reaches the label count
+            spread out from it, labelling
+            everything reached with count
     return count
 `,
     steps: [

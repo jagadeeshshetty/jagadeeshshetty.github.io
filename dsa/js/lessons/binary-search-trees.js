@@ -1,7 +1,7 @@
 (function () {
   const LABELS = { n50: '50', n30: '30', n70: '70', n20: '20', n40: '40', n60: '60', n80: '80', n45: '45', k10: '10', k20: '20', k30: '30', k40: '40' };
   const SEVEN = { n50: '', n30: 'L', n70: 'R', n20: 'LL', n40: 'LR', n60: 'RL', n80: 'RR' }, EIGHT = { ...SEVEN, n45: 'LRR' };
-  const facts = (looked, nodes, note) => ({ rows: [{ k: 'Nodes in the tree', v: nodes }, { k: 'Nodes checked', v: looked, active: looked !== '–' }], note });
+  const facts = (looked, nodes, note) => ({ rows: [{ k: 'Nodes in the tree', v: nodes }, { k: 'Nodes looked at', v: looked, active: looked !== '–' }], note });
 
   Lessons['binary-search-trees'] = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [220, 110, 68.75] }),
@@ -14,7 +14,7 @@ search(node, x):
     return search(node.right, x)
 
 insert(node, x):
-    if node is nothing: return a new node with x
+    if node is nothing: return a new node holding x
     if x < node.value: node.left ← insert(node.left, x)
     else: node.right ← insert(node.right, x)
     return node
@@ -30,7 +30,7 @@ insert(node, x):
         label: 'Search', chip: 'Operation',
         body: ['To find 60, start at the root and compare. 60 is bigger than 50, so it can only be on the right: the entire left half is ruled out at once.', '60 is smaller than 70, so go left. There it is. Three nodes looked at, out of seven.'],
         note: { label: 'Cost', icon: 'bolt', text: 'One comparison per level: O(height). In a well-shaped tree that is O(log n).' },
-        lines: [3, 4, 5], state: { tree: SEVEN, walk: ['n50', 'n70', 'n60'], notes: ['60 > 50: go right', '60 < 70: go left', 'found 60'], found: ['n60'] }, facts: facts(3, 7, 'It’s binary search, with the halving built into the tree’s shape.'),
+        lines: [3, 4, 5], state: { tree: SEVEN, walk: ['n50', 'n70', 'n60'], notes: ['60 > 50: go right', '60 < 70: go left', 'found 60'], found: ['n60'] }, facts: facts(3, 7, 'It is binary search, with the halving built into the shape.'),
       },
       {
         label: 'A miss', chip: 'Operation',
@@ -51,7 +51,7 @@ insert(node, x):
         label: 'It depends on the shape', chip: 'Watch out',
         body: ['Now build a tree by inserting 10, 20, 30, 40 in that order. Each is bigger than everything before it, so each goes to the right of the last.', 'It obeys the rule, and it is useless: a linked list with extra pointers. Searching it is O(n).'],
         note: { label: 'Next', icon: 'bulb', text: 'Keeping a tree short however the values arrive is what balanced trees are for.' },
-        state: { tree: { k10: '', k20: 'R', k30: 'RR', k40: 'RRR' }, levels: true }, facts: facts(4, 4, 'Finding 40 checks every node.'),
+        state: { tree: { k10: '', k20: 'R', k30: 'RR', k40: 'RRR' }, levels: true }, facts: facts(4, 4, 'Finding 40 looks at every node.'),
       },
     ],
   };

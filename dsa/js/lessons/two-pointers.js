@@ -59,7 +59,7 @@ find_pair(a, target):
         label: 'A sorted row', chip: 'Problem',
         body: ['Seven numbers, in order. Which two of them add up to <strong>14</strong>?', 'You could try every pair, but there are 21 of them. Because the row is sorted, two markers can do it in a handful of looks.'],
         note: { label: 'Needs', icon: 'warn', text: 'Like binary search, this only works on sorted data.' },
-        state: {}, facts: facts(0, 'Checking every pair is O(n²).'),
+        state: {}, facts: facts(0, 'Trying every pair is O(n²).'),
       },
       {
         label: 'Start at both ends', chip: 'Compare',
@@ -81,13 +81,13 @@ find_pair(a, target):
       {
         label: 'Found', chip: 'Result',
         body: ['12 is out, and <strong>right</strong> steps in to 10.', '4 + 10 = 14. That is the pair, at indexes 1 and 4.', 'Had the two markers met without a match, there would be no such pair.'],
-        lines: [5], state: { left: 1, right: 4, out: [6, 0, 5], say: '4 + 10 = 14', found: true }, facts: facts(4, 'Four looks, instead of as many as 21.'),
+        lines: [5], state: { left: 1, right: 4, out: [6, 0, 5], say: '4 + 10 = 14', found: true }, facts: facts(4, 'Four looks, instead of up to 21.'),
       },
       {
         label: 'Why it is fast', chip: 'Cost',
         body: ['Every look ruled one value out for good, and a marker never moves back.', 'So there can be at most n looks before the markers meet: <strong>O(n)</strong>, against O(n²) for trying every pair.'],
         note: { label: 'Elsewhere', icon: 'bulb', text: 'The same two-ended squeeze reverses a list in place and checks for a palindrome.' },
-        state: { left: 1, right: 4, out: [6, 0, 5], say: '4 + 10 = 14', found: true, recap: true }, facts: facts(4, 'Four looks, instead of as many as 21.'),
+        state: { left: 1, right: 4, out: [6, 0, 5], say: '4 + 10 = 14', found: true, recap: true }, facts: facts(4, 'Four looks, instead of up to 21.'),
       },
     ],
   };

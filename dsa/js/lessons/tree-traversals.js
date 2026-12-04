@@ -6,27 +6,27 @@
 
   Lessons['tree-traversals'] = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [192.5, 96.25] }),
-    side: { kind: 'facts', title: 'Visiting orders' },
+    side: { kind: 'facts', title: 'Orders of visiting' },
     code: `
 walk(node):
     if node is nothing: return
-    visit node        // pre-order visits here
+    visit node             // here: pre-order
     walk(node.left)
-    visit node        // in-order visits here
+    visit node             // here: in-order
     walk(node.right)
-    visit node        // post-order visits here
+    visit node             // here: post-order
 
 level_order(root):
     put root in a queue
-    while the queue has nodes:
-        take one from the front and visit it
-        add its children at the back
+    while the queue is not empty:
+        take a node from the front, visit it
+        put its children at the back
 `,
     steps: [
       {
         label: 'Visit every node', chip: 'Problem',
         body: ['A list has one obvious order to read it in. A tree does not: at every node there are two ways to go.', 'A <strong>traversal</strong> is a rule for visiting every node exactly once. There are four standard ones, and they differ only in <em>when</em> each node gets its turn.'],
-        state: { tree: TREE }, facts: facts(-1, 'Seven nodes, plenty of possible orders.'),
+        state: { tree: TREE }, facts: facts(-1, 'Seven nodes, many possible orders.'),
       },
       {
         label: 'Pre-order', chip: 'Depth first',

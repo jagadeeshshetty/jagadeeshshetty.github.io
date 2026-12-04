@@ -115,10 +115,10 @@ append(x):
     size ← size + 1
 
 grow():
-    get a new array, twice the size
+    make a new array, twice as big
     for each item:
-        copy it over
-    release the old array
+        move it across
+    let the old array go
 `,
     steps: [
       {
@@ -135,7 +135,7 @@ grow():
       {
         label: 'No room', chip: 'Problem',
         body: ['Now append 21. There is no cell 3: the array ends at cell 2, and it cannot be stretched.', 'The value has nowhere to go.'],
-        lines: [1, 2], state: { old: [5, 8, 13], waiting: 21 }, facts: facts(3, 3, 3, 0, 'Size has reached capacity: time to grow.'),
+        lines: [1, 2], state: { old: [5, 8, 13], waiting: 21 }, facts: facts(3, 3, 3, 0, 'Size equals capacity: time to grow.'),
       },
       {
         label: 'Make a bigger one', chip: 'Grow',

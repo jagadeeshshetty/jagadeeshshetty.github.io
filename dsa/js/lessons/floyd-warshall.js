@@ -23,7 +23,7 @@
 all_pairs(graph):
     dist[i][j] ← the road from i to j, or ∞
     dist[i][i] ← 0
-    for each node k:   // one more stopover allowed
+    for each node k:              // one more stopover allowed
         for each node i:
             for each node j:
                 if dist[i][k] + dist[k][j] < dist[i][j]:

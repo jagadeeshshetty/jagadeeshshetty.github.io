@@ -79,7 +79,7 @@ best_run(a, k):
     best ← sum
     for each step to the right:
         sum ← sum − the item leaving
-        sum ← sum + the item arriving
+        sum ← sum + the item entering
         if sum > best: best ← sum
     return best
 `,

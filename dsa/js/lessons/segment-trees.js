@@ -9,17 +9,17 @@
     side: { kind: 'facts', title: 'Work done' },
     code: `
 build(node, range):
-    if range is a single cell: node ← its value
+    if range is one cell: node ← that value
     else: node ← build(left half) + build(right half)
 
 query(node, range):
-    if node's range lies inside range: return node
-    if it lies outside: return 0
+    if the node's range is inside range: return node
+    if it is outside: return 0
     return query(left child) + query(right child)
 
 update(cell, value):
     change that leaf
-    recompute each node on the way up to the root
+    recompute every node on the way up to the root
 `,
     steps: [
       {

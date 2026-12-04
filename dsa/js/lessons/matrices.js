@@ -25,7 +25,7 @@
       {
         label: 'Really one long row', chip: 'Storage',
         body: ['Memory has no second dimension. The rows are simply laid end to end: row 0, then row 1, then row 2.', 'So a cell’s real position is <strong>row × width + column</strong>. Row 1, column 2 is at 1 × 4 + 2 = 6, which is the number written on it.'],
-        state: { values: PLACES, lit: row(1), say: { at: '1,3', text: 'row 1 is 4 to 7' } }, facts: facts('1, 2', 6, 'Each cell’s number is its place in memory.'),
+        state: { values: PLACES, lit: row(1), say: { at: '1,3', text: 'row 1 is 4 to 7' } }, facts: facts('1, 2', 6, 'The number in each cell is its place in memory.'),
       },
       {
         label: 'Which way you walk matters', chip: 'Traverse',
@@ -36,7 +36,7 @@
       {
         label: 'Neighbours', chip: 'Pattern',
         body: ['A cell’s neighbours are one step away in each direction: up, down, left, right. Add or subtract 1 from the row or the column.', 'That turns a grid into a graph without storing a single edge, which is how mazes, flood fills and many dynamic-programming tables are handled.'],
-        state: { values: PLACES, lit: ['0,1', '2,1', '1,0', '1,2'], found: ['1,1'], say: { at: '1,1', text: 'four neighbours' } }, facts: facts('1, 1', 5, 'Mind the edges: corner cells have only two.'),
+        state: { values: PLACES, lit: ['0,1', '2,1', '1,0', '1,2'], found: ['1,1'], say: { at: '1,1', text: 'four neighbours' } }, facts: facts('1, 1', 5, 'Check the edges: corner cells have only two.'),
       },
     ],
   };

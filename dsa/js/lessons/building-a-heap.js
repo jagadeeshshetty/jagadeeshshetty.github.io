@@ -13,7 +13,7 @@ build_heap(a):
         sift a[i] down
 
 sift_down(i):
-    while a[i] is larger than a child:
+    while a[i] is bigger than a child:
         swap it with its smaller child
 `,
     steps: [

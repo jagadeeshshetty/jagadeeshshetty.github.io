@@ -22,10 +22,10 @@
 find(text, pattern):
     table ← for each beginning of pattern, the length of
         its longest start, short of the whole, that is also its end
-    m ← 0   // letters matched so far
+    m ← 0                          // letters matched so far
     for each letter c of text:
         while m > 0 and c ≠ pattern[m]:
-            m ← table[m − 1]   // fall back, re-read nothing
+            m ← table[m − 1]       // fall back, re-read nothing
         if c = pattern[m]: m ← m + 1
         if m = length of pattern: return found
     return not found
@@ -44,7 +44,7 @@ find(text, pattern):
       {
         label: 'What the matches already say', chip: 'Idea',
         body: ['Three letters matched, so the text there is known to be A B A, without looking at it again. Could a match start one place along? It would need B to equal A. No.', 'Two places along? It would need A to equal A. Yes. That works because the matched part <strong>ends the way it begins</strong>: with an A.'],
-        lines: [2, 3], state: { key: 'k3', row: at(0), piles: PILES, found: ['p0', 'p2'], lit: ['p1', 't0', 't1', 't2'], dim: ['p3', 't3'], say: { over: 1, text: 'starts and ends with A' } }, facts: facts(0, 4, 'ABA: its longest start that’s also its end has length 1.'),
+        lines: [2, 3], state: { key: 'k3', row: at(0), piles: PILES, found: ['p0', 'p2'], lit: ['p1', 't0', 't1', 't2'], dim: ['p3', 't3'], say: { over: 1, text: 'starts and ends with A' } }, facts: facts(0, 4, 'ABA: its longest start that is also its end has length 1.'),
       },
       {
         label: 'Slide so they line up', chip: 'Step',

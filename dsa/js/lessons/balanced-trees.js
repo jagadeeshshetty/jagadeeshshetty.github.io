@@ -1,7 +1,7 @@
 (function () {
   const LABELS = { n10: '10', n20: '20', n30: '30', n40: '40', n50: '50', n60: '60' };
   const SIX = { n40: '', n20: 'L', n50: 'R', n10: 'LL', n30: 'LR', n60: 'RR' };
-  const facts = (nodes, height, best, note) => ({ rows: [{ k: 'Nodes', v: nodes }, { k: 'Height', v: height, active: true }, { k: 'Lowest possible', v: best }], note });
+  const facts = (nodes, height, best, note) => ({ rows: [{ k: 'Nodes', v: nodes }, { k: 'Height', v: height, active: true }, { k: 'Shortest possible', v: best }], note });
 
   Lessons['balanced-trees'] = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [220, 110, 68.75] }),
@@ -9,15 +9,15 @@
     code: `
 insert(x):
     insert x as in any search tree
-    then, at each node on the way back up:
-        if one side is two levels taller than the other:
-            rotate the node towards the shorter side
+    on the way back up, at each node:
+        if one side is two taller than the other:
+            rotate the node towards the short side
 
 rotate_left(node):
     child ← node.right
-    node.right ← child.left   // the middle subtree swaps sides
+    node.right ← child.left      // the middle subtree changes sides
     child.left ← node
-    return child   // it takes over node's place
+    return child                 // it takes the node's place
 `,
     steps: [
       {
@@ -50,7 +50,7 @@ rotate_left(node):
         label: 'Short, whatever arrives', chip: 'Result',
         body: ['Six values went in already sorted, the worst case for a plain search tree, and the result is as short as a tree of six can be.', 'With the repair built into insert and delete, the height stays near log₂ n. A million values: about 20 levels.'],
         note: { label: 'In real life', icon: 'bulb', text: 'AVL trees and red-black trees work this way. They are behind most sorted maps and sets.' },
-        state: { tree: SIX, levels: true }, facts: facts(6, 2, 2, 'Without the repairs this would be a chain of height 5.'),
+        state: { tree: SIX, levels: true }, facts: facts(6, 2, 2, 'Unrepaired, this would be a chain of height 5.'),
       },
     ],
   };

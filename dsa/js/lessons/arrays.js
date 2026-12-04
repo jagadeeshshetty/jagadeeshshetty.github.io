@@ -103,22 +103,22 @@
   Lessons.arrays = {
     build,
     side: { kind: 'cost', title: 'What it costs' },
-    code: [
-      [0, 'read(i):'],
-      [4, '<kw>return</kw> a[i]'],
-      [0, ''],
-      [0, 'insert(i, x):'],
-      [4, '<kw>for each</kw> item from the last one down to i:'],
-      [8, 'shift it one cell right'],
-      [4, 'a[i] <op>←</op> x'],
-      [0, ''],
-      [0, 'remove(i):'],
-      [4, '<kw>for each</kw> item after i, left to right:'],
-      [8, 'shift it one cell left'],
-      [0, ''],
-      [0, 'append(x):'],
-      [4, 'put x in the first free cell'],
-    ],
+    code: `
+read(i):
+    return a[i]
+
+insert(i, x):
+    for each item from the last down to i:
+        move it one cell right
+    a[i] ← x
+
+remove(i):
+    for each item after i, from left to right:
+        move it one cell left
+
+append(x):
+    put x in the first free cell
+`,
     steps: [
       {
         label: 'Cells in a row', chip: 'Concept', title: 'Cells in a row',

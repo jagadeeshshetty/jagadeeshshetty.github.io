@@ -11,11 +11,11 @@ reverse(head):
     prev ← nothing
     cur ← head
     while cur is not nothing:
-        next ← cur.next   // remember the rest
-        cur.next ← prev   // turn the pointer round
-        prev ← cur        // step along
+        next ← cur.next      // remember the rest
+        cur.next ← prev      // turn the pointer round
+        prev ← cur           // step along
         cur ← next
-    return prev   // the new head
+    return prev              // the new head
 `,
     steps: [
       {

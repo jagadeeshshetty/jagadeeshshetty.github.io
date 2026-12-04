@@ -2,7 +2,7 @@
   const LABELS = { mid: 'M', n1: '1', n2: '2', n5: '5', n7: '7', n8: '8', n9: '9' };
   const facts = (low, high, median, note) => ({
     rows: [
-      { k: 'Lower half', small: 'largest on top', chips: low.map((text, i) => ({ text, tone: i === 0 ? 'best' : '' })) },
+      { k: 'Lower half', small: 'biggest on top', chips: low.map((text, i) => ({ text, tone: i === 0 ? 'best' : '' })) },
       { k: 'Upper half', small: 'smallest on top', chips: high.map((text, i) => ({ text, tone: i === 0 ? 'best' : '' })) },
       { k: 'Median', v: median, active: true },
     ],
@@ -14,15 +14,15 @@
     side: { kind: 'facts', title: 'The two halves' },
     code: `
 add(x):
-    if x is no larger than low's top: push it onto low
-    else: push it onto high
+    if x is no bigger than the top of low: push it on low
+    else: push it on high
     if one heap has two more than the other:
-        move its top over
+        move its top across
 
 median():
-    if the heaps are equal in size:
-        return the average of their tops
-    return the top of the larger heap
+    if the heaps are the same size:
+        return the average of their two tops
+    return the top of the bigger heap
 `,
     steps: [
       {
@@ -48,7 +48,7 @@ median():
       {
         label: 'Lopsided', chip: 'Add',
         body: ['9 and then 7 both belong on the right. That would leave four on the right against two on the left: the halves are no longer halves.'],
-        lines: [3], state: { tree: { mid: '', n2: 'L', n5: 'R', n8: 'RL', n1: 'LL', n9: 'RR' }, found: ['n5'], lit: ['n9'], say: { at: 'mid', text: 'median 5' } }, facts: facts([2, 1], [5, 8, 9], 5, '7 hasn’t arrived yet.'),
+        lines: [3], state: { tree: { mid: '', n2: 'L', n5: 'R', n8: 'RL', n1: 'LL', n9: 'RR' }, found: ['n5'], lit: ['n9'], say: { at: 'mid', text: 'median 5' } }, facts: facts([2, 1], [5, 8, 9], 5, '7 is still to come.'),
       },
       {
         label: 'Pass one across', chip: 'Rebalance',

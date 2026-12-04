@@ -11,10 +11,10 @@
 spanning_tree(graph):
     sort the edges, cheapest first
     for each edge, in that order:
-        if its two ends aren't connected yet:
-            keep the edge   // union
+        if its two ends are not yet connected:
+            keep the edge          // union
         // otherwise it would close a loop: skip it
-    stop once every node is connected
+    stop when every node is connected
 `,
     steps: [
       {

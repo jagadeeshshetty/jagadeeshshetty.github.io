@@ -11,15 +11,15 @@
     side: { kind: 'facts', title: 'Two words' },
     code: `
 edit_distance(a, b):
-    edits[i][0] ← i, edits[0][j] ← j
+    edits[i][0] ← i,  edits[0][j] ← j
     for each i, and each j:
         if a[i] = b[j]:
             edits[i][j] ← edits[i − 1][j − 1]
         else:
             edits[i][j] ← 1 + the smallest of
-                edits[i − 1][j]        // delete
-                edits[i][j − 1]        // insert
-                edits[i − 1][j − 1]    // replace
+                edits[i − 1][j]         // delete
+                edits[i][j − 1]         // insert
+                edits[i − 1][j − 1]     // replace
     return edits[last i][last j]
 `,
     steps: [

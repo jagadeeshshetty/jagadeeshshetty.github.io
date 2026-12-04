@@ -24,9 +24,9 @@ merge_sort(a):
     return merge(left, right)
 
 merge(left, right):
-    while both still have items:
+    while both have items:
         move the smaller of their front items to the output
-    move whatever remains to the output
+    move whatever is left over to the output
 `,
     steps: [
       {
@@ -42,7 +42,7 @@ merge(left, right):
       {
         label: 'Sort each half the same way', chip: 'Recurse',
         body: ['Each half is sorted by merge sort itself: split again, and again, until the pieces are one item long. A single item is already sorted. That is the base case.', 'Trust the recursion for now. What comes back is two sorted halves: 2 3 5 8 and 1 4 6 7.'],
-        lines: [2, 3, 4], state: { key: 'm3', row: row(2, 3, 5, 8, 1, 4, 6, 7), bands: HALVES }, facts: facts(0, 'Each half is in order, but the whole row isn’t.'),
+        lines: [2, 3, 4], state: { key: 'm3', row: row(2, 3, 5, 8, 1, 4, 6, 7), bands: HALVES }, facts: facts(0, 'Each half is in order. The whole row is not.'),
       },
       {
         label: 'Merge: compare the fronts', chip: 'Merge',
@@ -64,7 +64,7 @@ merge(left, right):
         note: { label: 'Cost', icon: 'bolt', text: 'O(n log n) always. The price is the second row: O(n) extra space.' },
         lines: [10],
         state: { key: 'm6', after: 'm5', row: row(0, 0, 0, 0, 0, 0, 0, 0), piles: out(8), script: [{ hop: 'v8' }], found: NUMS.map((v) => 'v' + v) },
-        facts: facts(8, 'A million items need 20 levels, not a million passes.'),
+        facts: facts(8, 'For a million items: 20 levels, not a million passes.'),
       },
     ],
   };

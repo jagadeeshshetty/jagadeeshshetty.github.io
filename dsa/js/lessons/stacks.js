@@ -56,12 +56,12 @@
     s += `<circle class="tag__dot" cx="${dx}" cy="${dy}" r="4.3"/>`;
     s += `<g class="ops"><rect class="ops__frame" x="${px}" y="${py}" width="147" height="226" rx="11"/>`;
     s += `<path class="ops__head" d="M${px} ${py + 30}V${py + 11}A11 11 0 0 1 ${px + 11} ${py}H${px + 136}A11 11 0 0 1 ${px + 147} ${py + 11}V${py + 30}Z"/>`;
-    s += `<text class="ops__title" x="${px + 14}" y="${py + 16}">OPERATIONS</text>`;
+    s += `<text class="ops__title" x="${px + 14}" y="${py + 16}">${T('OPERATIONS')}</text>`;
     OPS.forEach((t, i) => {
       const y = py + 44 + i * 35.5;
       s += `<g class="ops__row${i === active ? ' is-active' : ''}"><rect x="${px + 14}" y="${y}" width="119" height="28" rx="6.5"/>` +
         `<svg class="ops__icon" x="${px + 24}" y="${y + 6.5}" width="15" height="15" viewBox="0 0 24 24">${ICONS[i]}</svg>` +
-        `<text x="${px + 52}" y="${y + 14.5}">${esc(t)}</text></g>`;
+        `<text x="${px + 52}" y="${y + 14.5}">${esc(T(t))}</text></g>`;
     });
     s += `<rect class="ops__outline" x="${px}" y="${py}" width="147" height="226" rx="11"/></g>`;
     return s + `<circle class="tag__dot" cx="${px}" cy="${hook}" r="4.3"/>`;
@@ -214,21 +214,21 @@
     build,
     parts: { PLAT, BASE_Z, platInner, guide }, // the platform, reused by Recursion's call stack
     side: null,
-    code: [
-      [0, 'push(x):'],
-      [4, 'put x on top'],
-      [0, ''],
-      [0, 'pop():'],
-      [4, '<kw>if</kw> the stack is empty: <kw>error</kw>'],
-      [4, 'take the top item off'],
-      [4, '<kw>return</kw> it'],
-      [0, ''],
-      [0, 'top():'],
-      [4, '<kw>return</kw> the top item, leave it in place'],
-      [0, ''],
-      [0, 'empty():'],
-      [4, '<kw>return</kw> whether nothing is left'],
-    ],
+    code: `
+push(x):
+    put x on top
+
+pop():
+    if the stack is empty: error
+    take the top item off
+    return it
+
+top():
+    return the top item, leaving it there
+
+empty():
+    return whether nothing is left
+`,
     steps: [
       {
         label: 'What is a stack?', chip: 'Concept', title: 'What is a stack?',

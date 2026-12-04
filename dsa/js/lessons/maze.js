@@ -11,11 +11,11 @@
     code: `
 solve(square):
     if square is the exit: return yes
-    add square to the trail
+    put square on the trail
     for each neighbour: right, forward, left, back:
-        if it's open and not on the trail:
+        if it is open and not on the trail:
             if solve(neighbour): return yes
-    take square off the trail    // dead end
+    take square off the trail      // dead end
     return no
 `,
     steps: [

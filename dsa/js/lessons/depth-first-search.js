@@ -12,14 +12,14 @@
 
   Lessons['depth-first-search'] = {
     scene: (grid, svg) => Iso.Graph(grid, svg, { nodes: NODES, edges: EDGES }),
-    side: { kind: 'facts', title: 'Where it’s been' },
+    side: { kind: 'facts', title: 'Where it has been' },
     code: `
 dfs(node):
     mark node as seen
     for each neighbour of node:
-        if it hasn't been seen:
-            dfs(neighbour)   // go deeper
-    // nothing new from here: go back
+        if it has not been seen:
+            dfs(neighbour)        // go deeper
+    // nothing left here: go back
 `,
     steps: [
       {
@@ -46,7 +46,7 @@ dfs(node):
         label: 'Unwind', chip: 'Step',
         body: ['C’s only other neighbour is A, already seen. So back to F, to E, to B, to A, each with nothing new to offer.', 'Back at the start with nothing left: every node has been visited once.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(V + E), the same as breadth-first. Only the order differs.' },
-        lines: [6], state: { found: ALL, marks: ORDER, hot: ['a-b', 'b-d', 'b-e', 'e-f', 'c-f'], cold: ['a-c'], tour: [{ to: 'c' }, { to: 'f' }, { to: 'e' }, { to: 'b' }, { to: 'a' }] }, facts: facts([], DONE, 'Deepest finished first.'),
+        lines: [6], state: { found: ALL, marks: ORDER, hot: ['a-b', 'b-d', 'b-e', 'e-f', 'c-f'], cold: ['a-c'], tour: [{ to: 'c' }, { to: 'f' }, { to: 'e' }, { to: 'b' }, { to: 'a' }] }, facts: facts([], DONE, 'Finished deepest first.'),
       },
       {
         label: 'A way, not the best way', chip: 'Compare',

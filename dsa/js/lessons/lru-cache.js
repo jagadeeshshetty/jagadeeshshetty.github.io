@@ -21,7 +21,7 @@
     side: { kind: 'facts', title: 'The cache' },
     code: `
 get(key):
-    node ← map[key]   // straight to it
+    node ← map[key]          // straight to it
     unhook node, put it at the front
     return node.value
 
@@ -40,7 +40,7 @@ put(key, value):
       {
         label: 'Find it at once', chip: 'Get',
         body: ['Ask for A. Walking the list to find it would be O(n). So beside the list there is a <strong>hash map</strong> from each key to its node, and the map goes straight there.'],
-        lines: [2], state: list(['c', 'b', 'a'], { walk: ['a'] }), facts: facts(['A', 'B', 'C'], ['C', 'B', 'A'], 'The map points to A’s node.'),
+        lines: [2], state: list(['c', 'b', 'a'], { walk: ['a'] }), facts: facts(['A', 'B', 'C'], ['C', 'B', 'A'], 'The map points at A’s node.'),
       },
       {
         label: 'Unhook it', chip: 'Get',

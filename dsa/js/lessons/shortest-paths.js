@@ -9,11 +9,11 @@
     side: { kind: 'facts', title: 'Best known distance from A' },
     code: `
 shortest_paths(start):
-    best[start] ← 0, every other ← ∞
-    while some node isn't settled:
-        node ← the closest unsettled node
+    best[start] ← 0, all the others ← ∞
+    while some node is not settled:
+        node ← the nearest unsettled node
         settle it
-        for each neighbour, along an edge of weight w:
+        for each neighbour, by an edge w:
             if best[node] + w < best[neighbour]:
                 best[neighbour] ← best[node] + w
 `,
@@ -48,7 +48,7 @@ shortest_paths(start):
         label: 'Every distance final', chip: 'Result',
         body: ['D settles at 6, and through it E improves once more: 6 + 1 = 7, beating the direct road from C. E settles last.', 'The coloured edges are the cheapest route to every town. The best way to E uses four roads, and two of the six roads are not used at all.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O((V + E) log V) with a priority queue to find the nearest. Weights must not be negative.' },
-        state: { found: ['a', 'b', 'c', 'd', 'e'], marks: { a: 0, b: 3, c: 1, d: 6, e: 7 }, hot: ['a-c', 'c-b', 'b-d', 'd-e'], cold: ['a-b', 'c-e'], tour: [{ to: 'd' }, { to: 'e', from: 'd' }] }, facts: facts([0, 3, 1, 6, 7], ['A', 'C', 'B', 'D', 'E'], 'Settled closest first.'),
+        state: { found: ['a', 'b', 'c', 'd', 'e'], marks: { a: 0, b: 3, c: 1, d: 6, e: 7 }, hot: ['a-c', 'c-b', 'b-d', 'd-e'], cold: ['a-b', 'c-e'], tour: [{ to: 'd' }, { to: 'e', from: 'd' }] }, facts: facts([0, 3, 1, 6, 7], ['A', 'C', 'B', 'D', 'E'], 'Settled nearest first.'),
       },
     ],
   };

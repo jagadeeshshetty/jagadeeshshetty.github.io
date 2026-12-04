@@ -3,7 +3,7 @@
   const EDGES = [['a', 'b'], ['b', 'c'], ['c', 'a'], ['c', 'd'], ['e', 'd'], ['d', 'e'], ['e', 'f']];
   const INSIDE = ['a-b', 'b-c', 'c-a', 'd-e', 'e-d'], BETWEEN = ['c-d', 'e-f'], ALL = ['a', 'b', 'c', 'd', 'e', 'f'];
   const chips = (xs) => (xs.length ? xs.map((text) => ({ text })) : [{ text: 'not yet', tone: 'quiet' }]);
-  const facts = (finished, groups, note) => ({ rows: [{ k: 'Order finished', chips: chips(finished) }, { k: 'Groups', chips: chips(groups), active: true }, { k: 'How many', v: groups.length || '–' }], note });
+  const facts = (finished, groups, note) => ({ rows: [{ k: 'Finished in this order', chips: chips(finished) }, { k: 'Groups', chips: chips(groups), active: true }, { k: 'How many', v: groups.length || '–' }], note });
   const GROUPS = ['A B C', 'D E', 'F'], FIN = ['F', 'E', 'D', 'C', 'B', 'A'], LABELS = { a: 1, b: 1, c: 1, d: 2, e: 2, f: 3 };
 
   Lessons['strongly-connected-components'] = {
@@ -11,13 +11,13 @@
     side: { kind: 'facts', title: 'The search' },
     code: `
 strong_groups(graph):
-    order ← the nodes, in the order a depth-first
-            search finishes them
+    order ← the nodes, as a depth-first search
+            finishes with them
     group ← 0
-    for each node, most recently finished first:
+    for each node, last finished first:
         if it has no group yet:
             group ← group + 1
-            follow the arrows backwards from it,
+            walk the arrows backwards from it,
             labelling every unlabelled node reached
 `,
     steps: [

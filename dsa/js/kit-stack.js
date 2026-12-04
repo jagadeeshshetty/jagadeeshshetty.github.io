@@ -23,11 +23,11 @@
     const [t] = iso.project(GUIDE.at + GUIDE.side, GUIDE.at, 0), p = { x: r1(t + 70), y: 25, w: 147, h: 226, head: 30 }, hook = p.y + 96;
     const rows = OPS.map(([id, label], i) => {
       const y = 44 + i * 35.5;
-      return `<g class="ops__row" data-op="${id}"><rect x="14" y="${y}" width="119" height="28" rx="6.5"/><svg class="ops__icon" x="24" y="${y + 6.5}" width="15" height="15" viewBox="0 0 24 24">${ICONS[id]}</svg><text x="52" y="${y + 14.5}">${label}</text></g>`;
+      return `<g class="ops__row" data-op="${id}"><rect x="14" y="${y}" width="119" height="28" rx="6.5"/><svg class="ops__icon" x="24" y="${y + 6.5}" width="15" height="15" viewBox="0 0 24 24">${ICONS[id]}</svg><text x="52" y="${y + 14.5}">${T(label)}</text></g>`;
     }).join('');
     return `<path class="s-lead s-lead--dash" d="M${r1(t)} 205H${r1(t + 30)}"/><path class="s-lead" d="M${r1(t + 30)} 205H${p.x - 39}q9 0 9 -9V${hook + 9}q0 -9 9 -9H${p.x}"/><circle class="tag__dot" cx="${r1(t)}" cy="205" r="4.3"/>` +
       `<g class="ops" transform="translate(${p.x} ${p.y})"><rect class="ops__frame" width="${p.w}" height="${p.h}" rx="11"/><path class="ops__head" d="M0 ${p.head}V11A11 11 0 0 1 11 0H${p.w - 11}A11 11 0 0 1 ${p.w} 11V${p.head}Z"/>` +
-      `<text class="ops__title" x="14" y="16">OPERATIONS</text>${rows}<rect class="ops__outline" width="${p.w}" height="${p.h}" rx="11"/></g><circle class="tag__dot" cx="${p.x}" cy="${hook}" r="4.3"/>`;
+      `<text class="ops__title" x="14" y="16">${T('OPERATIONS')}</text>${rows}<rect class="ops__outline" width="${p.w}" height="${p.h}" rx="11"/></g><circle class="tag__dot" cx="${p.x}" cy="${hook}" r="4.3"/>`;
   }
   function drawGuide(p, el, { iso }) {
     const [x, y] = iso.project(p.x ?? 0, p.y ?? 0, p.z ?? 0);

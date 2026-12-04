@@ -8,7 +8,7 @@
     side: { kind: 'facts', title: 'Progress' },
     code: `
 count_paths(rows, cols):
-    ways[0][any c] ← 1, ways[any r][0] ← 1
+    ways[0][any c] ← 1,  ways[any r][0] ← 1
     for r from 1 to rows − 1:
         for c from 1 to cols − 1:
             ways[r][c] ← ways[r − 1][c] + ways[r][c − 1]

@@ -11,7 +11,7 @@ fewest_coins(coins, amount):
     fewest[0] ← 0
     for a from 1 to amount:
         fewest[a] ← 1 + the smallest of fewest[a − c],
-            over every coin c no bigger than a
+            over every coin c that is not bigger than a
     return fewest[amount]
 `,
     steps: [

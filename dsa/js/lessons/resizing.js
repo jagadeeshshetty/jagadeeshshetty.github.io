@@ -1,22 +1,22 @@
 (function () {
   const _ = null, piles = (m) => Array.from({ length: 8 }, (x, i) => (m[i] ? [m[i]] : []));
-  const facts = (used, of, note) => ({ rows: [{ k: 'Buckets used', small: `of ${of}`, v: used, meter: used / of, active: true }, { k: 'Load factor', v: (used / of).toFixed(2) }], note });
+  const facts = (used, of, note) => ({ rows: [{ k: 'Buckets in use', small: `of ${of}`, v: used, meter: used / of, active: true }, { k: 'Load factor', v: (used / of).toFixed(2) }], note });
   const BIG = piles({ 0: 'cat', 5: 'fox', 2: 'dog' }), BIG4 = piles({ 0: 'cat', 5: 'fox', 2: 'dog', 4: 'bee' });
 
   Lessons.resizing = {
     scene: (grid, svg) => Iso.SortRow(grid, svg, { values: { cat: 'cat', fox: 'fox', dog: 'dog', bee: 'bee' }, cells: 4, behind: { cells: 8 } }),
-    side: { kind: 'facts', title: 'How full it is' },
+    side: { kind: 'facts', title: 'How full' },
     code: `
 put(key):
-    if too many buckets are taken:
+    if too many buckets are in use:
         grow()
     store key at bucket[hash(key) mod size]
 
 grow():
-    make a table twice as big
+    make a table twice the size
     for each key in the old table:
-        put it in its bucket in the new one   // usually a different bucket
-    discard the old table
+        put it at its bucket in the new one    // a different bucket
+    let the old table go
 `,
     steps: [
       {
@@ -27,7 +27,7 @@ grow():
       {
         label: 'Collisions get likelier', chip: 'Problem',
         body: ['Store bee. Its letters add up to 300, and 300 mod 4 is 0: where cat already is.', 'With three of four buckets taken, a new key has a three-in-four chance of colliding. Chains lengthen, probes wander, and lookups stop being O(1).'],
-        lines: [2, 3], state: { key: 'h2', row: ['cat', 'fox', 'dog', _], lit: ['cat'], say: { over: 0, text: 'bee wants bucket 0 as well' } }, facts: facts(3, 4, 'Somewhere past 0.7 it’s time to grow.'),
+        lines: [2, 3], state: { key: 'h2', row: ['cat', 'fox', 'dog', _], lit: ['cat'], say: { over: 0, text: 'bee wants bucket 0 as well' } }, facts: facts(3, 4, 'Past about 0.7 it is time to grow.'),
       },
       {
         label: 'Move to a bigger table', chip: 'Rehash',
@@ -43,7 +43,7 @@ grow():
         label: 'Expensive, but rare', chip: 'Cost',
         body: ['A resize touches every key, so that one insert costs O(n). But the table doubles each time, so resizes come twice as far apart as the table grows.', 'Spread over all the inserts, the extra work averages out to a constant: the insert is O(1) <strong>amortized</strong>. It is the same argument as for a dynamic array.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(1) amortized per insert, with an occasional O(n) pause.' },
-        state: { key: 'h5', row: [_, _, _, _], piles: BIG4, found: ['cat', 'fox', 'dog', 'bee'] }, facts: facts(4, 8, 'Half full: plenty of room.'),
+        state: { key: 'h5', row: [_, _, _, _], piles: BIG4, found: ['cat', 'fox', 'dog', 'bee'] }, facts: facts(4, 8, 'Half full: comfortable.'),
       },
     ],
   };

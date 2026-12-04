@@ -12,9 +12,9 @@ lca(node, p, q):
         return node
     left ← lca(node.left, p, q)
     right ← lca(node.right, p, q)
-    if both sides found something:
-        return node   // p and q sit on different sides
-    return whichever side did
+    if both found something:
+        return node            // p and q are on different sides
+    return whichever one did
 `,
     steps: [
       {
@@ -25,7 +25,7 @@ lca(node, p, q):
       {
         label: 'Ancestors', chip: 'Concept',
         body: ['A node’s ancestors are everything on the way from it up to the root. For D that is B, then A.', 'Every node counts as an ancestor of itself.'],
-        state: { tree: TREE, lit: ['d', 'b', 'a'], dim: ['c', 'e', 'f', 'g'], say: { at: 'd', text: 'D, B, A' } }, facts: facts('–', '–', 'Ancestors of D: D, B, A.'),
+        state: { tree: TREE, lit: ['d', 'b', 'a'], dim: ['c', 'e', 'f', 'g'], say: { at: 'd', text: 'D, B, A' } }, facts: facts('–', '–', 'D’s ancestors: D, B, A.'),
       },
       {
         label: 'The first one they share', chip: 'Answer',

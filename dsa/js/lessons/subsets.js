@@ -18,7 +18,7 @@ subsets(items, chosen so far):
         return
     take the next item
     subsets(the rest, chosen + that item)
-    put it back        // undo the choice
+    put it back                    // undo the choice
     subsets(the rest, chosen)
 `,
     steps: [
@@ -46,7 +46,7 @@ subsets(items, chosen so far):
         label: 'Walking it: go back and try again', chip: 'Backtrack',
         body: ['The tree is never built in memory. A recursive function walks it depth first: go down taking items until a leaf, record it, then step <strong>back</strong> one decision, undo it, and take the other branch.', 'That step back is the backtrack. Only the current path is ever held.'],
         note: { label: 'Cost', icon: 'warn', text: 'n items have 2ⁿ subsets. Backtracking pays off when whole branches can be ruled out early, as in the next lesson.' },
-        lines: [5, 6, 7, 8], state: { tree: upto(15), spread: WIDE, tour: 'pre' }, facts: facts(3, 8, 'Numbered in the order they’re reached.'),
+        lines: [5, 6, 7, 8], state: { tree: upto(15), spread: WIDE, tour: 'pre' }, facts: facts(3, 8, 'Numbered in the order they are reached.'),
       },
     ],
   };

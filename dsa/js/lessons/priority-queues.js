@@ -7,23 +7,23 @@
       { k: 'Served', chips: served.length ? served.map((text) => ({ text, tone: 'best' })) : [{ text: 'nobody yet', tone: 'quiet' }] },
       ...(note === null ? [] : COSTS.map(([k, push, pop], i) => ({ k, active: i === 2, chips: [{ text: `push ${push}`, tone: i === 2 ? 'best' : 'quiet' }, { text: `pop ${pop}`, tone: i === 2 ? 'best' : 'quiet' }] }))),
     ],
-    note: note ?? 'Waiting is shown in order of arrival.',
+    note: note ?? 'Waiting is listed in the order they arrived.',
   });
   const FOUR = { n3: '', n5: 'L', n4: 'R', n6: 'LL' };
 
   Lessons['priority-queues'] = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [192.5, 96.25] }),
-    side: { kind: 'facts', title: 'Who’s next' },
+    side: { kind: 'facts', title: 'Who goes next' },
     code: `
 push(item, priority):
     insert it into the heap
 
 pop():
-    take the smallest out of the heap
+    take the smallest from the heap
     return it
 
 peek():
-    return the root, leaving it in place
+    return the root, leaving it there
 `,
     steps: [
       {
@@ -57,7 +57,7 @@ peek():
         label: 'Why a heap', chip: 'Trade-off',
         body: ['You could keep the waiting list unsorted: adding is instant, but finding the most urgent means checking everyone. Or keep it sorted: the most urgent is at the front, but every arrival has to be slotted in.', 'A heap is quick at both, because it keeps only as much order as the job needs.'],
         note: { label: 'Where you meet them', icon: 'bulb', text: 'Operating-system schedulers, event simulations, and the shortest-path search later in this course.' },
-        state: { tree: FOUR, found: ['n3'] }, facts: facts([5, 3, 4, 6], [1], 'Both operations matter, so the heap comes out ahead.'),
+        state: { tree: FOUR, found: ['n3'] }, facts: facts([5, 3, 4, 6], [1], 'Both jobs matter, so the heap wins.'),
       },
     ],
   };

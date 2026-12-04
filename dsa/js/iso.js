@@ -43,7 +43,7 @@
   // Text lying on the left (dark) face, centred on world point (a, b, z).
   function faceText(a, b, z, text, cls) {
     const [x, y] = P(a, b, z);
-    return `<text class="t-face ${cls}" transform="matrix(${r2(C)} ${r2(S)} 0 1 ${r2(x)} ${r2(y)})">${esc(text)}</text>`;
+    return `<text class="t-face ${cls}" transform="matrix(${r2(C)} ${r2(S)} 0 1 ${r2(x)} ${r2(y)})">${esc(T(text))}</text>`;
   }
 
   /* ---------- Shapes ---------- */
@@ -99,7 +99,7 @@
   }
   // o = { x, y, text | lines, side: right|left|up|down|upleft|upright, lead, minW }
   function tag(o) {
-    const lines = o.lines || [o.text];
+    const lines = (o.lines || [o.text]).map((t) => T(t));
     const w = Math.max(o.minW || 0, Math.round(Math.max(...lines.map((t) => textWidth(t))) + 24));
     const h = lines.length > 1 ? 44 : 27;
     const L = o.lead ?? 30;
@@ -125,8 +125,8 @@
 
   // Leaderless label: a rounded box whose bottom edge is centred on (x, y). o = { x, y, text, w }
   function pill(o) {
-    const w = Math.max(o.w || 0, Math.round(textWidth(String(o.text)) + 20)), x = o.x - w / 2, y = o.y - 27;
-    return `<rect class="tag__box" x="${r2(x)}" y="${r2(y)}" width="${w}" height="27" rx="7"/><text class="t-tag" x="${r2(o.x)}" y="${r2(y + 14)}">${esc(o.text)}</text>`;
+    const text = T(String(o.text)), w = Math.max(o.w || 0, Math.round(textWidth(text) + 20)), x = o.x - w / 2, y = o.y - 27;
+    return `<rect class="tag__box" x="${r2(x)}" y="${r2(y)}" width="${w}" height="27" rx="7"/><text class="t-tag" x="${r2(o.x)}" y="${r2(y + 14)}">${esc(text)}</text>`;
   }
 
   /* ---------- Stage ---------- */

@@ -4,7 +4,7 @@
   const row = (...vs) => vs.map((v) => 'v' + v), DONE = row(1, 2, 3, 4, 5, 6, 7, 8);
   const chips = (list, none) => (list.length ? list.map((text) => ({ text })) : [{ text: none, tone: 'quiet' }]);
   const facts = (small, big, note) => ({
-    rows: [{ k: 'Pivot', v: 4, active: true }, { k: 'Smaller, to its left', chips: chips(small, 'none yet') }, { k: 'Bigger, to its right', chips: chips(big, 'none yet') }],
+    rows: [{ k: 'Pivot', v: 4, active: true }, { k: 'Smaller, on its left', chips: chips(small, 'none yet') }, { k: 'Bigger, on its right', chips: chips(big, 'none yet') }],
     note,
   });
 
@@ -22,8 +22,8 @@ partition(a):
     pivot ← the last item
     i ← the first cell
     for each item before the pivot, at j:
-        if it's smaller than the pivot:
-            swap it into cell i, then move i on
+        if it is smaller than the pivot:
+            swap it into cell i, and move i along
     swap the pivot into cell i
     return i
 `,

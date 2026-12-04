@@ -9,13 +9,13 @@
     side: { kind: 'facts', title: 'Best known distance from A' },
     code: `
 bellman_ford(start):
-    best[start] ← 0, every other ← ∞
+    best[start] ← 0, all the others ← ∞
     repeat (number of nodes − 1) times:
-        for each edge u → v with weight w:
+        for each edge u → v, of weight w:
             if best[u] + w < best[v]:
                 best[v] ← best[u] + w
-    if any edge can still improve something:
-        there's a negative cycle
+    if any edge could still improve something:
+        there is a negative cycle
 `,
     steps: [
       {

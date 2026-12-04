@@ -16,7 +16,7 @@
 window_maximums(a, k):
     for each x in a, at index i:
         while the back of the deque is smaller than x:
-            pop it from the back   // it can never win now
+            pop it from the back      // it can never win now
         push x at the back
         if the front has left the window: pop it from the front
         once the window is full: the front is its maximum

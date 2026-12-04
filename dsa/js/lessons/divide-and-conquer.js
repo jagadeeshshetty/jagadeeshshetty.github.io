@@ -148,23 +148,23 @@
   });
   const strategies = (active) => ({
     rows: [
-      { k: 'Merge sort', small: 'both halves, n to join', v: 'n log n', active: active === 0 },
-      { k: 'Binary search', small: 'one half, 1 to choose', v: 'log n', active: active === 1 },
-      { k: 'Quickselect', small: 'one part, n to split', v: 'about n', active: active === 2 },
+      { k: 'Merge sort', v: 'both halves, n to join: n log n', active: active === 0 },
+      { k: 'Binary search', v: 'one half, 1 to choose: log n', active: active === 1 },
+      { k: 'Quickselect', v: 'one part, n to split: about n', active: active === 2 },
     ],
   });
 
   Lessons['divide-and-conquer'] = {
     build,
     side: { kind: 'facts', title: 'The shape of the work' },
-    code: [
-      [0, 'solve(problem):'],
-      [4, '<kw>if</kw> problem is small enough:'],
-      [8, '<kw>return</kw> its answer directly <cm>// base case</cm>'],
-      [4, 'split problem into smaller pieces <cm>// divide</cm>'],
-      [4, 'solve each piece the same way <cm>// conquer</cm>'],
-      [4, '<kw>return</kw> their answers, put together <cm>// combine</cm>'],
-    ],
+    code: `
+solve(problem):
+    if problem is small enough:
+        return its answer directly       // base case
+    split problem into smaller pieces    // divide
+    solve each piece the same way        // conquer
+    return their answers, put together   // combine
+`,
     steps: [
       {
         label: 'Too big to do at once', chip: 'Concept', title: 'Too big to do at once',
@@ -184,7 +184,7 @@
       {
         label: 'Combine on the way back', chip: 'Step', title: 'Combine on the way back',
         body: '<p>Now the answers travel upward. Two solved pieces are joined into the answer for the piece above them, and so on to the top.</p><p>The numbers show the order pieces are finished in. Both halves are always done before the whole they belong to.</p>',
-        focus: [5, 6], state: { depth: 3, look: 'marks' }, facts: shape(8, 1, 4, 'In merge sort, this joining step is the merge.'),
+        focus: [5, 6], state: { depth: 3, look: 'marks' }, facts: shape(8, 1, 4, 'In merge sort, this joining is the merge.'),
       },
       {
         label: 'Add it up level by level', chip: 'Cost', title: 'Add it up level by level',

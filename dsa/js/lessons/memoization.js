@@ -10,13 +10,13 @@
 
   Lessons.memoization = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [220, 110, 68.75] }),
-    side: { kind: 'facts', title: 'What’s remembered' },
+    side: { kind: 'facts', title: 'What is remembered' },
     code: `
 fib(n):
     if n < 2: return n
-    if memo has n: return memo[n]    // seen it before
+    if memo has n: return memo[n]      // seen it before
     answer ← fib(n − 1) + fib(n − 2)
-    memo[n] ← answer                 // write it down
+    memo[n] ← answer                   // write it down
     return answer
 `,
     steps: [
@@ -51,7 +51,7 @@ fib(n):
         label: 'When it works', chip: 'Recognise',
         body: ['Memoization pays off when two things are true. The problem breaks into smaller problems of the same kind. And those smaller problems <em>overlap</em>: the same ones come up again and again.', 'Fibonacci has both. Merge sort has only the first: its halves never repeat, so there is nothing to remember.'],
         note: { label: 'Rule of thumb', text: 'A recursion that keeps asking the same questions wants a memo.' },
-        state: { tree: PRUNED, marks: { ...LEFT, f2b: '1', f4: '3' }, lit: ['f2a', 'f2b'] }, facts: facts(['2 → 1', '3 → 2', '4 → 3'], 7, 'Overlapping subproblems are the giveaway.'),
+        state: { tree: PRUNED, marks: { ...LEFT, f2b: '1', f4: '3' }, lit: ['f2a', 'f2b'] }, facts: facts(['2 → 1', '3 → 2', '4 → 3'], 7, 'Overlapping subproblems are the sign.'),
       },
     ],
   };

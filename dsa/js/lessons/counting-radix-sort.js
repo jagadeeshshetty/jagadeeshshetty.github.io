@@ -11,12 +11,12 @@
     code: `
 counting_sort(a):
     for each item x in a:
-        drop x into bucket x
+        put x in bucket x
     read the buckets back in order
 
 radix_sort(a):
     for each digit, from the last to the first:
-        drop each item into the bucket for that digit,
+        put each item in the bucket for that digit,
         keeping the order they arrive in
     read the buckets back in order
 `,
@@ -74,7 +74,7 @@ radix_sort(a):
         note: { label: 'Cost', icon: 'bolt', text: 'O(d × (n + k)) for d digits. Excellent for fixed-size keys such as integers, dates and postcodes.' },
         lines: [10],
         state: { key: 'c8', after: 'c7', row: SORTED, script: hops(...SORTED), found: SORTED },
-        facts: facts(0, 24, 'Two digits, so two passes.'),
+        facts: facts(0, 24, 'Two digits: two passes.'),
       },
     ],
   };

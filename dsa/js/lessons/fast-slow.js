@@ -23,14 +23,14 @@ has_loop(head):
         slow ← slow.next
         fast ← fast.next.next
         if slow = fast: return yes
-    return no   // fast ran off the end
+    return no                // fast ran off the end
 `,
     steps: [
       {
         label: 'Two cursors, two speeds', chip: 'Concept',
         body: ['A linked list has no indexes and does not know its own length. To find its middle you could walk it once to count, then again to the halfway point.', 'Or send <strong>two cursors</strong> down it together: <em>slow</em> takes one hop at a time, <em>fast</em> takes two.'],
         note: { label: 'Also known as', icon: 'bulb', text: 'The tortoise and the hare.' },
-        lines: [2, 3], state: { next: LINE, head: 'a', cursors: { slow: 'a', fast: 'a' } }, facts: facts([3, 0], [3, 0], 'Both begin at the head.'),
+        lines: [2, 3], state: { next: LINE, head: 'a', cursors: { slow: 'a', fast: 'a' } }, facts: facts([3, 0], [3, 0], 'Both start at the head.'),
       },
       {
         label: 'One round', chip: 'Step',
@@ -41,7 +41,7 @@ has_loop(head):
         label: 'The middle', chip: 'Result',
         body: ['Another round, and fast is on the last node: it cannot make two more hops, so the walk stops.', 'Fast has covered the whole list. Slow has covered half of it, so slow is standing on the <strong>middle</strong>.'],
         note: { label: 'Cost', icon: 'bolt', text: 'One pass, no counting, and only two cursors of extra memory.' },
-        lines: [4, 7], state: { next: LINE, head: 'a', cursors: { slow: 'c', fast: 'e' }, hops: { slow: ['b', 'c'], fast: ['c', 'd', 'e'] }, found: 'c', say: { at: 'c', text: 'the middle' } }, facts: facts([12, 2], [27, 4], 'Fast travelled twice as far.'),
+        lines: [4, 7], state: { next: LINE, head: 'a', cursors: { slow: 'c', fast: 'e' }, hops: { slow: ['b', 'c'], fast: ['c', 'd', 'e'] }, found: 'c', say: { at: 'c', text: 'the middle' } }, facts: facts([12, 2], [27, 4], 'Fast went twice as far.'),
       },
       {
         label: 'A list with a loop', chip: 'Problem',

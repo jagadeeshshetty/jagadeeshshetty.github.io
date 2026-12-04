@@ -9,10 +9,10 @@
     side: { kind: 'facts', title: 'In the array' },
     code: `
 heap_sort(a):
-    arrange a into a max-heap
+    arrange a as a max-heap
     for end from the last cell down to the second:
-        swap a[0] with a[end]   // the largest moves to the end
-        sift a[0] down, ignoring cells from end on
+        swap a[0] with a[end]      // the biggest goes to the end
+        sift a[0] down, ignoring cells from end onwards
 `,
     steps: [
       {

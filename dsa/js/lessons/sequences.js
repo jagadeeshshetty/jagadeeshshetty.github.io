@@ -10,7 +10,7 @@
     side: { kind: 'facts', title: 'Two words' },
     code: `
 longest_common(a, b):
-    same[0][any j] ← 0, same[any i][0] ← 0
+    same[0][any j] ← 0,  same[any i][0] ← 0
     for i from 1 to length of a:
         for j from 1 to length of b:
             if a[i] = b[j]:

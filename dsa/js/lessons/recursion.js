@@ -116,18 +116,18 @@
   Lessons.recursion = {
     build,
     side: { kind: 'facts', title: 'Who is waiting' },
-    code: [
-      [0, 'fact(n):'],
-      [4, '<kw>if</kw> n = 1:'],
-      [8, '<kw>return</kw> 1 <cm>// base case</cm>'],
-      [4, '<kw>return</kw> n × fact(n - 1) <cm>// smaller copy</cm>'],
-    ],
+    code: `
+fact(n):
+    if n = 1:
+        return 1              // base case
+    return n × fact(n − 1)    // smaller copy
+`,
     steps: [
       {
         label: 'A function that calls itself', chip: 'Concept', title: 'A function that calls itself',
         body: '<p>The factorial of 4 is 4 × 3 × 2 × 1. But 3 × 2 × 1 is the factorial of 3, so <strong>fact(4) = 4 × fact(3)</strong>: the problem contains a smaller copy of itself.</p><p>A function written that way is <strong>recursive</strong>. Calling it puts a <em>frame</em> on the call stack: its notes while it runs.</p>',
         note: { label: 'Picture it', icon: 'bulb', text: 'Asking a question whose answer needs the same question, about something smaller.' },
-        focus: [1, 4], state: S[0], facts: facts(S[0]),
+        lines: [1, 4], state: S[0], facts: facts(S[0]),
       },
       {
         label: 'Calls pile up', chip: 'Call', title: 'Calls pile up',
@@ -160,7 +160,7 @@
         label: 'Without a base case', chip: 'Watch out', title: 'Without a base case',
         body: '<p>Take the base case away and fact(1) calls fact(0), which calls fact(−1), and on, and on. No call ever returns.</p><p>Each one still needs a frame, and the stack has only so much room. When it runs out, the program stops: a <strong>stack overflow</strong>.</p>',
         note: { label: 'Watch out', icon: 'warn', text: 'Deep recursion can overflow even with a base case. A loop uses one frame, however long it runs.' },
-        focus: [4, 4], state: S[6], facts: facts(S[6], 'More frames than the stack has room for'),
+        focus: [4, 4], state: S[6], facts: facts(S[6], 'More frames than the stack has room for.'),
       },
     ],
   };

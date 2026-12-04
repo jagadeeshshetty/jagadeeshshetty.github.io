@@ -19,9 +19,9 @@ permute(arrangement, unused):
         record the arrangement
         return
     for each item in unused:
-        move it to the end of arrangement    // choose
-        permute(arrangement, the rest)       // explore
-        move it back                         // un-choose
+        move it onto the end of arrangement   // choose
+        permute(arrangement, the rest)        // explore
+        move it back                          // un-choose
 `,
     steps: [
       {
@@ -52,7 +52,7 @@ permute(arrangement, unused):
       {
         label: 'A new first letter', chip: 'Step',
         body: ['B goes first. The rest goes exactly as before, on the letters that are left: A then C gives B A C, and backing up one gives B C A.'],
-        lines: [5, 6, 7], state: { key: 'p6', after: 'p5', row: ['b', 'a', 'c'], piles: back(), script: hops('b', 'a', 'c'), found: ['b', 'a', 'c'], say: { over: 1, text: 'B A C' } }, facts: facts(['ABC', 'ACB', 'BAC'], 'B C A is next.'),
+        lines: [5, 6, 7], state: { key: 'p6', after: 'p5', row: ['b', 'a', 'c'], piles: back(), script: hops('b', 'a', 'c'), found: ['b', 'a', 'c'], say: { over: 1, text: 'B A C' } }, facts: facts(['ABC', 'ACB', 'BAC'], 'B C A comes next.'),
       },
       {
         label: 'Choose, explore, un-choose', chip: 'Result',

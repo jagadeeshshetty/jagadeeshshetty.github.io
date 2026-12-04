@@ -9,16 +9,16 @@
     side: { kind: 'facts', title: 'The heap' },
     code: `
 insert(x):
-    place x in the next free spot
+    put x in the next free place
     while x is smaller than its parent:
-        swap them   // sift up
+        swap them                // sift up
 
 take_smallest():
-    hold on to the root to return it
-    move the last item up to the root
-    while it is larger than a child:
+    keep the root to hand back
+    move the last item to the root
+    while it is bigger than a child:
         swap it with its smaller child   // sift down
-    return what was held
+    return what was kept
 `,
     steps: [
       {
@@ -30,7 +30,7 @@ take_smallest():
       {
         label: 'Really an array', chip: 'Storage',
         body: ['A heap is always filled level by level, left to right, with no gaps. Number the nodes in that order and the tree fits in a plain array: no pointers at all.', 'The node at index i has its children at 2i + 1 and 2i + 2, and its parent at (i − 1) ÷ 2, rounded down. Index 1 holds 5; its children are at 3 and 4: 9 and 7.'],
-        state: { tree: heap(3, 5, 8, 9, 7, 12), marks: { n3: '0', n5: '1', n8: '2', n9: '3', n7: '4', n12: '5' } }, facts: facts([3, 5, 8, 9, 7, 12], 'Read the tree one level at a time.'),
+        state: { tree: heap(3, 5, 8, 9, 7, 12), marks: { n3: '0', n5: '1', n8: '2', n9: '3', n7: '4', n12: '5' } }, facts: facts([3, 5, 8, 9, 7, 12], 'Read the tree level by level.'),
       },
       {
         label: 'Insert at the end', chip: 'Insert',
@@ -46,7 +46,7 @@ take_smallest():
       {
         label: 'Take the smallest', chip: 'Remove',
         body: ['The smallest is the root, so taking it is easy. But that leaves a hole at the top.', 'Fill it with the last item, 8. That keeps the shape complete, and breaks the rule again: 8 is bigger than both its children.'],
-        lines: [7, 8], state: { tree: heap(8, 5, 4, 9, 7, 12), lit: ['n8', 'n5', 'n4'], say: { at: 'n8', text: 'too big to be on top' } }, facts: facts([8, 5, 4, 9, 7, 12], 'Returned: 3.'),
+        lines: [7, 8], state: { tree: heap(8, 5, 4, 9, 7, 12), lit: ['n8', 'n5', 'n4'], say: { at: 'n8', text: 'too big to be on top' } }, facts: facts([8, 5, 4, 9, 7, 12], 'Handed back: 3.'),
       },
       {
         label: 'Sift down', chip: 'Remove',

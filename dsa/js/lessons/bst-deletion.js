@@ -8,17 +8,17 @@
 
   Lessons['bst-deletion'] = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: [220, 110, 68.75] }),
-    side: { kind: 'facts', title: 'Taking a node out' },
+    side: { kind: 'facts', title: 'Removing a node' },
     code: `
 delete(node):
     if it has no children:
-        detach it
+        unhook it
     else if it has one child:
-        move that child into its place
+        put that child in its place
     else:
         next ← the smallest node in its right subtree
-        copy next's value into node
-        delete next   // it has one child at most
+        copy next's value into the node
+        delete next              // which has at most one child
 `,
     steps: [
       {
@@ -50,7 +50,7 @@ delete(node):
         label: 'Still in order', chip: 'Result',
         body: ['Walk what is left in order: 30, 40, 65, 70, 80. Still sorted, so it is still a search tree.', 'Each case walked at most one path down the tree.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(height), like search and insert.' },
-        state: { tree: NO50, tour: 'in' }, facts: facts(5, '–', 'Three gone, order intact.'),
+        state: { tree: NO50, tour: 'in' }, facts: facts(5, '–', 'Three removed, order intact.'),
       },
     ],
   };

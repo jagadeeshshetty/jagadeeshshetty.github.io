@@ -12,7 +12,7 @@
     side: { kind: 'facts', title: 'The room' },
     code: `
 most_meetings(requests):
-    sort them by finishing time
+    sort them by when they finish
     free_from ← the start of the day
     for each request, in that order:
         if it starts at or after free_from:
@@ -49,7 +49,7 @@ most_meetings(requests):
         label: 'Why it cannot be beaten', chip: 'Result',
         body: ['Take any best possible schedule and look at its first meeting. Swap it for A. A finishes no later, so nothing after it is disturbed, and the schedule is just as long.', 'So there is always a best schedule that starts with the greedy choice. The same argument then applies to whatever comes after A.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(n log n) to sort, then one pass.' },
-        state: { values: HOURS, found: of('A', 'C', 'E'), dim: of('B', 'D') }, facts: facts(['A', 'C', 'E'], ['B', 'D'], 'hour 8', 'No schedule fits four.'),
+        state: { values: HOURS, found: of('A', 'C', 'E'), dim: of('B', 'D') }, facts: facts(['A', 'C', 'E'], ['B', 'D'], 'hour 8', 'No schedule fits in four.'),
       },
     ],
   };

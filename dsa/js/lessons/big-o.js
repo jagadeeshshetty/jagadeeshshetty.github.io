@@ -108,22 +108,22 @@
   Lessons['big-o'] = {
     build,
     side: { kind: 'facts', title: 'Steps taken' },
-    code: [
-      [0, 'first(a):'],
-      [4, '<kw>return</kw> a[0]'],
-      [0, ''],
-      [0, 'search(a, x):'],
-      [4, '<kw>repeat</kw>: check the middle, drop one half'],
-      [0, ''],
-      [0, 'total(a):'],
-      [4, '<kw>for each</kw> item in a:'],
-      [8, 'add it to the sum'],
-      [0, ''],
-      [0, 'any_pair(a):'],
-      [4, '<kw>for each</kw> item in a:'],
-      [8, '<kw>for each</kw> other item in a:'],
-      [12, 'compare the pair'],
-    ],
+    code: `
+first(a):
+    return a[0]
+
+search(a, x):
+    repeat: look at the middle, keep one half
+
+total(a):
+    for each item in a:
+        add it on
+
+any_pair(a):
+    for each item in a:
+        for each other item in a:
+            compare the two
+`,
     steps: [
       {
         label: 'Count steps, not seconds', chip: 'Concept', title: 'Count steps, not seconds',

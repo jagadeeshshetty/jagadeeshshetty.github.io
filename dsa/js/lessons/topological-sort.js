@@ -15,14 +15,14 @@
     side: { kind: 'facts', title: 'The order' },
     code: `
 topological_order(graph):
-    count the arrows coming into each node
+    count the arrows coming in to each node
     ready ← every node with none
-    while ready isn't empty:
-        take a node from ready and append it to the order
-        for each node it points to:
-            that node has one fewer arrow coming in
-            if it has none left: add it to ready
-    if a node was never taken: there's a loop
+    while ready is not empty:
+        take a node from ready, add it to the order
+        for each node it points at:
+            one fewer arrow comes in to that node
+            if none are left: add it to ready
+    if any node was never taken: there is a loop
 `,
     steps: [
       {
@@ -54,7 +54,7 @@ topological_order(graph):
         label: 'Every arrow points forwards', chip: 'Result',
         body: ['F is last. The order is A, B, C, D, E, F, and every dependency is respected.', 'If jobs were left over with nothing ready, they would be waiting on each other in a circle: a loop, and no order exists. So this is also how dependency loops are detected.'],
         note: { label: 'Cost', icon: 'bolt', text: 'O(V + E): every job is taken once and every arrow is counted off once.' },
-        lines: [9], state: { found: ['a', 'b', 'c', 'd', 'e', 'f'], hot: ALL }, facts: facts(['A', 'B', 'C', 'D', 'E', 'F'], [], 'Only possible on a graph without loops.'),
+        lines: [9], state: { found: ['a', 'b', 'c', 'd', 'e', 'f'], hot: ALL }, facts: facts(['A', 'B', 'C', 'D', 'E', 'F'], [], 'Only works on a graph with no loops.'),
       },
     ],
   };

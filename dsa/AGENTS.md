@@ -13,6 +13,7 @@ You are working on **Easy DSA**, a vanilla HTML/CSS/JS course on data structures
 - **No frameworks, build tools, packages or CDNs.** Plain `<script>` files that share globals: `Iso`, `Course`, `Lessons`.
 - **Match the reference closely, down to small details.** Measure its timings and geometry in a browser instead of guessing.
 - **Step text follows the reference.** Step titles, body paragraphs and notes match the reference's wording (the user's call, 2026-12-04). Don't copy its brand: ours is "Easy DSA".
+- **English text is the translation key.** Step text, pseudocode, side cards and drawing labels use the reference's exact English, because `js/i18n/<code>.js` maps that English to 20 languages. Show any user-facing string through `T()` (or `I18N.f()` for `{placeholders}`); a string that differs from the reference's English stays untranslated.
 - **Steps diff, they never rebuild.** Keep actor keys stable; animate only what the step changes. See DESIGN.md §3.
 - **Colours come from CSS tokens and classes**, never inline fills in lesson SVG.
 - **Ask the user before** downloading anything (fonts included), publishing or deploying, or adding a dependency.

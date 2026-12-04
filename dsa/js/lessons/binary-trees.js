@@ -4,7 +4,7 @@
   const LABELS = Object.fromEntries(PATHS.map((p, i) => [id(i), id(i).toUpperCase()]));
   const first = (n) => Object.fromEntries(PATHS.slice(0, n).map((p, i) => [id(i), p]));
   const NARROW = [192.5, 96.25], WIDE = [220, 110, 68.75];
-  const facts = (nodes, leaves, height, note) => ({ rows: [{ k: 'Nodes', v: nodes }, { k: 'Leaves', small: 'no children', v: leaves }, { k: 'Height', small: 'longest path down', v: height }], note });
+  const facts = (nodes, leaves, height, note) => ({ rows: [{ k: 'Nodes', v: nodes }, { k: 'Leaves', small: 'no children', v: leaves }, { k: 'Height', small: 'longest way down', v: height }], note });
 
   Lessons['binary-trees'] = {
     scene: (grid, svg) => Iso.Tree(grid, svg, { labels: LABELS, spread: NARROW, room: WIDE }),
@@ -12,11 +12,11 @@
     code: `
 node:
     value
-    left    // another node, or nothing
-    right   // another node, or nothing
+    left       // another node, or nothing
+    right      // another node, or nothing
 
 tree:
-    root    // the only node without a parent
+    root       // the one node with no parent
 `,
     steps: [
       {
@@ -38,7 +38,7 @@ tree:
       {
         label: 'Trees inside trees', chip: 'Concept',
         body: ['Look only at B and everything below it. That is a tree too, with B as its root: a <strong>subtree</strong>.', 'Every node is the root of its own subtree. This is why so much tree code is recursive: do the job for a node, then for its left subtree, then its right.'],
-        state: { tree: first(7), lit: ['b', 'd', 'e'], dim: ['a', 'c', 'f', 'g'], say: { at: 'b', text: 'a subtree' } }, facts: facts(3, 2, 1, 'Counting just the subtree under B.'),
+        state: { tree: first(7), lit: ['b', 'd', 'e'], dim: ['a', 'c', 'f', 'g'], say: { at: 'b', text: 'a subtree' } }, facts: facts(3, 2, 1, 'Counting only the subtree under B.'),
       },
       {
         label: 'How much fits', chip: 'Growth',
@@ -49,7 +49,7 @@ tree:
       {
         label: 'Not always tidy', chip: 'Watch out',
         body: ['Nothing says a binary tree must be full. “Binary” only promises <em>at most</em> two children.', 'This one has five nodes and is as tall as the fifteen-node tree was. Taken to the extreme, with one child everywhere, a tree is just a linked list.'],
-        state: { tree: { a: '', b: 'L', c: 'R', g: 'RR', o: 'RRR' }, spread: WIDE, levels: true }, facts: facts(5, 2, 3, 'The same height with a third of the nodes.'),
+        state: { tree: { a: '', b: 'L', c: 'R', g: 'RR', o: 'RRR' }, spread: WIDE, levels: true }, facts: facts(5, 2, 3, 'Same height, a third of the nodes.'),
       },
     ],
   };

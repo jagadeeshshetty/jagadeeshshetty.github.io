@@ -12,7 +12,7 @@
     side: { kind: 'facts', title: 'The search' },
     code: `
 select(a, k):
-    p ← partition(a)      // as in quick sort
+    p ← partition(a)        // as in quick sort
     if p = k: return a[p]
     if k < p:
         return select(the part before p, k)

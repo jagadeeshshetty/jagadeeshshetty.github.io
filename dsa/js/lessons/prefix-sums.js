@@ -66,7 +66,7 @@
     return { show: (s, { intro = false } = {}) => sc.set(targets(s, intro)), destroy: sc.destroy };
   }
 
-  const facts = (slow, fast, note) => ({ rows: [{ k: 'Adding them up', v: slow }, { k: 'Using the totals', v: fast, active: fast !== '–' }], note });
+  const facts = (slow, fast, note) => ({ rows: [{ k: 'Adding them up', v: slow }, { k: 'With the totals', v: fast, active: fast !== '–' }], note });
 
   Lessons['prefix-sums'] = {
     scene,
@@ -92,7 +92,7 @@ sum(i, j):
         label: 'Keep a running total', chip: 'Build',
         body: ['Do the adding once, up front. Walk along the row keeping a <strong>running total</strong>, and write it down behind each value.', 'Each total is the one before it plus the value in front of it: 3, then 3 + 1 = 4, then 4 + 4 = 8, and so on.'],
         note: { label: 'Read it as', icon: 'bulb', text: '“Everything from the start up to here.”' },
-        lines: [1, 2, 3, 4], state: { totals: 6 }, facts: facts('–', '–', 'Six additions, made once.'),
+        lines: [1, 2, 3, 4], state: { totals: 6 }, facts: facts('–', '–', 'Six additions, done once.'),
       },
       {
         label: 'One subtraction', chip: 'Query',
@@ -116,7 +116,7 @@ sum(i, j):
         label: 'What you trade', chip: 'Recap',
         body: ['One pass to build the totals, then every question is a single subtraction.', 'It costs a second row of memory. And if a value changes, every total after it is wrong and has to be rebuilt.'],
         note: { label: 'Rule of thumb', icon: 'bulb', text: 'Many questions about data that stays put: prefix sums. Data that keeps changing: something else.' },
-        state: { totals: 6, recap: true }, facts: facts('–', '–', 'Build: O(n), once. Ask: O(1), each time.'),
+        state: { totals: 6, recap: true }, facts: facts('–', '–', 'Build: O(n), once. Ask: O(1), every time.'),
       },
     ],
   };

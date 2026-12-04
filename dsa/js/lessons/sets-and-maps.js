@@ -3,21 +3,21 @@
   const ask = (w) => H(w + '?', CODE[w], w);
   const KEYS = { cat: H('cat', 312), dog: H('dog', 314), owl: H('owl', 338), ant: H('ant', 323), qdog: ask('dog'), qcat: ask('cat'), qdog2: ask('dog') };
   const THREE = { 4: ['cat'], 6: ['dog'], 2: ['owl'] }, COUNTS = { cat: '2', dog: '1', owl: '5' };
-  const facts = (kind, items, note) => ({ rows: [{ k: 'This is a', v: kind, active: true }, { k: 'Contents', chips: items.map((text) => ({ text })) }], note });
+  const facts = (kind, items, note) => ({ rows: [{ k: 'This is a', v: kind, active: true }, { k: 'It holds', chips: items.map((text) => ({ text })) }], note });
 
   Lessons['sets-and-maps'] = {
     scene: (grid, svg) => Iso.Hash(grid, svg, { keys: KEYS, cells: 7 }),
-    side: { kind: 'facts', title: 'What it holds' },
+    side: { kind: 'facts', title: 'What is stored' },
     code: `
 seen ← an empty set
-for each animal that passes:
+for each animal that goes by:
     if seen has it: skip it
-    otherwise: add it to seen
+    else: add it to seen
 
 count ← an empty map
-for each animal that passes:
+for each animal that goes by:
     if count has it: count[animal] ← count[animal] + 1
-    otherwise: count[animal] ← 1
+    else: count[animal] ← 1
 `,
     steps: [
       {
@@ -34,7 +34,7 @@ for each animal that passes:
       {
         label: 'No duplicates', chip: 'Set',
         body: ['Add cat again. It hashes to the bucket where cat already is, so there is nothing to do.', 'A set holds each key once, however often it is added. Pour a list into a set and the repeats are gone.'],
-        lines: [3, 4], state: { table: THREE, tray: 'qcat', look: { path: [[4, 0]], found: true, note: 'already in' } }, facts: facts('set', ['cat', 'dog', 'owl'], 'Still just three keys.'),
+        lines: [3, 4], state: { table: THREE, tray: 'qcat', look: { path: [[4, 0]], found: true, note: 'already in' } }, facts: facts('set', ['cat', 'dog', 'owl'], 'Still three keys.'),
       },
       {
         label: 'A map', chip: 'Concept',

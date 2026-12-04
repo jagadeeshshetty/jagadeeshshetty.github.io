@@ -119,7 +119,7 @@
 
   Lessons['monotonic-stack'] = {
     scene,
-    side: { kind: 'facts', title: 'Progress so far' },
+    side: { kind: 'facts', title: 'Where it has got to' },
     code: `
 next_greater(a):
     for each x in a:

@@ -9,11 +9,11 @@
     side: { kind: 'facts', title: 'The search' },
     code: `
 has_cycle(node):
-    add node to the path
+    put node on the path
     for each arrow node → next:
         if next is on the path: return yes
         if next is new and has_cycle(next): return yes
-    remove node from the path, mark it finished
+    take node off the path, mark it finished
     return no
 `,
     steps: [

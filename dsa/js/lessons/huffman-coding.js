@@ -14,23 +14,23 @@
     side: { kind: 'facts', title: 'The codes' },
     code: `
 huffman(letters):
-    put every letter in a min-heap, keyed by count
+    put every letter in a min-heap, by count
     while the heap holds more than one node:
         a ← pop the smallest
         b ← pop the smallest
         push a new node worth a + b,
             with a and b as its children
-    return the last node    // the root
+    return the last node          // the root
 
 code(letter):
     walk from the root down to the letter:
-        each left step adds a 0, each right step a 1
+        going left adds a 0, going right a 1
 `,
     steps: [
       {
         label: 'Short codes for common letters', chip: 'Problem',
         body: ['A message of 13 letters uses only four: A eight times, B three times, C and D once each. Giving every letter a 2-bit code takes 26 bits.', 'It would be shorter if A, which is most of the message, had a 1-bit code. The price is longer codes for the rare letters. <strong>Huffman coding</strong> finds the best trade.'],
-        state: { tree: START, marks: COUNTS }, facts: facts(['00', '01', '10', '11'], 26, 'Two bits apiece.'),
+        state: { tree: START, marks: COUNTS }, facts: facts(['00', '01', '10', '11'], 26, 'Two bits each.'),
       },
       {
         label: 'Join the two rarest', chip: 'Step',
@@ -50,7 +50,7 @@ code(letter):
       {
         label: 'Read the codes off the branches', chip: 'Result',
         body: ['Going left is a 0 and going right is a 1. A letter’s code is the path to it from the root.', 'A is 0. B is 10. C is 110 and D is 111. The message takes 8 × 1 + 3 × 2 + 1 × 3 + 1 × 3 = 20 bits, down from 26.'],
-        lines: [10, 11, 12], state: { tree: ROOT, marks: CODES, found: ['a', 'b', 'c', 'd'] }, facts: facts(FINAL, 20, 'Six bits saved across thirteen letters.'),
+        lines: [10, 11, 12], state: { tree: ROOT, marks: CODES, found: ['a', 'b', 'c', 'd'] }, facts: facts(FINAL, 20, 'Six bits saved on thirteen letters.'),
       },
       {
         label: 'No commas needed', chip: 'Decoding',

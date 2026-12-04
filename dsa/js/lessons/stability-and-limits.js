@@ -54,7 +54,7 @@
       {
         label: 'Which sorts are which', chip: 'Summary',
         body: ['Sorts that only move cards past strictly bigger neighbours, or that merge taking from the left side first, are stable: insertion, merge, counting and radix.', 'Sorts that swap across a distance are not: selection, quick sort and heap sort. Any of them can be made stable by sorting on the pair (key, original position), at the cost of extra memory.'],
-        state: { key: 'u5', row: DONE, found: DONE }, facts: stable('insertion sort', '3a, then 3b', 'Radix sort depends on it: no pass may undo the one before.'),
+        state: { key: 'u5', row: DONE, found: DONE }, facts: stable('insertion sort', '3a, then 3b', 'Radix sort relies on it: each pass must not undo the last.'),
       },
       {
         label: 'How fast can sorting be?', chip: 'Limit',
@@ -65,7 +65,7 @@
         label: 'n log n is the floor', chip: 'Result',
         body: ['For n items there are n! orders, and halving that down to one takes about n log n answers. So every comparison sort needs that many in its worst case. Merge sort and heap sort already achieve it: they cannot be beaten, only matched.', 'Counting and radix sort go faster only because they never compare. They read the keys directly, which is a different game with its own conditions.'],
         note: { label: 'The limit', icon: 'bolt', text: 'No comparison sort can do better than O(n log n) in the worst case.' },
-        state: { key: 'u7', row: DONE, found: DONE }, facts: limit('Proved, not merely observed.'),
+        state: { key: 'u7', row: DONE, found: DONE }, facts: limit('Proved, not just observed.'),
       },
     ],
   };
