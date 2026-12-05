@@ -1,0 +1,7 @@
+// Translations (shared), loaded on demand by Chunks.load.
+Chunks.define("shared", [], function () {
+'use strict';
+
+const d=e=>{const n=e.replace(/,/g,"");return n.length>4?n.replace(/\B(?=(\d{3})+$)/g," "):n},h=e=>e.replace(new RegExp("(?<![\\d,])\\d{1,3}(?:,\\d{3})+(?![\\d,])","g"),d),$=e=>e.replace(/ ([:;?!»%])/g," $1").replace(/« /g,"« "),u=e=>{const n=e.replace(/,/g,"");return n.length>5?n.slice(0,-3).replace(/\B(?=(\d{2})+$)/g,",")+","+n.slice(-3):e},A=e=>e.replace(new RegExp("(?<![\\d,])\\d{1,3}(?:,\\d{3})+(?![\\d,])","g"),u),r=/[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/,g=/(?:[A-Za-z0-9.\/\\#@+"'(\[<*]|-(?=[A-Za-z]))[A-Za-z0-9.\/\\#@+\-"'’()\[\]<>*_:=,;&?%!$~{}^|×–− ]*[A-Za-z0-9)\]>%+*"'’~]|[A-Za-z0-9]/g,i={")":"(","]":"["};function f(e){const n=[];for(let t=0;t<e.length;t++){const s=e[t];if(s==="("||s==="[")n.push(t);else if(i[s]){if(!n.length||e[n.at(-1)]!==i[s])return o(e.slice(0,t));n.pop()}}return o(n.length?e.slice(0,n[0]):e)}const o=e=>e.replace(/[^A-Za-z0-9)\]>%+*"'’~]+$/,"");function p(e){const n=new RegExp(g.source,"g");let t="",s=0;for(let c;c=n.exec(e);){let l=f(c[0]);const a=/^(.*[A-Za-z)\]]),\s+\d[\d.,]*$/.exec(l);if(a&&r.test(e.slice(c.index+l.length).trimStart()[0]??"")&&(l=a[1]),!l){n.lastIndex=c.index+1;continue}t+=`${e.slice(s,c.index)}⁦${l}⁩`,s=n.lastIndex=c.index+l.length}return t+e.slice(s)}const z=e=>r.test(e)?`⁧${p(e)}⁩`:`⁦${e}⁩`;
+return { "a": z, "f": $, "i": A, "n": h };
+});

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Protocol Explorer · Learn how the internet works</title>
+  <meta name="description" content="Watch the internet work, packet by packet. Interactive lessons on HTTP, HTTPS, WebSocket, WebRTC, SIP, RTSP, RTMP, QUIC, TCP, UDP, IP, BGP, IPv6, DNS, DNS over HTTPS, DNSSEC, DHCP, ICMP, IGMP and multicast, NTP, Ethernet and switches, PPPoE, Wi-Fi, WPA3, RADIUS and 802.1X, captive portals, SMTP, POP3, IMAP, FTP, SMB, SSH, TLS, proxies, SOCKS5, WireGuard, IPsec and Modbus, with every packet decoded byte by byte.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfdfe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cstyle%3E%20.cube%20%7B%20fill%3A%20%230b3aa8%3B%20stroke%3A%20%23fff%3B%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20.cube%20%7B%20fill%3A%20%237aa0f5%3B%20stroke%3A%20%230b1020%3B%20%7D%20%7D%20%3C%2Fstyle%3E%3Cg%20class%3D%22cube%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%203%20L28%2010%20L16%2017%20L4%2010%20Z%22%20%2F%3E%3Cpath%20d%3D%22M4%2010%20L16%2017%20L16%2023%20L4%2016%20Z%22%20%2F%3E%3Cpath%20d%3D%22M28%2010%20L16%2017%20L16%2023%20L28%2016%20Z%22%20%2F%3E%3Cpath%20d%3D%22M4%2016.6%20L16%2023.6%20L16%2029.5%20L4%2022.5%20Z%22%20%2F%3E%3Cpath%20d%3D%22M28%2016.6%20L16%2023.6%20L16%2029.5%20L28%2022.5%20Z%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // the theme, before anything is drawn: the one chosen last time, or the system's
+    try {
+      const saved = localStorage.getItem('protocol-explorer:theme')
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      if (saved) for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? '#0b1020' : '#fdfdfe'
+    } catch {
+      document.documentElement.dataset.theme = 'light'
+    }
+  </script>
+  <!-- Classic scripts sharing globals, in dependency order (see AGENTS.md). defer keeps that order and runs them after parsing, like the original module. -->
+  <script src="js/chunks.js" defer></script>
+  <script src="js/lessons.js" defer></script>
+  <script src="js/wire.js" defer></script>
+  <script src="js/progress.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/chrome.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/sequence.js" defer></script>
+  <script src="js/decoders.js" defer></script>
+  <script src="js/frames.js" defer></script>
+  <script src="js/panels.js" defer></script>
+  <script src="js/network.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="../assets/home-button.js" data-mount=".topbar" data-mount-min="750" data-position="bottom-left" defer></script>
+</head>
+<body>
+  <div id="app"></div>
+    <noscript>
+      <p style="margin: 40px; font: 16px/1.5 ui-monospace, monospace; color: #00238a">
+        Protocol Explorer animates packets as they travel the network, so it needs JavaScript. Please turn it on to start the lessons.
+      </p>
+    </noscript>
+</body>
+</html>
