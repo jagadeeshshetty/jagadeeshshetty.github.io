@@ -6,7 +6,12 @@
  * data-position  top-left | top-right | bottom-left | bottom-right (default): a floating
  *                button that slides away while scrolling down and returns on scroll up.
  * data-mount     a CSS selector instead: the button is placed inline as that element's
- *                first child (for pages whose own toolbar has room, e.g. Easy DSA).
+ *                first child (for pages whose own toolbar has room, e.g. Easy DSA). If the
+ *                element is drawn later by the page's script, the button waits for it.
+ * data-mount-min with data-mount: mount only when the window is at least this many pixels
+ *                wide (for toolbars that are full on phones). Narrower, the button goes into
+ *                data-mount-narrow if given (e.g. a menu drawer), else floats at data-position.
+ *                Decided once, at load.
  *
  * The home URL is resolved from this file's own location, so the include path is the only
  * thing that changes with folder depth. Styles live in a shadow root so the button and the
@@ -19,7 +24,8 @@
     const home = new URL("../", script.src);
     if (home.protocol === "file:") home.pathname += "index.html";
 
-    const mount = script.dataset.mount && document.querySelector(script.dataset.mount);
+    const wide = innerWidth >= (Number(script.dataset.mountMin) || 0);
+    const mount = wide ? script.dataset.mount : script.dataset.mountNarrow || "";
     const corner = /^(top|bottom)-(left|right)$/.test(script.dataset.position || "")
         ? script.dataset.position
         : "bottom-right";
@@ -134,7 +140,13 @@
 
     if (mount) {
         host.style.cssText = "display:inline-flex;margin-right:14px;flex:0 0 auto";
-        mount.prepend(host);
+        // The toolbar may be drawn (or redrawn) by the page's own script later: put the button back whenever it is missing.
+        const place = () => {
+            const el = !host.isConnected && document.querySelector(mount);
+            if (el) el.prepend(host);
+        };
+        place();
+        new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
         return;
     }
 
