@@ -1244,6 +1244,7 @@ var ap = class {
     fr: () => Chunks.load("lessons-fr").then((e) => e.default),
     he: () => Chunks.load("lessons-he").then((e) => e.default),
     hi: () => Chunks.load("lessons-hi").then((e) => e.default),
+    kn: () => Chunks.load("lessons-kn").then((e) => e.default),
     id: () => Chunks.load("lessons-id").then((e) => e.default),
     it: () => Chunks.load("lessons-it").then((e) => e.default),
     ja: () => Chunks.load("lessons-ja").then((e) => e.default),

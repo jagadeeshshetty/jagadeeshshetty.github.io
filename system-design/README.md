@@ -26,7 +26,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 | Fit the diagram | **0** |
 | Search lessons and concepts | **⌘K** / **Ctrl K**, or the search box |
 | Read aloud | **L** turns it on or off, **P** pauses (where the browser has a voice for the language) |
-| Language | The language menu: 21 languages, loaded on demand (`?lang=<code>` in the link also works) |
+| Language | The language menu: 22 languages (21 from the original, plus hand-written Kannada), loaded on demand (`?lang=<code>` in the link also works) |
 | Dark mode | The moon button (remembered) |
 
 Progress, the last lesson, recent searches and settings are saved in `localStorage` (keys starting `sdt:`). Practice, Design Lab and Cheatsheets show "coming soon", as in the original.

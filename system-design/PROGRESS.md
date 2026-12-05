@@ -14,7 +14,7 @@ The whole original is ported: 40 lessons in 9 chapters (every step, diagram, met
 | Styles and fonts | [css/styles.css](css/styles.css), [fonts/](fonts/) | Done (the original's CSS, formatted; font URLs made relative) |
 | Course content (40 lessons) | [js/lessons-1.js](js/lessons-1.js), [js/lessons-2.js](js/lessons-2.js) | Done |
 | Drawing, stage, app | [js/icons.js](js/icons.js), [js/draw.js](js/draw.js), [js/stage.js](js/stage.js), [js/app.js](js/app.js) | Done |
-| Translations, search, speech | [js/i18n.js](js/i18n.js), [js/search.js](js/search.js), [js/speech.js](js/speech.js), [js/i18n/](js/i18n/) (840 files) | Done |
+| Translations, search, speech | [js/i18n.js](js/i18n.js), [js/search.js](js/search.js), [js/speech.js](js/speech.js), [js/i18n/](js/i18n/) (882 files) | Done |
 | Re-port tool | [tools/port.js](tools/port.js), [tools/port.config.js](tools/port.config.js) | Done; regenerates `js/` byte for byte |
 
 ## How it was ported (2026-12-04)
@@ -48,6 +48,7 @@ The whole original is ported: 40 lessons in 9 chapters (every step, diagram, met
 - **Brand and credit kept.** Titled "System Design", with the original's "designed by @DilumSanjaya" credit. The code and content are his.
 - **Removed from `<head>`:** canonical URL, Open Graph/Twitter cards, JSON-LD, manifest and apple-touch-icon. They point at the original's domain or at files we don't ship.
 - **Home button:** in `.topbar` from 880 px wide. Narrower, it goes into the course drawer's header (`.tree-root`, the "Course · 40 lessons" row). On phones every corner holds a control (menu, theme, Back, Next), so a floating button would cover one. This added `data-mount-narrow` to `assets/home-button.js`. In the drawer, that row grows from 30 to 38 px.
+- **Kannada (`kn`)** is the 22nd language (2026-12-05), as in Easy DSA. The original has no Kannada, so its 42 files are written by hand: [js/i18n/kn/ui.js](js/i18n/kn/ui.js), one [js/i18n/kn/lessons/](js/i18n/kn/lessons/) file per lesson, and [js/i18n/lessons-kn.js](js/i18n/lessons-kn.js), which holds all 40 lessons again for search. They have exactly the Hindi chunks' keys (5,154 translated strings; code, names and identifiers stay English), so a fix to a lesson string goes into both its lesson file and `lessons-kn.js`. It is wired in like the others: `index.html` (`LANGS`), `js/app.js` (menu, after Hindi), `js/i18n.js` (chunk map), `js/stage.js` (search chunk) and `js/lessons-1.js` (`kn-IN` voice). Checked: all 420 steps of all 40 lessons show no untranslated text apart from names kept on purpose, and search finds Kannada words. A re-port from the original overwrites the five wired files, so re-add these lines afterwards.
 - The original's own keyboard handlers call `e.target.closest`, which throws for synthetic events sent to `document`. That is the original's behaviour, kept as is. Real key presses target elements.
 
 ## Known gaps

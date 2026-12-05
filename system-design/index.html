@@ -19,7 +19,7 @@
       // A language found this way isn't stored, so a later choice from the menu still wins.
       // js/app.js reads the answer from data-start-lang.
       try {
-        var LANGS = ["en","ar","de","el","es","fr","he","hi","id","it","ja","ko","nl","pl","pt","ru","tr","uk","vi","zh-Hans","zh-Hant"];
+        var LANGS = ["en","ar","de","el","es","fr","he","hi","kn","id","it","ja","ko","nl","pl","pt","ru","tr","uk","vi","zh-Hans","zh-Hant"];
         var fromBrowser = function () {
           var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
           for (var i = 0; i < prefs.length; i++) {

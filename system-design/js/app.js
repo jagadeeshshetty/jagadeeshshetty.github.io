@@ -22,6 +22,7 @@ var Dm = [
     { id: `ja`, code: `JA`, native: `日本語`, english: D(`Japanese`) },
     { id: `ko`, code: `KO`, native: `한국어`, english: D(`Korean`) },
     { id: `hi`, code: `HI`, native: `हिन्दी`, english: D(`Hindi`) },
+    { id: `kn`, code: `KN`, native: `ಕನ್ನಡ`, english: D(`Kannada`) },
     { id: `ar`, code: `AR`, native: `العربية`, english: D(`Arabic`) },
     { id: `he`, code: `HE`, native: `עברית`, english: D(`Hebrew`) },
   ],

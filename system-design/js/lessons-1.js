@@ -4820,6 +4820,7 @@ var o = {
     ja: `ja-JP`,
     ko: `ko-KR`,
     hi: `hi-IN`,
+    kn: `kn-IN`,
     ar: `ar-u-nu-latn`,
     he: `he-IL`,
   },
