@@ -459,6 +459,16 @@
     sans-serif;
   font-synthesis: weight;
 }
+[lang|="kn"] {
+  font-family:
+    Noto Sans Mono,
+    Kannada Sangam MN,
+    Tunga,
+    Nirmala UI,
+    Noto Sans Kannada,
+    sans-serif;
+  font-synthesis: weight;
+}
 [lang|="ar"] {
   font-family:
     Noto Sans Mono,
@@ -484,7 +494,9 @@
 [lang|="ar"],
 [lang|="ar"] *,
 [lang|="hi"],
-[lang|="hi"] * {
+[lang|="hi"] *,
+[lang|="kn"],
+[lang|="kn"] * {
   letter-spacing: 0 !important;
 }
 .network,

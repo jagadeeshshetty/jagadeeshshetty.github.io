@@ -32,7 +32,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 | Next or previous protocol | **N** / **P** |
 | All shortcuts | **?** |
 | Inspect a packet | Click its row in Packet Flow; **←** / **→** walk the packets, **Esc** closes |
-| Language | The globe button: 22 languages, loaded on demand (remembered) |
+| Language | The globe button: 23 languages (22 from the original, plus hand-written Kannada), loaded on demand (remembered) |
 
 Progress (which steps you've seen and which protocols you've finished) is saved in `localStorage`.
 

@@ -131,6 +131,7 @@ const vu = "protocol-explorer:lang",
       html: "hi",
       load: () => Chunks.load("hi"),
     },
+    { code: "kn", name: "ಕನ್ನಡ", short: "KN", html: "kn", load: () => Chunks.load("kn") },
     {
       code: "ar",
       name: "العربية",
