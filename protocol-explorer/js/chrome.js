@@ -108,17 +108,6 @@ function Ql(e, t) {
     Vt(o.querySelector(".learning-active"), String(s.filter((a) => a.status === "progress").length)));
 }
 
-function hy() {
-  return `
-  <a class="credit" href="https://x.com/DilumSanjaya" target="_blank" rel="noopener noreferrer" data-t-title="Dilum Sanjaya on X" title="${S("Dilum Sanjaya on X")}">
-    <span class="credit-label" ${z("DESIGNED BY")}</span>
-    <span class="credit-name">
-      <svg class="credit-x" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"/></svg>
-      DilumSanjaya
-    </span>
-  </a>`;
-}
-
 const dl = Math.ceil(qt.length / 2);
 
 function Eu(e) {
@@ -309,8 +298,6 @@ function Ty() {
       ${gy()}
       <span class="topbar-sep"></span>
       ${dy()}
-      <span class="topbar-sep"></span>
-      ${hy()}
       <span class="topbar-sep"></span>
       ${py()}
       <div class="theme-toggle" role="group" data-t-label="Theme" aria-label="${S("Theme")}">

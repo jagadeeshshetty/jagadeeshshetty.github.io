@@ -4,7 +4,7 @@
 
 Protocol Explorer shows the internet working one packet at a time. Each lesson is an isometric network (a laptop, a router, servers, the internet) with a lesson's packets travelling between the devices. Every packet appears in a packet-flow table, and you can open it to see each byte decoded, layer by layer.
 
-It is plain HTML, CSS and JavaScript. There is no framework, no build step and no dependencies. It is a faithful port of [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/) by Dilum Sanjaya. The original is built with Vite; this copy runs as classic scripts, in the same style as [Easy DSA](../dsa/).
+It is plain HTML, CSS and JavaScript. There is no framework, no build step and no dependencies. It is a faithful port of [Protocol Explorer](https://protocol-explorer-alpha.vercel.app/). The original is built with Vite; this copy runs as classic scripts, in the same style as [Easy DSA](../dsa/).
 
 ## Run it
 
@@ -70,4 +70,4 @@ tools/              port.js: regenerates js/ from the original's build (see AGEN
 
 ## Credits
 
-Protocol Explorer, its lessons, illustrations, translations and code are by [Dilum Sanjaya](https://x.com/DilumSanjaya); the original is at <https://protocol-explorer-alpha.vercel.app/>. The designer credit in the top bar is kept. Noto Sans Mono is used under the SIL Open Font License.
+Protocol Explorer, its lessons, illustrations, translations and code come from the original at <https://protocol-explorer-alpha.vercel.app/>. Noto Sans Mono is used under the SIL Open Font License.

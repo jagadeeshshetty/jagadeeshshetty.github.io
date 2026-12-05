@@ -4,7 +4,7 @@
 
 System Design teaches how big systems are built, one idea at a time. Each lesson is an animated isometric diagram (users, load balancers, servers, caches, databases, queues) that you step through. Each step changes the diagram and comes with a short card of text, live metrics and a key idea. The course goes from one server to whole-system designs for millions of users.
 
-It is plain HTML, CSS and JavaScript. There is no framework, no build step and no dependencies. It is a faithful port of [System Design](https://designed-to-scale.vercel.app/) by Dilum Sanjaya. The original is built with Vite; this copy runs as classic scripts, in the same style as [Easy DSA](../dsa/).
+It is plain HTML, CSS and JavaScript. There is no framework, no build step and no dependencies. It is a faithful port of [System Design](https://designed-to-scale.vercel.app/). The original is built with Vite; this copy runs as classic scripts, in the same style as [Easy DSA](../dsa/).
 
 ## Run it
 
@@ -76,4 +76,4 @@ tools/                     port.js: regenerates js/ from the original's build (s
 
 ## Credits
 
-System Design, its lessons, diagrams, translations and code are by [Dilum Sanjaya](https://x.com/DilumSanjaya); the original is at <https://designed-to-scale.vercel.app/>. The designer credit in the top bar is kept. JetBrains Mono is used under the SIL Open Font License.
+System Design, its lessons, diagrams, translations and code come from the original at <https://designed-to-scale.vercel.app/>. JetBrains Mono is used under the SIL Open Font License.
