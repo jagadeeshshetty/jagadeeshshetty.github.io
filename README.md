@@ -20,6 +20,8 @@ Live site: <https://jagadeeshshetty.github.io/>
 ## Projects
 
 - Easy DSA: visualize data structures and algorithms
+- Protocol Explorer: internet protocols, packet by packet (a port of Dilum Sanjaya's course)
+- System Design: an interactive system design course (a port of Dilum Sanjaya's course)
 - JavaScript notes and experiments
 - Tech comic gallery
 - Software QA resources
@@ -78,6 +80,11 @@ This project follows semantic versioning from Version 1 onward:
 ## Changelog
 
 ### Unreleased
+
+#### Added
+
+- Protocol Explorer (`protocol-explorer/`) and System Design (`system-design/`): faithful plain-HTML/JS ports of two interactive courses, verified side by side against the originals
+- Home button options `data-mount-min` and `data-mount-narrow`, and mounting into toolbars that a page's script draws later
 
 #### Changed
 

@@ -1,6 +1,6 @@
 # Project Context for Agents
 
-Last updated: 2026-12-03  
+Last updated: 2026-12-05  
 Current release: **Version 1.0.0**
 
 ## Purpose
@@ -40,7 +40,7 @@ The site uses an Apple-style liquid glass design (it replaced the earlier paper-
 - A mono pill (label + live clock) tops the sheet; below it the masthead pairs the portrait card with the name, intro and pill-shaped profile links.
 - Easy DSA (`li.project-featured`) spans the full row with a tinted glass fill and a "Featured" pill badge (`.stamp`).
 - The class name `.paper` is kept from the earlier design to avoid churning the HTML and script.
-- The project grid is compact: `auto-fill` columns (min 15rem) give 3×2 on desktop, then 2 and 1 as space shrinks, no breakpoint needed. Cards show only a title and one line; there is no numbering. At `680px` and below padding and corner radii shrink.
+- The project grid is compact: `auto-fill` columns (min 15rem) give three columns on desktop (eight cards under the featured one: 3, 3, 2), then 2 and 1 as space shrinks, no breakpoint needed. Cards show only a title and one line; there is no numbering. At `680px` and below padding and corner radii shrink.
 - At `440px` and below the masthead, headings and footer stack vertically, the dateline label hides, and the featured card makes room above its title for the badge.
 
 Preserve the liquid glass aesthetic unless the user explicitly requests a redesign. Keep text contrast readable over the glass in both themes, and reuse the shared glass surface rather than writing new glass rules.
@@ -63,6 +63,8 @@ Important behavior:
 | Card | Destination | Purpose |
 | --- | --- | --- |
 | Easy DSA (featured) | `dsa/` | Animated data structures and algorithms course |
+| Protocol Explorer | `protocol-explorer/` | Internet protocols, packet by packet (port of protocol-explorer-alpha.vercel.app) |
+| System Design | `system-design/` | System design course in animated diagrams (port of designed-to-scale.vercel.app) |
 | JavaScript | `js/` | JavaScript notes and browser experiments |
 | Tech comics | `tcomic/` | Coding-related comic image collection |
 | Software QA | `qa/README.html` | Testing notes and resources |
@@ -75,9 +77,11 @@ The résumé is available through `profile/`, and its PDF is `profile/Resume.pdf
 ## Subprojects and limitations
 
 - Each subproject owns its HTML/CSS/JavaScript and is not yet visually unified with the homepage.
+- `protocol-explorer/` and `system-design/` are faithful ports of other people's published courses (credited in their READMEs and in their own top bars). Their code is the original build split into classic scripts; read each one's AGENTS.md before changing it.
 - Every subproject page includes `assets/home-button.js` (one `<script ... defer>` before `</body>`), which adds a gradient home button linking back to the homepage. The home URL is resolved from the script's own location, so only the include path changes with folder depth. Styles live in a shadow root, so the button and the page cannot affect each other.
   - `data-position="top-left|top-right|bottom-left|bottom-right"` floats it in a free corner; it slides away while scrolling down past 120px and returns on scroll up.
-  - `data-mount="<selector>"` places it inline as that element's first child instead (Easy DSA: `.topbar`).
+  - `data-mount="<selector>"` places it inline as that element's first child instead (Easy DSA and Protocol Explorer: `.topbar`). If the page's script draws that element later (or redraws it), the button waits for it and puts itself back.
+  - `data-mount-min="<px>"` mounts only when the window is at least that wide. Narrower, the button goes into `data-mount-narrow="<selector>"` if given, else floats at `data-position`. Protocol Explorer: 750 px, floating bottom-left. System Design: 880 px, then its drawer's `.tree-root`. The thresholds were measured so the button never changes the original's toolbar layout.
   - Current placements: Easy DSA in its top bar; JS, Tech comics, Paintings, Software QA, html2canvas top-right (their titles sit top-left); Login UI and Weather top-left; Date and time bottom-right; Résumé bottom-left (the PDF toolbar is at the top).
   - Motion: a pop-in on load, a soft ring and a small roof nod every 4.5 s, a hop and "Home" label on hover/focus; all off under reduced motion.
   - New subprojects should include it too, choosing the corner that does not cover their UI.
