@@ -73,7 +73,17 @@ var Dm = [
           ? `warn`
           : `none`,
   Rm = {
-    dns: { label: D(`DNS lookup`), icon: `globe`, fmt: Pm },
+    rqRoles: { label: D(`Roles`), icon: `users`, fmt: Y },
+    rqAssume: { label: D(`Assumptions`), icon: `clipboard`, fmt: Y, level: (e) => (/open/.test(e) ? `warn` : `none`) },
+    rqInvariants: { label: D(`Invariants`), icon: `shield`, fmt: Y },
+    rqClick: { label: D(`Click event`), icon: `database`, fmt: Y },
+    rqRedirects: {
+      label: D(`Redirects`),
+      icon: `share`,
+      fmt: Y,
+      level: (e) => (e === `ok` ? `good` : e === `error` ? `bad` : `none`),
+    },
+    dns:{ label: D(`DNS lookup`), icon: `globe`, fmt: Pm },
     connect: { label: D(`Connect`), icon: `network`, fmt: Pm },
     request: { label: D(`Request + server`), icon: `server`, fmt: Pm },
     download: { label: D(`Download`), icon: `activity`, fmt: Pm },

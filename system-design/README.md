@@ -35,7 +35,7 @@ Progress, the last lesson, recent searches and settings are saved in `localStora
 
 | Chapter | Lessons |
 | --- | --- |
-| 01. Foundations | How a Request Travels · Latency & Throughput · Napkin Math |
+| 01. Foundations | Requirements Clarification · How a Request Travels · Latency & Throughput · Napkin Math |
 | 02. Scaling | Vertical vs Horizontal · Load Balancing · Stateless Services · Caching · Content Delivery |
 | 03. Data & Storage | SQL vs NoSQL · Indexes · Storage Engines · Replication · Sharding · Consistent Hashing · Unique IDs at Scale · CAP & Consistency · Consensus & Leaders · Transactions & Isolation · Files & Media |
 | 04. Communication | REST, RPC & GraphQL · Message Queues · Pub/Sub & Events · Real-time Updates |
@@ -45,7 +45,7 @@ Progress, the last lesson, recent searches and settings are saved in `localStora
 | 08. Shipping | Testing · CI/CD & Deployments |
 | 09. Whole Systems | HLD & LLD · Design a URL Shortener · Design a News Feed · Design a Chat System |
 
-40 lessons in 9 chapters.
+41 lessons in 9 chapters (40 from the original, plus Requirements Clarification).
 
 ## Project layout
 

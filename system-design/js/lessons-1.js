@@ -18,6 +18,7 @@ var o = {
       title: `Foundations`,
       color: `sand`,
       lessons: [
+        { id: `requirements-clarification`, title: `Requirements Clarification` },
         { id: `request-lifecycle`, title: `How a Request Travels` },
         { id: `latency-throughput`, title: `Latency & Throughput` },
         { id: `napkin-math`, title: `Napkin Math` },
