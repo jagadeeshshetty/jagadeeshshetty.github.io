@@ -11226,7 +11226,541 @@ var Ni = 10,
       },
     ],
   },
+  // Requirements Clarification (added, not in the original): reuses the URL shortener's parts above (Ju, Yu, Xu, Zu, K, sd).
+  reqCreator = (e = []) => y(-12, -17, { label: `link creator`, tags: e }),
+  reqAdmin = (e = []) => y(12, -17, { label: `administrator`, tags: e }),
+  reqEvents = (e = {}) =>
+    d(8, 10, { s: 3.4, h: 34, color: `orange`, glyph: `database`, label: [`Event`, `Store`], ...e }),
+  reqReports = (e = {}) => b(16, 10, { r: 1.6, glyph: `chart`, color: `store`, label: `reports`, ...e }),
+  reqLinks = {
+    cr: h(`creator`, `app`, [`creator`, `app`]),
+    ad: h(`admin`, `app`, [`admin`, `app`]),
+    ev: h(`app`, `stream`, [[1.3, `app`], [1.3, `stream`], `stream`], { heads: `both`, label: `store event` }),
+    ag: h(`stream`, `counts`, [`stream`, `counts`], { style: `dashed`, label: `later`, labelAt: 0.5 }),
+  },
+  reqRoleFlows = [
+    { route: [`cr`], kind: `write`, rate: 0.6 },
+    { route: [`us`], rate: 2.4, bounce: !0 },
+    { route: [`ad`], kind: `kill`, rate: 0.3 },
+  ],
+  reqM = (e, t, n, r, i) => ({ rqRoles: e, rqAssume: t, rqInvariants: n, rqClick: r, rqRedirects: i }),
+  requirementsLesson = {
+    id: `requirements-clarification`,
+    title: `Requirements Clarification`,
+    summary: `Turn a broad request into a design problem you can reason about — before choosing a database or drawing services.`,
+    minutes: 10,
+    level: `beginner`,
+    metrics: [`rqRoles`, `rqAssume`, `rqInvariants`, `rqClick`, `rqRedirects`],
+    legend: [`req`, `res`, [`write`, `new link / click event`], [`slow`, `cache miss`], [`kill`, `disable a link`], `fail`],
+    goals: [
+      { text: `Start with the people and the main operation`, step: 1 },
+      { text: `Write choices down as assumptions to confirm`, step: 3 },
+      { text: `Name the invariants and the authoritative data`, step: 4 },
+      { text: `Separate work that must finish now from work that can wait`, step: 8 },
+      { text: `Put numbers and boundaries in the brief, then test it with a failure`, step: 9 },
+    ],
+    steps: [
+      {
+        short: `The request`,
+        chapter: `problem`,
+        title: `“Design a URL shortener”`,
+        body: [
+          `<span class="term">Requirements clarification</span> turns a broad request into a design problem you can reason about. Before choosing a database or drawing services, establish <b>who</b> uses the system, <b>what</b> they need to accomplish, and <b>which promises</b> must survive load and failures.`,
+          `We will turn “design a URL shortener” into a small brief. The same questions apply to a feed, a file store or a payment service — only the answers change.`,
+        ],
+        callout: {
+          kind: `insight`,
+          text: `A one-line request hides dozens of decisions. Each unasked question becomes a guess somewhere in the code.`,
+        },
+        metrics: reqM(`—`, `—`, `—`, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`someone, somewhere`),
+            app: Yu([{ text: `to be designed`, tone: `amber`, icon: `info` }], { label: [`sho.rt`], glyph: `share` }),
+            card: sd(
+              `The request`,
+              [
+                `“design a URL shortener”`,
+                `who uses it?`,
+                `what must they accomplish?`,
+                `! which promises survive load & failure?`,
+              ],
+              `clipboard`,
+            ),
+          },
+          links: { us: K.us },
+          flows: [{ route: [`us`], rate: 1.5, bounce: !0 }],
+        },
+      },
+      {
+        short: `People`,
+        chapter: `setup`,
+        title: `Start with the people`,
+        body: [
+          `A <b>link creator</b> submits a destination and receives a short address. A <b>reader</b> opens that address and expects to reach the destination. An <b>administrator</b> may need to disable an abusive link.`,
+          `These are three roles with different permissions — even if one person sometimes fills all three.`,
+        ],
+        callout: {
+          kind: `tip`,
+          text: `List roles, not job titles. A role is a set of things someone is allowed to do.`,
+        },
+        changes: [`+ Link creator`, `+ Readers`, `+ Administrator`],
+        metrics: reqM(3, `—`, `—`, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            creator: reqCreator(),
+            admin: reqAdmin(),
+            app: Yu([], { label: [`sho.rt`], glyph: `share` }),
+            card: sd(
+              `Three roles`,
+              [
+                `creator  destination → short address`,
+                `reader   short address → destination`,
+                `admin    disables an abusive link`,
+                `# one person may fill all three`,
+              ],
+              `users`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, ad: reqLinks.ad },
+          flows: reqRoleFlows,
+        },
+      },
+      {
+        short: `Operation`,
+        chapter: `technique`,
+        title: `Follow the main operation`,
+        body: [
+          `Now walk through creating and following a link. <b>Can the creator choose the short name?</b> <b>Can its destination change?</b> <b>Must readers sign in?</b>`,
+          `Each answer changes something the implementation must enforce: a chosen name needs a uniqueness check, an editable destination needs ownership, a sign-in needs accounts.`,
+        ],
+        callout: {
+          kind: `insight`,
+          text: `Ask about the operation, not the technology. “Can it change later?” decides more of the design than “which database?”.`,
+        },
+        changes: [`+ 3 open questions`],
+        metrics: reqM(3, `3 open`, `—`, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            creator: reqCreator([{ text: `choose the name?`, tone: `amber`, icon: `info` }]),
+            admin: reqAdmin(),
+            app: Yu([{ text: `destination editable?`, tone: `amber`, icon: `info` }], {
+              label: [`sho.rt`],
+              glyph: `share`,
+            }),
+            card: sd(
+              `Questions to settle`,
+              [
+                `can the creator choose the short name?`,
+                `can a destination change later?`,
+                `must readers sign in?`,
+                `# each answer changes what code enforces`,
+              ],
+              `search`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, ad: reqLinks.ad },
+          flows: reqRoleFlows,
+        },
+      },
+      {
+        short: `Assumptions`,
+        chapter: `solution`,
+        title: `Write the choices down as assumptions`,
+        body: [
+          `For this course’s shortener: <b>approved callers</b> can create links, names are <b>generated</b>, destinations <b>stay fixed</b>, and <b>anyone</b> can follow a link. Custom aliases and destination editing are outside the first version.`,
+          `Abuse handling still needs an owner. Leaving out editing does not make unsafe destinations harmless.`,
+        ],
+        callout: {
+          kind: `warn`,
+          text: `Write these down as assumptions to confirm with the product owner. A plausible answer becomes a requirement only when the people responsible for the product agree to it.`,
+        },
+        changes: [
+          `+ Approved callers create · names generated`,
+          `+ Destinations fixed · anyone can follow`,
+          `− Out of v1: custom aliases, editing`,
+          `~ Abuse handling: needs an owner`,
+        ],
+        metrics: reqM(3, `4 to confirm`, `—`, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`anyone`),
+            creator: reqCreator([{ text: `approved callers`, icon: `lock` }]),
+            admin: reqAdmin([{ text: `abuse · owner?`, tone: `amber`, icon: `alert` }]),
+            app: Yu([{ text: `names generated`, icon: `hash` }], { label: [`sho.rt`], glyph: `share` }),
+            card: sd(
+              `Assumptions · to confirm`,
+              [
+                `= approved callers create links`,
+                `= short names are generated`,
+                `= destinations stay fixed`,
+                `= anyone can follow a link`,
+                `! out of v1: custom aliases, editing`,
+              ],
+              `clipboard`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, ad: reqLinks.ad },
+          flows: reqRoleFlows,
+        },
+      },
+      {
+        short: `Invariants`,
+        chapter: `insight`,
+        title: `Ask what must remain true`,
+        body: [
+          `A generated name must not silently replace somebody else’s mapping. A saved link must keep its destination through the promised retention period.`,
+          `These are <span class="term">invariants</span>: conditions the implementation must preserve — including when requests <b>overlap</b> or are <b>retried</b>. Watch two creates arrive at once: both must end up with their own name.`,
+        ],
+        callout: {
+          kind: `insight`,
+          text: `Invariants are what tests and reviews check against. “Usually works” is not an invariant; “never overwrites” is.`,
+        },
+        changes: [`+ Invariant: a name never replaces another mapping`, `+ Invariant: a link keeps its destination`],
+        metrics: reqM(3, `4 to confirm`, 2, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            creator: reqCreator([{ text: `2 creates at once · 1 retry`, icon: `layers` }]),
+            admin: reqAdmin(),
+            app: Yu(),
+            db: Xu({ tags: [{ text: `x7Kp2Qa → one URL, always`, tone: `green`, icon: `lock` }] }),
+            card: sd(
+              `Invariants`,
+              [
+                `a new name never replaces a mapping`,
+                `a saved link keeps its destination`,
+                `# … for the whole retention period`,
+                `! even when requests overlap or retry`,
+              ],
+              `shield`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, ad: reqLinks.ad, sd: K.sd },
+          flows: [
+            { route: [`cr`, `sd`], kind: `write`, rate: 1.4, bounce: !0 },
+            { route: [`us`, `sd`], rate: 2, bounce: !0 },
+          ],
+        },
+      },
+      {
+        short: `Authority`,
+        chapter: `technique`,
+        title: `Which data is authoritative?`,
+        body: [
+          `The <b>stored mapping</b> decides where a link goes. A cached copy can speed up reading it, but it does not become a separate authority that may choose a different destination.`,
+          `Most redirects are answered from the cache; a miss goes to the links table, which has the final word.`,
+        ],
+        callout: {
+          kind: `tip`,
+          text: `For every piece of data, name its source of truth. Every other copy is derived — and can be thrown away and rebuilt.`,
+        },
+        changes: [`+ Cache: a copy for faster reads`, `~ Links table: the source of truth`],
+        metrics: reqM(3, `4 to confirm`, 2, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            creator: reqCreator(),
+            admin: reqAdmin(),
+            app: Yu(),
+            db: Xu({ tags: [{ text: `source of truth`, tone: `green`, icon: `check` }] }),
+            cache: Zu({ tags: [{ text: `copy`, icon: `layers` }] }),
+            card: sd(
+              `Who decides where a link goes?`,
+              [`= links table: the authority`, `cache: a copy, for speed`, `# a copy never picks another destination`],
+              `database`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, ad: reqLinks.ad, sd: K.sd, sc: K.sc },
+          flows: [...id(0.85), { route: [`cr`, `sd`], kind: `write`, rate: 0.5 }],
+        },
+      },
+      {
+        short: `Freshness`,
+        chapter: `tradeoff`,
+        title: `How fresh must a copy be?`,
+        body: [
+          `Freshness needs its own question. If an administrator disables a link, <b>how long may a cached copy still redirect readers?</b>`,
+          `An acceptable delay of a minute permits different choices — a short expiry on cached entries — from a requirement to stop every new redirect <b>immediately</b>, which means invalidating every copy before the disable counts as done.`,
+        ],
+        callout: {
+          kind: `warn`,
+          text: `Do not leave that promise hidden inside “we will cache it”. Write the allowed delay into the brief.`,
+        },
+        changes: [`+ Admin disables a link`, `~ Cache may still redirect: for how long?`],
+        metrics: reqM(3, `5 to confirm`, 2, `—`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            creator: reqCreator(),
+            admin: reqAdmin([{ text: `disable x7Kp2Qa`, tone: `red`, icon: `alert` }]),
+            app: Yu(),
+            db: Xu({ tags: [{ text: `x7Kp2Qa · disabled`, tone: `red`, icon: `lock` }] }),
+            cache: Zu({ heat: 0.5, tags: [{ text: `still cached?`, tone: `amber`, icon: `hourglass` }] }),
+            card: sd(
+              `Freshness`,
+              [
+                `disabled at 12:00:00`,
+                `cache may redirect until … ?`,
+                `= ≤ 1 minute: entries expire`,
+                `! immediately: invalidate every copy`,
+              ],
+              `clock`,
+            ),
+          },
+          links: {
+            us: K.us,
+            ad: reqLinks.ad,
+            sd: K.sd,
+            sc: K.sc,
+          },
+          flows: [...id(0.85), { route: [`ad`, `sd`], kind: `kill`, rate: 0.5 }],
+        },
+      },
+      {
+        short: `“Clicks”`,
+        chapter: `problem`,
+        title: `“Record clicks” is ambiguous`,
+        body: [
+          `The brief says “record clicks”. But our server can only record a <b>redirect request</b>: a code arrived at a certain time.`,
+          `It cannot infer a distinct person — one reader may click twice, a link preview bot may click once — and it cannot prove that the destination page actually loaded.`,
+        ],
+        callout: {
+          kind: `insight`,
+          text: `Restate a vague requirement as something the system can observe. “Count redirect requests” can be built and tested; “count people who visited” cannot.`,
+        },
+        changes: [`+ Event store`, `~ “Click” = an accepted redirect request`],
+        metrics: reqM(3, `5 to confirm`, 2, `?`, `—`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            app: Yu([{ text: `request seen · person?`, tone: `amber`, icon: `info` }]),
+            db: Xu(),
+            cache: Zu(),
+            stream: reqEvents(),
+            card: sd(
+              `What can the server know?`,
+              [`= a redirect request arrived`, `= which code, and when`, `! not: a distinct person`, `! not: that the page loaded`],
+              `search`,
+            ),
+          },
+          links: { us: K.us, sd: K.sd, sc: K.sc, ev: reqLinks.ev },
+          flows: [...id(0.85), { route: [`ev`], kind: `write`, rate: 1.6 }],
+        },
+      },
+      {
+        short: `Now vs later`,
+        chapter: `tradeoff`,
+        title: `Separate work that must finish now from work that can wait`,
+        body: [
+          `Our shortener requires each accepted redirect to have a <b>stored event before the response</b>. Reports may be calculated later. If storing the event fails, this version returns an error.`,
+          `That is a deliberate product trade-off: event retention takes priority over redirect availability during that failure. Another product could choose to redirect anyway and tolerate missing events. The question is which promise the design is supposed to keep.`,
+        ],
+        callout: {
+          kind: `warn`,
+          text: `Moving report calculation into the background does not answer whether losing its input is acceptable. “Async” is a timing decision, not a durability one.`,
+        },
+        changes: [`+ Redirect waits for the stored event`, `+ Reports: calculated later`, `~ Event store fails → redirect fails`],
+        metrics: reqM(3, `5 to confirm`, 2, `stored first`, `ok`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            app: Yu([{ text: `1 · store event  2 · redirect`, icon: `listOrdered` }]),
+            db: Xu(),
+            cache: Zu(),
+            stream: reqEvents({ tags: [{ text: `before the response`, tone: `green`, icon: `check` }] }),
+            counts: reqReports({ tags: [{ text: `later`, icon: `clock` }] }),
+            card: sd(
+              `Now vs later`,
+              [
+                `= now: store the redirect event`,
+                `= then: send the redirect`,
+                `later: calculate reports`,
+                `! event store fails → error`,
+              ],
+              `clock`,
+            ),
+          },
+          links: { us: K.us, sd: K.sd, sc: K.sc, ev: reqLinks.ev, ag: reqLinks.ag },
+          flows: [
+            { route: [`us`, `ev`], rate: 2.4, bounce: !0 },
+            { route: [`ag`], kind: `write`, rate: 0.4 },
+          ],
+        },
+      },
+      {
+        short: `Numbers`,
+        chapter: `technique`,
+        title: `Put numbers and boundaries in the brief`,
+        body: [
+          `Keep these questions nearby when the conversation moves beyond the ordinary request:`,
+          `<table class="compare">
+          <thead><tr><th>Area</th><th>Question to settle</th></tr></thead>
+          <tbody>
+            <tr><td>Scale</td><td>How many reads and writes arrive, how bursty are they, and in which regions?</td></tr>
+            <tr><td>Retention</td><td>How long must records remain, and what growth should we plan for?</td></tr>
+            <tr><td>Reliability</td><td>Which operations may degrade, and how quickly must service and data recover?</td></tr>
+            <tr><td>Privacy</td><td>Who can read each record, and which sensitive fields are actually needed?</td></tr>
+            <tr><td>Scope</td><td>Which workflows are required now, and which are explicitly deferred?</td></tr>
+          </tbody>
+        </table>`,
+          `For the course exercise: <b>100 million</b> redirects and <b>1 million</b> new links per day, with mappings retained for at least <b>five years</b>. These are planning assumptions, not measured traffic.`,
+        ],
+        callout: {
+          kind: `tip`,
+          text: `Napkin Math turns these numbers into rates and storage estimates.`,
+        },
+        changes: [`+ 100M redirects/day · 1M new links/day`, `+ Retained ≥ 5 years`],
+        metrics: reqM(3, `5 to confirm`, 2, `stored first`, `ok`),
+        scene: {
+          entities: {
+            users: Ju(`100M redirects / day`),
+            creator: reqCreator([{ text: `1M links / day`, icon: `activity` }]),
+            app: Yu(),
+            db: Xu({ tags: [{ text: `≥ 5 years`, icon: `clock` }] }),
+            cache: Zu(),
+            stream: reqEvents(),
+            counts: reqReports(),
+            card: sd(
+              `Planning assumptions`,
+              [
+                `100M redirects / day ≈ 1,200 / s`,
+                `1M new links / day   ≈ 12 / s`,
+                `kept ≥ 5 years       ≈ 1.8B links`,
+                `# assumptions, not measured traffic`,
+              ],
+              `sigma`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, sd: K.sd, sc: K.sc, ev: reqLinks.ev, ag: reqLinks.ag },
+          flows: [
+            { route: [`us`, `ev`], rate: 3.2, bounce: !0 },
+            { route: [`cr`, `sd`], kind: `write`, rate: 0.5 },
+            { route: [`ag`], kind: `write`, rate: 0.4 },
+          ],
+        },
+      },
+      {
+        short: `Reports down`,
+        chapter: `problem`,
+        title: `Failure check: the reports are down`,
+        body: [
+          `Test the brief against one failure. The analytics report is unavailable, but event storage works.`,
+          `Should redirects continue? <b>Yes</b>, under our chosen contract: every redirect still gets its stored event, and the reports catch up when they return.`,
+        ],
+        callout: {
+          kind: `tip`,
+          text: `Work that can wait can also fail without hurting the critical path — as long as its input is safe.`,
+        },
+        changes: [`− Reports unavailable`, `~ Events still stored`, `~ Redirects continue`],
+        metrics: reqM(3, `5 to confirm`, 2, `stored first`, `ok`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            app: Yu(),
+            db: Xu(),
+            cache: Zu(),
+            stream: reqEvents({ tags: [{ text: `events piling up · safe`, tone: `green`, icon: `layers` }] }),
+            counts: reqReports({ ...g }),
+            card: sd(
+              `Failure check 1`,
+              [`reports down · event store up`, `= redirects continue`, `# reports catch up later`],
+              `flag`,
+            ),
+          },
+          links: { us: K.us, sd: K.sd, sc: K.sc, ev: reqLinks.ev, ag: h(`stream`, `counts`, [`stream`, `counts`], { style: `dashed`, fail: 1 }) },
+          flows: [
+            { route: [`us`, `ev`], rate: 2.4, bounce: !0 },
+            { route: [`ag`], kind: `write`, rate: 0.4 },
+          ],
+        },
+      },
+      {
+        short: `Events down`,
+        chapter: `problem`,
+        title: `Failure check: event storage is down`,
+        body: [
+          `Now make event storage unavailable. The answer changes: with no stored event, our version returns an <b>error</b> instead of a redirect.`,
+          `Being able to explain that difference — and why — means the requirements are specific enough to guide a design.`,
+        ],
+        callout: {
+          kind: `insight`,
+          text: `If the brief can’t tell you what happens when a part fails, it isn’t finished yet.`,
+        },
+        changes: [`− Event store unavailable`, `− Redirects return an error`],
+        metrics: reqM(3, `5 to confirm`, 2, `stored first`, `error`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            app: Yu([{ text: `no event → error`, tone: `red`, icon: `alert` }]),
+            db: Xu(),
+            cache: Zu(),
+            stream: reqEvents({ ...g }),
+            counts: reqReports(),
+            card: sd(
+              `Failure check 2`,
+              [`event store down`, `! no stored event → redirect fails`, `# our contract: events before availability`],
+              `flag`,
+            ),
+          },
+          links: { us: K.us, sd: K.sd, sc: K.sc, ev: { ...reqLinks.ev, fail: 1 }, ag: reqLinks.ag },
+          flows: [{ route: [`us`, `ev`], rate: 2.4, bounce: !0 }],
+        },
+      },
+      {
+        short: `Recap`,
+        chapter: `recap`,
+        title: `Recap`,
+        body: [
+          `<ul class="takeaways">
+          <li>Start with the <b>people</b> and the <b>main operation</b>; each answer changes what the code must enforce.</li>
+          <li>Write choices down as <b>assumptions</b>; they become requirements when the product owner agrees.</li>
+          <li>Name the <b>invariants</b>, the <b>authoritative data</b>, and how <b>fresh</b> copies must be.</li>
+          <li>Separate work that must finish <b>now</b> from work that can <b>wait</b> — and decide whether losing its input is acceptable.</li>
+          <li>Put <b>numbers and boundaries</b> in the brief, then test it against a failure.</li>
+        </ul>`,
+          `Targets such as “fast” and “highly available” still need a measurement and a time window. Non-functional requirements make those promises testable.`,
+        ],
+        callout: {
+          kind: `next`,
+          text: `Next up: <b>How a Request Travels</b> — follow one page load hop by hop and see where the time goes.`,
+        },
+        metrics: reqM(3, `5 to confirm`, 2, `stored first`, `ok`),
+        scene: {
+          entities: {
+            users: Ju(`readers`),
+            creator: reqCreator(),
+            admin: reqAdmin(),
+            app: Yu([], { label: [`sho.rt`], glyph: `share` }),
+            db: Xu(),
+            cache: Zu(),
+            stream: reqEvents(),
+            counts: reqReports(),
+            card: sd(
+              `The brief`,
+              [
+                `roles: creator · reader · admin`,
+                `invariants: no overwrite · fixed dest.`,
+                `= event stored before redirect`,
+                `100M/day · 1M links/day · 5 yrs`,
+              ],
+              `clipboard`,
+            ),
+          },
+          links: { us: K.us, cr: reqLinks.cr, ad: reqLinks.ad, sd: K.sd, sc: K.sc, ev: reqLinks.ev, ag: reqLinks.ag },
+          flows: [
+            { route: [`us`, `ev`], rate: 2.4, bounce: !0 },
+            { route: [`cr`, `sd`], kind: `write`, rate: 0.5 },
+            { route: [`ag`], kind: `write`, rate: 0.4 },
+          ],
+        },
+      },
+    ],
+  },
   nf = {
+    [requirementsLesson.id]: requirementsLesson,
     [ce.id]: ce,
     [he.id]: he,
     [Ne.id]: Ne,
