@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const work = process.argv[2], i18n = path.join(__dirname, '../../js/i18n');
 let bad = 0;
-const ph = (s) => (s.match(/\{[a-zA-Z]+\}|<[^>]+>/g) || []).sort().join('|');
+const ph = (s) => (s.match(/\{[a-zA-Z]+\}|<\/?[a-zA-Z][^>]*>/g) || []).sort().join('|');
 const make = (what, keys, vals) => {
   if (keys.length !== vals.length) { console.log(`PROBLEM ${what}: ${vals.length} values for ${keys.length} keys`); bad++; return null; }
   const o = {};
