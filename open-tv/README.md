@@ -23,6 +23,7 @@ node open-tv/test/data.test.js                  # parser self-check
 | `test/data.test.js` | Node self-check for `js/data.js` |
 | `AGENTS.md`, `CLAUDE.md` | Context and rules for AI agents working on the app |
 | `PROGRESS.md` | Status, log, verification, decisions and known gaps |
+| `NOTICE.md`, `vendor/hls.js.LICENSE` | Licences and credits for the code and data used; the About panel links here |
 | `vendor/hls.min.js` | hls.js 1.7.5, unchanged from npm (checked byte for byte against the npm tarball) |
 
 ## Data

@@ -25,6 +25,7 @@ You are working on **OpenTV**, free live TV and radio from public sources, in pl
 - Keep the Protocol Explorer look (tokens in `css/styles.css`) and both light and dark themes.
 - Failing streams and playlists stay visible, greyed out (greyscale) and sorted last, never silently removed.
 - Keep `../assets/home-button.js`.
+- **The app is meant to be public.** Keep the About panel (hosts nothing, report link, credits) and `NOTICE.md` current: a new source gets a credit in both, and its licence notice in `NOTICE.md` if the licence asks for one.
 - Never commit or push unless the user asks.
 
 ## Run and check
