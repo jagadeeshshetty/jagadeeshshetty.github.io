@@ -40,6 +40,7 @@ const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: tr
 const failText = (e) => (e instanceof TypeError ? 'Could not be downloaded: offline, or the server blocks other websites.' : e.message)
 
 const API = 'https://iptv-org.github.io/api/'
+const ISSUES = 'https://github.com/jagadeeshshetty/jagadeeshshetty.github.io/issues/new'
 // shortcut: one fixed Radio Browser server; if it goes away, pick one from https://all.api.radio-browser.info/json/servers
 const RADIO = 'https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=clickcount&reverse=true'
 const BUILTIN = [
@@ -178,6 +179,7 @@ function rebuild() {
   for (const pl of tv.playlists) {
     if (pl.off || pl.status !== 'ok' || plDown(pl)) continue
     for (const c of pl.channels) {
+      if (TVBlocked.length && TVData.isBlocked(c.url, TVBlocked)) continue
       const have = seen.get(c.url)
       if (have) have.sources.includes(pl.name) || have.sources.push(pl.name)
       else {
@@ -867,6 +869,16 @@ function renderInfo() {
         type: 'button',
         onclick: (e) => navigator.clipboard && navigator.clipboard.writeText(c.url).then(() => (e.target.textContent = 'Copied')),
       }, 'Copy link'),
+      h('a', {
+        class: 'btn',
+        target: '_blank',
+        rel: 'noopener',
+        title: 'Ask for this stream to be removed (opens GitHub)',
+        href: `${ISSUES}?${new URLSearchParams({
+          title: `Removal request: ${c.name}`,
+          body: `Channel: ${c.name}\nStream: ${c.url}\nPlaylist: ${(c.sources || []).join(', ')}\n\nWhy it should be removed (for example: I own or represent the rights and did not authorise this link):\n\n`,
+        })}`,
+      }, 'Report'),
     ),
     picked && progBlock('SELECTED', picked, now),
     progBlock('NOW', cur, now) || h('section', { class: 'pg is-now' }, h('h3', { class: 'pg-label' }, 'NOW'), h('p', { class: 'pg-title' }, 'Live'), h('p', { class: 'pg-desc' }, 'There are no programme times for this channel. Add an XMLTV guide that covers it under Guide data.')),

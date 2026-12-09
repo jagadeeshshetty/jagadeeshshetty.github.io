@@ -154,10 +154,17 @@ const TVData = (() => {
   // "https://www.youtube-nocookie.com/embed/22Qz-cMUNm0" -> "22Qz-cMUNm0"
   const youtubeId = (url) => (/^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/.exec(url || '') || [])[1] || ''
 
+  // Removed streams: an entry is a full URL, or a host name that removes everything on it.
+  function isBlocked(url, list) {
+    let host = ''
+    try { host = new URL(url).hostname.toLowerCase() } catch {}
+    return list.some((b) => b === url || b.toLowerCase() === host)
+  }
+
   // A secure page can't load http media, so ask for https (many servers offer both).
   const upgrade = (url, pageProtocol) => (pageProtocol === 'https:' ? url.replace(/^http:/i, 'https:') : url)
 
-  return { parseM3U, fromRadioBrowser, fromFamelack, youtubeId, upgrade, splitName, countryFromId, normName, xmltvTime, dayKey, flag, isHttp }
+  return { parseM3U, fromRadioBrowser, fromFamelack, youtubeId, isBlocked, upgrade, splitName, countryFromId, normName, xmltvTime, dayKey, flag, isHttp }
 })()
 
 if (typeof module !== 'undefined') module.exports = TVData

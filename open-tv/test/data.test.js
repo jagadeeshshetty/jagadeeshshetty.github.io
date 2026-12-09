@@ -56,4 +56,9 @@ assert.equal(D.youtubeId(cam.url), '22Qz-cMUNm0')
 assert.equal(D.youtubeId('https://www.youtube.com/embed/22Qz-cMUNm0?x=1'), '22Qz-cMUNm0')
 assert.equal(D.youtubeId('https://a.example/p.m3u8'), '')
 
+assert.equal(D.isBlocked('https://a.example/live.m3u8', ['https://a.example/live.m3u8']), true)
+assert.equal(D.isBlocked('https://A.example/other.m3u8', ['a.example']), true)
+assert.equal(D.isBlocked('https://b.example/live.m3u8', ['a.example', 'https://a.example/live.m3u8']), false)
+assert.equal(D.isBlocked('not a url', ['a.example']), false)
+
 console.log('data.test.js: all passed')
