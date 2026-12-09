@@ -40,6 +40,11 @@
         </div>
       </div>
       <div class="topbar-tools">
+        <div class="kinds" id="kinds" role="group" aria-label="Show only">
+          <button class="kind" type="button" data-kind="tv" aria-pressed="false" title="TV only (click again for all)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="16" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 17.5h7M10 14.5v3" stroke="currentColor" stroke-width="1.8"/></svg><span>TV</span><small></small></button>
+          <button class="kind" type="button" data-kind="radio" aria-pressed="false" title="Radio only (click again for all)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 7l9-4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="12" r="2.3" fill="currentColor"/><path d="M5 10.5h3.5M5 13.5h3.5" stroke="currentColor" stroke-width="1.5"/></svg><span>Radio</span><small></small></button>
+          <button class="kind" type="button" data-kind="webcam" aria-pressed="false" title="Webcams only (click again for all)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="8" r="2" fill="currentColor"/><path d="M7 13l-2 4.5h10L13 13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Webcams</span><small></small></button>
+        </div>
         <div class="health-meter" id="health-meter" title="Streams checked today">
           <span class="hm-label">TODAY</span>
           <span class="hm-bar"><i class="hm-ok"></i><i class="hm-down"></i></span>

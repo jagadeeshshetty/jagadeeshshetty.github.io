@@ -119,6 +119,14 @@ kbd {
 .brand-text p { font-size: 12.5px; line-height: 18px; letter-spacing: 0.13em; color: var(--ink-muted); white-space: nowrap; }
 
 .topbar-tools { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; min-width: 0; }
+/* TV / Radio / Webcams: one at a time, or none for all */
+.kinds { display: flex; border: 1px solid var(--line-mid); border-radius: 2px; overflow: hidden; flex: none; }
+.kind { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); background: var(--bg); }
+.kind + .kind { border-inline-start: 1px solid var(--line-mid); }
+.kind small { font-weight: 400; color: var(--ink-muted); }
+.kind:hover { background: var(--panel-2); }
+.kind[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
+.kind[aria-pressed="true"] small { color: #dbe5ff; }
 .health-meter { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--ink-soft); white-space: nowrap; margin-inline-end: 6px; }
 .hm-label { font-weight: 800; letter-spacing: 0.12em; color: var(--ink-muted); }
 .hm-bar, .meter { display: flex; width: 120px; height: 6px; background: var(--line-soft); border-radius: 1px; overflow: hidden; }
@@ -420,7 +428,7 @@ span.info-logo, span.ch-logo { display: grid; place-items: center; font-weight: 
 
 /* ------------------------------------------------------------ narrower screens */
 @media (max-width: 1280px) {
-  .health-meter .hm-text { display: none; }
+  .health-meter .hm-text, .kind small { display: none; }
 }
 @media (max-width: 1100px) {
   #filters-btn { display: grid; }
@@ -452,7 +460,8 @@ span.info-logo, span.ch-logo { display: grid; place-items: center; font-weight: 
   .logo-tv { width: 28px; height: 28px; }
   .brand-text { margin-inline-start: 10px; }
   .brand-text h1 { font-size: 20px; line-height: 22px; }
-  .brand-text p, .health-meter { display: none; }
+  .brand-text p, .health-meter, .kind span { display: none; }
+  .kind { padding: 0 9px; }
   .search { width: auto; flex: 1; }
   .search kbd { display: none; }
   .topbar-tools { flex: 1; }

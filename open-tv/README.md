@@ -34,6 +34,10 @@ node open-tv/test/data.test.js                  # parser self-check
 - **Country, state, language**: country comes from the playlist (`tvg-country`, or the `tvg-id` suffix). State and language come from the iptv-org API (`feeds.json`, `languages.json`, `subdivisions.json`), matched by `tvg-id`.
 - **Programme guide**: [epg.pw](https://epg.pw) publishes one XMLTV file per country (`epg_IN.xml.gz`). OpenTV loads it for the chosen country, the channel being watched, and the browser's own region. For the same country it also tries [i.mjh.nz](https://i.mjh.nz/)'s guides for Pluto TV, Samsung TV Plus and Plex (and Roku for the US); ones that don't exist for that country are skipped quietly. Guide channels are matched by `tvg-id`, else by name within that country. Users can add more XMLTV URLs.
 
+## Using it
+
+- **TV / Radio / Webcams** (top bar): show one kind only, across the guide, filters and the TODAY meter. Click the active one again to show everything.
+
 ## Daily health
 
 Everything is kept in `localStorage` under `open-tv:*`, per calendar day:

@@ -15,6 +15,7 @@ Last updated: 2026-12-09
 | Playlists, daily health, filters, guide, info panel | [js/app.js](js/app.js) | Done |
 | Radio Browser stations | `js/app.js`, `js/data.js` | Done |
 | i.mjh.nz service guides | `js/app.js` | Done |
+| TV / Radio / Webcams switch in the top bar | `index.html`, `css/styles.css`, `js/app.js` | Done |
 | Famelack TV, radio, webcams; YouTube embed player | `js/app.js`, `js/data.js`, `js/player.js`, `index.html`, `css/styles.css` | Done |
 | Card on the site's home page | [../index.html](../index.html) | Done |
 
@@ -24,6 +25,7 @@ Last updated: 2026-12-09
 - **2026-12-09: more free sources.** Radio Browser as a third built-in playlist (top 3,000 worldwide, plus up to 1,000 for the chosen country) and i.mjh.nz guides (Pluto TV, Samsung TV Plus, Plex, and Roku for the US). Streams are asked for over `https` on an `https` page. Plain media whose server blocks CORS counts as working if it answers, since `<video>` plays it anyway.
 
 - **2026-12-09: Famelack** (MIT data): three built-in playlists, TV, Radio and Webcams. The player plays YouTube embeds (all webcams, ~600 TV channels) in an iframe and learns play and error states from YouTube's messages; their daily check uses YouTube's oEmbed. Radio Garden was looked at and left out: no public API or reuse terms.
+- **2026-12-09: TV / Radio / Webcams switch** left of TODAY. One kind at a time (click again for all); it scopes the guide, every filter list and its counts, and the TODAY meter. Kind is worked out per channel in `rebuild` (`Webcams` group → webcam, `Radio` group or Radio Browser → radio, else TV) and saved with the filters (`filters.kind`). Changing kind clears the category. Labels hide below 760 px, counts below 1280 px.
 
 ## Verification (2026-12-09, Chrome)
 
@@ -32,6 +34,7 @@ Last updated: 2026-12-09
 - India → Kannada: 31 TV channels with programmes; India → Radio: 731 stations.
 - US channels with programme times: 194 with epg.pw alone, 590 with the i.mjh.nz guides. India gained 52 from Samsung TV Plus.
 - Famelack: all three lists load (48,227 entries in all after removing duplicate URLs, 3,834 webcams). A Southampton traffic webcam played, the app's pause and play controlled it and playing recorded "working". A made-up video ID showed the error overlay and failed its check. Akashvani Bijapur (Famelack radio) played. India → Kannada: 75 entries, 46 with Famelack as a source.
+- Switch: TV 15,207 · Radio 29,186 · Webcams 3,834. Radio showed only radio (29,186), with matching country counts and meter; a second click showed all 48,227 again. Light and dark looked right. Phone width not checked.
 - Error overlay, light and dark, phone layout and drawer looked right.
 - Not tested: Safari, iOS, Android, Firefox, a TV browser.
 

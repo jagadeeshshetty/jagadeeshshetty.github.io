@@ -77,7 +77,7 @@ const tv = {
   view: [], // channels after filters, in guide order
   byName: new Map(),
   byTvg: new Map(),
-  filters: Object.assign({ country: '', state: '', lang: '', group: '', q: '', hideDown: false }, store.get('filters', {})),
+  filters: Object.assign({ kind: '', country: '', state: '', lang: '', group: '', q: '', hideDown: false }, store.get('filters', {})),
   health: store.get('health', {}), // stream URL -> [day, 1 working | 0 not, checked at]
   guides: store.get('guides', []), // XMLTV URLs the user added
   guideState: new Map(), // url -> { label, cc, custom, status, error, data, matched }
@@ -192,6 +192,7 @@ function rebuild() {
   const add = (map, k, c) => k && (map.get(k) || map.set(k, []).get(k)).push(c)
   tv.channels.forEach((c, i) => {
     c.num = i + 1
+    c.kind = c.groups.includes('Webcams') ? 'webcam' : c.radio || c.groups.includes('Radio') ? 'radio' : 'tv'
     enrich(c)
     add(tv.byName, TVData.normName(c.name), c)
     add(tv.byTvg, c.tvgId.toLowerCase(), c)
@@ -363,14 +364,18 @@ function dirty() {
 }
 addEventListener('pagehide', () => store.set('health', tv.health))
 
+// The channels of the chosen kind (TV, radio, webcams), or all of them.
+const inKind = () => (tv.filters.kind ? tv.channels.filter((c) => c.kind === tv.filters.kind) : tv.channels)
+
 function renderMeter() {
   const t = today()
+  const list = inKind()
   let ok = 0, down = 0
-  for (const c of tv.channels) {
+  for (const c of list) {
     const r = tv.health[c.url]
     if (r && r[0] === t) r[1] ? ok++ : down++
   }
-  const n = tv.channels.length || 1
+  const n = list.length || 1
   document.querySelector('.hm-ok').style.width = `${(ok / n) * 100}%`
   document.querySelector('.hm-down').style.width = `${(down / n) * 100}%`
   $('hm-text').textContent = `${fmt(ok)} working · ${fmt(down)} not · ${Math.floor(((ok + down) / n) * 100)}% checked`
@@ -428,14 +433,21 @@ function buildFilterOptions() {
     for (const c of list) for (const k of keys(c)) m.set(k, (m.get(k) || 0) + 1)
     return [...m]
   }
-  const inCountry = f.country ? tv.channels.filter((c) => c.country === f.country) : tv.channels
+  const all = inKind()
+  const inCountry = f.country ? all.filter((c) => c.country === f.country) : all
   const byLabel = (a, b) => collator.compare(a[1], b[1])
 
-  const countries = count(tv.channels, (c) => (c.country ? [c.country] : []))
+  const kinds = new Map(count(tv.channels, (c) => [c.kind]))
+  for (const b of document.querySelectorAll('.kind')) {
+    b.setAttribute('aria-pressed', String(b.dataset.kind === f.kind))
+    b.querySelector('small').textContent = fmt(kinds.get(b.dataset.kind) || 0)
+  }
+
+  const countries = count(all, (c) => (c.country ? [c.country] : []))
     .map(([cc, n]) => [cc, `${countryName(cc)} (${fmt(n)})`, TVData.flag(cc)])
     .sort(byLabel)
     .map(([cc, label, fl]) => [cc, `${fl} ${label}`.trim()])
-  fillSelect($('f-country'), `All countries (${fmt(tv.channels.length)})`, countries, f.country)
+  fillSelect($('f-country'), `All countries (${fmt(all.length)})`, countries, f.country)
 
   const states = count(inCountry, (c) => c.states.filter((s) => !f.country || s.startsWith(f.country + '-')))
     .map(([s, n]) => [s, `${stateName(s)} (${fmt(n)})`])
@@ -459,6 +471,7 @@ function applyFilters() {
   const q = f.q.trim().toLowerCase()
   tv.view = tv.channels.filter(
     (c) =>
+      (!f.kind || c.kind === f.kind) &&
       (!f.country || c.country === f.country) &&
       (!f.state || c.states.includes(f.state)) &&
       (!f.lang || c.langs.includes(f.lang)) &&
@@ -484,6 +497,7 @@ function applyFilters() {
 function onFilter(key, value) {
   tv.filters[key] = value
   if (key === 'country') tv.filters.state = tv.filters.lang = tv.filters.group = ''
+  if (key === 'kind') tv.filters.group = '' // categories differ per kind
   buildFilterOptions()
   applyFilters()
 }
@@ -944,6 +958,10 @@ $('f-country').onchange = (e) => onFilter('country', e.target.value)
 $('f-state').onchange = (e) => onFilter('state', e.target.value)
 $('f-lang').onchange = (e) => onFilter('lang', e.target.value)
 $('f-group').onchange = (e) => onFilter('group', e.target.value)
+$('kinds').onclick = (e) => {
+  const b = e.target.closest('.kind')
+  if (b) onFilter('kind', tv.filters.kind === b.dataset.kind ? '' : b.dataset.kind)
+}
 $('f-hide-down').onchange = (e) => onFilter('hideDown', e.target.checked)
 $('reset-filters').onclick = () => {
   Object.assign(tv.filters, { country: '', state: '', lang: '', group: '', q: '', hideDown: false })
