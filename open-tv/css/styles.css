@@ -173,6 +173,13 @@ kbd {
 .about p:last-child { margin-bottom: 0; }
 .about a { color: var(--accent); }
 .about-sources { color: var(--ink-muted); }
+/* Playlists and Guide data fold away; closed by default */
+.fold > summary { cursor: pointer; list-style: none; margin-bottom: 0; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .panel-title::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform 0.2s var(--ease-out); }
+.fold[open] > summary { margin-bottom: 10px; }
+.fold[open] > summary .panel-title::before { transform: rotate(90deg); }
+.fold > summary:hover .panel-title { color: var(--accent); }
 .panel-sub { font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); }
 .link-btn { font-size: 12px; font-weight: 700; color: var(--active); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .link-btn:hover { text-decoration-color: currentColor; }

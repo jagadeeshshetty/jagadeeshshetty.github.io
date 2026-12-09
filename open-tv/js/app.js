@@ -962,6 +962,11 @@ $('kinds').onclick = (e) => {
   const b = e.target.closest('.kind')
   if (b) onFilter('kind', tv.filters.kind === b.dataset.kind ? '' : b.dataset.kind)
 }
+// Folded sidebar panels remember whether they were left open.
+for (const d of document.querySelectorAll('details[data-fold]')) {
+  d.open = !!store.get('folds', {})[d.dataset.fold]
+  d.ontoggle = () => store.set('folds', { ...store.get('folds', {}), [d.dataset.fold]: d.open })
+}
 $('f-hide-down').onchange = (e) => onFilter('hideDown', e.target.checked)
 $('reset-filters').onclick = () => {
   Object.assign(tv.filters, { country: '', state: '', lang: '', group: '', q: '', hideDown: false })

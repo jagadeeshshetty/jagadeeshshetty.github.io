@@ -15,6 +15,7 @@ Last updated: 2026-12-09
 | Playlists, daily health, filters, guide, info panel | [js/app.js](js/app.js) | Done |
 | Radio Browser stations | `js/app.js`, `js/data.js` | Done |
 | i.mjh.nz service guides | `js/app.js` | Done |
+| Collapsible Playlists and Guide data panels | `index.html`, `css/styles.css`, `js/app.js` | Done |
 | About panel, NOTICE.md, hls.js licence (ready to publish) | `index.html`, `css/styles.css`, `NOTICE.md`, `vendor/hls.js.LICENSE` | Done |
 | TV / Radio / Webcams switch in the top bar | `index.html`, `css/styles.css`, `js/app.js` | Done |
 | Famelack TV, radio, webcams; YouTube embed player | `js/app.js`, `js/data.js`, `js/player.js`, `index.html`, `css/styles.css` | Done |
@@ -28,6 +29,7 @@ Last updated: 2026-12-09
 - **2026-12-09: Famelack** (MIT data): three built-in playlists, TV, Radio and Webcams. The player plays YouTube embeds (all webcams, ~600 TV channels) in an iframe and learns play and error states from YouTube's messages; their daily check uses YouTube's oEmbed. Radio Garden was looked at and left out: no public API or reuse terms.
 - **2026-12-09: TV / Radio / Webcams switch** left of TODAY. One kind at a time (click again for all); it scopes the guide, every filter list and its counts, and the TODAY meter. Kind is worked out per channel in `rebuild` (`Webcams` group → webcam, `Radio` group or Radio Browser → radio, else TV) and saved with the filters (`filters.kind`). Changing kind clears the category. Labels hide below 760 px, counts below 1280 px.
 - **2026-12-09: ready to publish.** About panel in the sidebar: OpenTV hosts nothing, a report link (GitHub issues), credits with licences. `NOTICE.md` holds the Famelack MIT notice and the source licences (iptv-org: Unlicense; Free-TV: none stated); `vendor/hls.js.LICENSE` the hls.js Apache notice. `Using Kilo/index.html`, committed by mistake in `3d732f3`, is untracked (the file stays on disk). Publishing = merging `ftr/open-tv` into `master` (GitHub Pages serves `master`), at <https://jagadeeshshetty.github.io/open-tv/>.
+- **2026-12-09: collapsible sidebar panels.** Playlists and Guide data are `<details data-fold>` panels, closed by default; whether each is open is saved in `open-tv:folds`. Checked in Chrome: closed on first load, opens on click, still open after a reload.
 
 ## Verification (2026-12-09, Chrome)
 

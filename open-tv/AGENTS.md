@@ -15,7 +15,7 @@ You are working on **OpenTV**, free live TV and radio from public sources, in pl
 - **`js/app.js`**: one state object `tv`, then sections in order: playlists and daily checks (`loadPlaylist`, `probe`, `pump`), metadata and filters (`loadMeta`, `enrich`, `applyFilters`), guides (`loadCountryGuide`, `loadGuide`, `parseXmltv`, `matchGuides`), the virtualised guide grid (`renderGrid`, `refreshRows`; `ROW`=60 px, `PX`=4 px per minute, 24 h window), the information panel (`renderInfo`), playback (`watch`, `step`), then the drawer, theme, keys, a 30 s tick and `boot`.
 - Build DOM with `h(tag, props, ...kids)`; it never uses `innerHTML` for data, because playlist text is untrusted.
 - Every channel has `c.kind` (`tv`, `radio`, `webcam`), set in `rebuild`. `inKind()` is the list the top-bar switch allows; use it, not `tv.channels`, for anything the user sees counted.
-- **localStorage keys** (`store`, JSON): `open-tv:health` (url → `[day, 1|0, checkedAt]`, pruned after 30 days), `:playlists` (history trimmed to 14 days), `:filters`, `:guides`, `:last`, `:theme`, `:volume`.
+- **localStorage keys** (`store`, JSON): `open-tv:health` (url → `[day, 1|0, checkedAt]`, pruned after 30 days), `:playlists` (history trimmed to 14 days), `:filters`, `:guides`, `:folds` (which sidebar panels are open), `:last`, `:theme`, `:volume`.
 - Data sources are listed in the README. Built-in playlists are in `BUILTIN`; a playlist's `kind` picks its parser (none = M3U, `radio` = Radio Browser, `famelack-<tv|radio|webcams>`); per-country extra guides in `SERVICE_GUIDES`.
 
 ## Hard rules

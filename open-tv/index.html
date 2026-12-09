@@ -79,29 +79,29 @@
           <p class="meta-note" id="meta-note">Loading country, state and language data…</p>
         </section>
 
-        <section class="panel">
-          <div class="panel-head">
+        <details class="panel fold" data-fold="playlists">
+          <summary class="panel-head">
             <h2 class="panel-title">Playlists</h2>
             <span class="panel-sub">checked daily</span>
-          </div>
+          </summary>
           <ul class="playlists" id="playlists"></ul>
           <form class="add-form" id="add-playlist">
             <input type="url" name="url" placeholder="Add an .m3u playlist URL" required aria-label="Playlist URL">
             <button class="btn" type="submit">Add</button>
           </form>
-        </section>
+        </details>
 
-        <section class="panel">
-          <div class="panel-head">
+        <details class="panel fold" data-fold="guides">
+          <summary class="panel-head">
             <h2 class="panel-title">Guide data</h2>
             <span class="panel-sub">XMLTV</span>
-          </div>
+          </summary>
           <ul class="guides" id="guides"></ul>
           <form class="add-form" id="add-guide">
             <input type="url" name="url" placeholder="Add an XMLTV guide URL" required aria-label="XMLTV guide URL">
             <button class="btn" type="submit">Add</button>
           </form>
-        </section>
+        </details>
 
         <section class="panel about">
           <div class="panel-head"><h2 class="panel-title">About</h2></div>
