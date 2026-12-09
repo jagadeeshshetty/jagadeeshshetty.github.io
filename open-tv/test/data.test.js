@@ -1,0 +1,40 @@
+// Run: node open-tv/test/data.test.js
+const assert = require('assert')
+const D = require('../js/data.js')
+
+const m3u = `#EXTM3U x-tvg-url="https://example.com/guide.xml.gz"
+#EXTINF:-1 tvg-id="1Plus1International.ua@HD" tvg-logo="https://i.imgur.com/x.png" group-title="General;Kids",1+1 International, HD (720p) [Not 24/7]
+#EXTVLCOPT:http-user-agent=Foo
+https://example.com/a.m3u8
+#EXTINF:-1 tvg-name="Kanali 7" tvg-id="Kanali7.al" tvg-country="AL" tvg-language="Albanian" tvg-logo="javascript:alert(1)" group-title="Albania",Kanali 7
+https://example.com/b.m3u8
+#EXTINF:-1,No URL follows
+not-a-url
+#EXTINF:-1 group-title="Undefined",Radio
+http://example.com/c.mp3
+`
+const { header, channels } = D.parseM3U(m3u)
+assert.equal(header['x-tvg-url'], 'https://example.com/guide.xml.gz')
+assert.equal(channels.length, 3)
+assert.deepEqual(
+  [channels[0].name, channels[0].quality, channels[0].labels, channels[0].groups, channels[0].country],
+  ['1+1 International, HD', '720p', ['Not 24/7'], ['General', 'Kids'], 'UA'],
+)
+assert.equal(channels[1].country, 'AL')
+assert.deepEqual(channels[1].langs, ['Albanian'])
+assert.equal(channels[1].logo, '', 'non-http logos are dropped')
+assert.deepEqual(channels[2].groups, [])
+
+assert.equal(D.xmltvTime('20261209143000 +0530'), Date.UTC(2026, 11, 9, 9, 0))
+assert.equal(D.xmltvTime('20261209000000 -0100'), Date.UTC(2026, 11, 9, 1, 0))
+assert.equal(D.xmltvTime('20261209000000'), Date.UTC(2026, 11, 9))
+assert.ok(Number.isNaN(D.xmltvTime('nope')))
+
+assert.equal(D.normName('Zee News HD (1080p)'), D.normName('ZEE NEWS'))
+assert.equal(D.countryFromId('Foo.in@SD'), 'IN')
+assert.equal(D.countryFromId(''), '')
+assert.equal(D.countryFromId('BBCOne.uk@HD'), 'GB')
+assert.equal(D.flag('IN'), '🇮🇳')
+assert.equal(D.dayKey(new Date(2026, 0, 5)), '2026-01-05')
+
+console.log('data.test.js: all passed')
