@@ -10,12 +10,12 @@ You are working on **OpenTV**, free live TV and radio from public sources, in pl
 ## How the code works
 
 - Classic scripts loaded with `defer`, in order: `vendor/hls.min.js`, `js/data.js`, `js/player.js`, `js/app.js`, then `../assets/home-button.js` (in `.topbar` from 900 px). Each file is an IIFE or plain script sharing globals `TVData`, `TVPlayer`.
-- **`js/data.js` (`TVData`)** is pure: M3U parsing, Radio Browser station mapping (`fromRadioBrowser`), XMLTV times, day keys, flags, the http→https `upgrade`. It also exports for Node, so [test/data.test.js](test/data.test.js) can test it. Put new parsing logic here, with a test.
-- **`js/player.js` (`TVPlayer`)**: hls.js where Media Source exists, native HLS otherwise (Safari, iOS), plain media straight into `<video>`. Hooks `{ok, fail, prev, next}` report the real outcome back to the app. Autoplay refusal shows the "tap" state; a 25 s timeout counts as a failure.
+- **`js/data.js` (`TVData`)** is pure: M3U parsing, Radio Browser and Famelack mapping (`fromRadioBrowser`, `fromFamelack`), `youtubeId`, XMLTV times, day keys, flags, the http→https `upgrade`. It also exports for Node, so [test/data.test.js](test/data.test.js) can test it. Put new parsing logic here, with a test.
+- **`js/player.js` (`TVPlayer`)**: hls.js where Media Source exists, native HLS otherwise (Safari, iOS), plain media straight into `<video>`, YouTube embed URLs in the `#embed` iframe (`.is-embed` hides our controls; play state comes from YouTube's `postMessage` events via `enablejsapi=1`). Hooks `{ok, fail, prev, next}` report the real outcome back to the app. Autoplay refusal shows the "tap" state; a 25 s timeout counts as a failure.
 - **`js/app.js`**: one state object `tv`, then sections in order: playlists and daily checks (`loadPlaylist`, `probe`, `pump`), metadata and filters (`loadMeta`, `enrich`, `applyFilters`), guides (`loadCountryGuide`, `loadGuide`, `parseXmltv`, `matchGuides`), the virtualised guide grid (`renderGrid`, `refreshRows`; `ROW`=60 px, `PX`=4 px per minute, 24 h window), the information panel (`renderInfo`), playback (`watch`, `step`), then the drawer, theme, keys, a 30 s tick and `boot`.
 - Build DOM with `h(tag, props, ...kids)`; it never uses `innerHTML` for data, because playlist text is untrusted.
 - **localStorage keys** (`store`, JSON): `open-tv:health` (url → `[day, 1|0, checkedAt]`, pruned after 30 days), `:playlists` (history trimmed to 14 days), `:filters`, `:guides`, `:last`, `:theme`, `:volume`.
-- Data sources are listed in the README. Built-in playlists are in `BUILTIN`; per-country extra guides in `SERVICE_GUIDES`.
+- Data sources are listed in the README. Built-in playlists are in `BUILTIN`; a playlist's `kind` picks its parser (none = M3U, `radio` = Radio Browser, `famelack-<tv|radio|webcams>`); per-country extra guides in `SERVICE_GUIDES`.
 
 ## Hard rules
 

@@ -47,4 +47,13 @@ assert.deepEqual(D.fromRadioBrowser({ url: 'http://r.example/s', codec: 'UNKNOWN
 assert.equal(D.upgrade('http://a.example/x', 'https:'), 'https://a.example/x')
 assert.equal(D.upgrade('http://a.example/x', 'http:'), 'http://a.example/x')
 
+const cam = D.fromFamelack({ name: 'Beach cam', sources: { youtube: ['https://www.youtube-nocookie.com/embed/22Qz-cMUNm0'] }, languages: [], country: 'ro', isGeoBlocked: false }, 'webcams')
+assert.deepEqual([cam.url, cam.country, cam.groups, cam.labels], ['https://www.youtube-nocookie.com/embed/22Qz-cMUNm0', 'RO', ['Webcams'], []])
+const fl = D.fromFamelack({ name: 'Opa', sources: { streams: ['https://a.example/p.m3u8'], youtube: ['https://www.youtube-nocookie.com/embed/aaaaaaaaaaa'] }, languages: ['spa', 'kan'], country: 'uk', isGeoBlocked: true }, 'tv')
+assert.deepEqual([fl.url, fl.country, fl.langs, fl.labels, fl.groups], ['https://a.example/p.m3u8', 'GB', ['Spanish', 'Kannada'], ['Geo-blocked'], []])
+assert.equal(D.fromFamelack({ name: 'x', sources: {} }, 'radio'), null)
+assert.equal(D.youtubeId(cam.url), '22Qz-cMUNm0')
+assert.equal(D.youtubeId('https://www.youtube.com/embed/22Qz-cMUNm0?x=1'), '22Qz-cMUNm0')
+assert.equal(D.youtubeId('https://a.example/p.m3u8'), '')
+
 console.log('data.test.js: all passed')

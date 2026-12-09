@@ -7,6 +7,8 @@ const TVPlayer = (() => {
   const el = (id) => document.getElementById(id)
   const box = el('player')
   const video = el('video')
+  const embed = el('embed')
+  let ytPlaying = false
   const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl')
   const TUNE_TIMEOUT = 25000
 
@@ -26,7 +28,9 @@ const TVPlayer = (() => {
     hls = null
     video.removeAttribute('src')
     video.load()
-    box.classList.remove('is-audio')
+    embed.removeAttribute('src')
+    embed.hidden = true
+    box.classList.remove('is-audio', 'is-embed')
     el('c-quality').hidden = true
     el('c-audio').hidden = true
   }
@@ -59,6 +63,8 @@ const TVPlayer = (() => {
     setState('loading')
     tuneTimer = setTimeout(() => fail('It did not start within 25 seconds.'), TUNE_TIMEOUT)
 
+    const yt = TVData.youtubeId(ch.url)
+    if (yt) return loadEmbed(yt)
     const url = TVData.upgrade(ch.url, location.protocol)
     const isHls = /m3u8/i.test(url)
     if (isHls && window.Hls && Hls.isSupported()) {
@@ -86,6 +92,36 @@ const TVPlayer = (() => {
     }
     start() // inside the click that chose the channel, so mobile browsers allow sound
   }
+
+  // YouTube's embed player: started, paused and told apart through its postMessage events (enablejsapi).
+  function loadEmbed(id) {
+    ytPlaying = false
+    box.classList.add('is-embed')
+    embed.hidden = false
+    embed.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`
+  }
+  const ytCommand = (func) => embed.contentWindow && embed.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*')
+  embed.addEventListener('load', () => {
+    if (embed.src) embed.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*')
+  })
+  window.addEventListener('message', (e) => {
+    if (e.source !== embed.contentWindow || !current || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return
+    let d
+    try { d = JSON.parse(e.data) } catch { return }
+    if (d.event === 'onError') return fail('YouTube says this video is unavailable or may not be embedded.')
+    // Ready: show YouTube's own screen, so a blocked autoplay can be started with its play button.
+    if (d.event === 'onReady' && box.dataset.state === 'loading') {
+      clearTimeout(tuneTimer)
+      setState('playing')
+    }
+    const st = d.event === 'onStateChange' ? d.info : d.info && d.info.playerState
+    if (st === 1 && !ytPlaying) {
+      ytPlaying = true
+      clearTimeout(tuneTimer)
+      setState('playing')
+      hooks.ok(current)
+    } else if (st === 2 || st === 0) ytPlaying = false
+  })
 
   function describe(d) {
     if (/manifestLoad|levelLoad/i.test(d.details || '')) return 'The stream address did not answer, or it blocks other websites.'
@@ -144,6 +180,7 @@ const TVPlayer = (() => {
   const toggle = () => {
     if (!current) return
     if (box.dataset.state === 'error') return load(current)
+    if (box.classList.contains('is-embed')) return ytCommand(ytPlaying ? 'pauseVideo' : 'playVideo')
     video.paused ? start() : video.pause()
   }
   function fullscreen() {

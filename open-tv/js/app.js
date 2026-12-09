@@ -46,6 +46,11 @@ const BUILTIN = [
   { id: 'iptv-org', name: 'iptv-org · Worldwide', url: 'https://iptv-org.github.io/iptv/index.m3u' },
   { id: 'free-tv', name: 'Free-TV · Worldwide', url: 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8' },
   { id: 'radio-browser', name: 'Radio Browser · Radio', url: `${RADIO}&limit=3000`, kind: 'radio' },
+  // Famelack's open dataset (MIT). Webcams are YouTube embeds.
+  ...[['tv', 'TV'], ['radio', 'Radio'], ['webcams', 'Webcams']].map(([k, label]) => ({
+    id: `famelack-${k}`, name: `Famelack · ${label}`, kind: `famelack-${k}`,
+    url: `https://raw.githubusercontent.com/famelack/famelack-data/main/${k}/categories/all.json`,
+  })),
 ]
 // Free guides for the free streaming services (Pluto TV, Samsung TV Plus, Plex, Roku) by Matt Huisman, per country.
 const SERVICE_GUIDES = [['PlutoTV', 'Pluto TV'], ['SamsungTVPlus', 'Samsung TV Plus'], ['Plex', 'Plex']]
@@ -137,7 +142,10 @@ async function loadPlaylist(pl) {
   try {
     const res = await fetch(pl.url, { cache: 'no-cache' })
     if (!res.ok) throw new Error(`The server answered ${res.status}.`)
-    const channels = pl.kind === 'radio' ? (await res.json()).map(TVData.fromRadioBrowser).filter(Boolean) : TVData.parseM3U(await res.text()).channels
+    const channels =
+      pl.kind === 'radio' ? (await res.json()).map(TVData.fromRadioBrowser).filter(Boolean)
+      : pl.kind?.startsWith('famelack-') ? (await res.json()).map((it) => TVData.fromFamelack(it, pl.kind.slice(9))).filter(Boolean)
+      : TVData.parseM3U(await res.text()).channels
     if (!channels.length) throw new Error('It has no channels a browser can play.')
     pl.channels = channels
     pl.status = 'ok'
@@ -228,7 +236,7 @@ function renderPlaylists() {
               rebuild()
             },
           }),
-          h('span', { class: 'pl-name' }, pl.name, h('small', {}, `${fmt(st.total)} ${pl.kind === 'radio' ? 'stations' : 'channels'} · ${new URL(pl.url).host}`)),
+          h('span', { class: 'pl-name' }, pl.name, h('small', {}, `${fmt(st.total)} ${/radio/.test(pl.kind) ? 'stations' : pl.kind === 'famelack-webcams' ? 'webcams' : 'channels'} · ${new URL(pl.url).host}`)),
         ),
         h('p', { class: 'pl-line' }, line),
         h('span', { class: 'meter' }, h('i', { class: 'm-ok', style: `width:${st.total ? (st.ok / st.total) * 100 : 0}%` }), h('i', { class: 'm-down', style: `width:${st.total ? (st.down / st.total) * 100 : 0}%` })),
@@ -304,6 +312,9 @@ function pump() {
 
 // Works = it answers this page with a playlist or media. Reads only the first bytes.
 async function probe(url) {
+  const yt = TVData.youtubeId(url)
+  // shortcut: oEmbed only says the video exists and may be embedded, not that the live stream is on; the player records the real outcome.
+  if (yt) return fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${yt}`).then((r) => r.ok, () => false)
   url = TVData.upgrade(url, location.protocol)
   const isHls = /m3u8/i.test(url)
   const ac = new AbortController()

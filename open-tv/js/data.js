@@ -122,10 +122,42 @@ const TVData = (() => {
     }
   }
 
+  // ISO 639-3 ("spa") -> "Spanish", the same names the iptv-org API uses.
+  const langName = (() => {
+    try {
+      const names = new Intl.DisplayNames(['en'], { type: 'language' })
+      return (code) => { try { return names.of(code) || code } catch { return code } }
+    } catch {
+      return (code) => code
+    }
+  })()
+
+  // A Famelack entry (https://github.com/famelack/famelack-data, MIT) as a channel. kind: tv, radio or webcams.
+  function fromFamelack(it, kind) {
+    const src = (it && it.sources) || {}
+    const url = [...(src.streams || []), ...(src.youtube || [])].find(isHttp)
+    if (!url) return null
+    return {
+      url,
+      name: String(it.name || '').trim() || url,
+      quality: '',
+      labels: it.isGeoBlocked ? ['Geo-blocked'] : [],
+      tvgId: '',
+      logo: '',
+      groups: kind === 'radio' ? ['Radio'] : kind === 'webcams' ? ['Webcams'] : [],
+      country: iso(it.country || ''),
+      langs: (it.languages || []).map(langName),
+      states: [],
+    }
+  }
+
+  // "https://www.youtube-nocookie.com/embed/22Qz-cMUNm0" -> "22Qz-cMUNm0"
+  const youtubeId = (url) => (/^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/.exec(url || '') || [])[1] || ''
+
   // A secure page can't load http media, so ask for https (many servers offer both).
   const upgrade = (url, pageProtocol) => (pageProtocol === 'https:' ? url.replace(/^http:/i, 'https:') : url)
 
-  return { parseM3U, fromRadioBrowser, upgrade, splitName, countryFromId, normName, xmltvTime, dayKey, flag, isHttp }
+  return { parseM3U, fromRadioBrowser, fromFamelack, youtubeId, upgrade, splitName, countryFromId, normName, xmltvTime, dayKey, flag, isHttp }
 })()
 
 if (typeof module !== 'undefined') module.exports = TVData

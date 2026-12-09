@@ -1,6 +1,6 @@
 # OpenTV
 
-Free, public live TV and radio streams from around the world, in plain HTML, CSS and JavaScript.
+Free, public live TV, radio and webcam streams from around the world, in plain HTML, CSS and JavaScript.
 It looks like [Protocol Explorer](../protocol-explorer/): the same font, blue ink, hairline rules and corner-bracket logo.
 
 ## Run
@@ -18,7 +18,7 @@ node open-tv/test/data.test.js                  # parser self-check
 | `index.html` | The page: top bar, filters and playlists, player, information panel, guide |
 | `css/styles.css` | All styles, light and dark, desktop to phone |
 | `js/data.js` | Pure helpers: M3U parsing, XMLTV times, day keys, flags. Runs in Node for the test |
-| `js/player.js` | The player: hls.js where Media Source exists, native HLS elsewhere, plain files directly |
+| `js/player.js` | The player: hls.js where Media Source exists, native HLS elsewhere, plain files directly, YouTube embeds in an iframe |
 | `js/app.js` | Playlists and daily checks, filters, guide data, the guide grid, the information panel, keys |
 | `test/data.test.js` | Node self-check for `js/data.js` |
 | `AGENTS.md`, `CLAUDE.md` | Context and rules for AI agents working on the app |
@@ -29,6 +29,8 @@ node open-tv/test/data.test.js                  # parser self-check
 
 - **Playlists**: [iptv-org](https://github.com/iptv-org/iptv) and [Free-TV](https://github.com/Free-TV/IPTV), plus any `.m3u` URL the user adds.
 - **Radio**: [Radio Browser](https://www.radio-browser.info): its 3,000 most played stations worldwide, plus up to 1,000 more for the chosen country. Stations are in the "Radio" category and carry country, state and language from Radio Browser itself.
+- **Famelack**: [famelack-data](https://github.com/famelack/famelack-data) (MIT): about 7,400 TV channels, 27,000 radio stations and 3,800 webcams, one `all.json` per kind. Webcams and some TV channels are YouTube embeds; they play in YouTube's own player (`youtube-nocookie.com`). Geo-blocked entries carry a "Geo-blocked" label.
+- **Not used: [Radio Garden](https://radio.garden)**. It publishes no API or terms that allow reuse of its station list.
 - **Country, state, language**: country comes from the playlist (`tvg-country`, or the `tvg-id` suffix). State and language come from the iptv-org API (`feeds.json`, `languages.json`, `subdivisions.json`), matched by `tvg-id`.
 - **Programme guide**: [epg.pw](https://epg.pw) publishes one XMLTV file per country (`epg_IN.xml.gz`). OpenTV loads it for the chosen country, the channel being watched, and the browser's own region. For the same country it also tries [i.mjh.nz](https://i.mjh.nz/)'s guides for Pluto TV, Samsung TV Plus and Plex (and Roku for the US); ones that don't exist for that country are skipped quietly. Guide channels are matched by `tvg-id`, else by name within that country. Users can add more XMLTV URLs.
 
@@ -45,4 +47,6 @@ Everything is kept in `localStorage` under `open-tv:*`, per calendar day:
 - On an `https` page, `http` streams are asked for over `https` instead; those whose server offers only `http` count as not working there.
 - Plain audio and video streams (most radio) play without CORS, so for them a check only needs the server to answer. HLS needs CORS except in Safari's own player.
 - DASH (`.mpd`), RTMP and RTSP streams aren't supported.
+- A YouTube entry's daily check (oEmbed) only says the video exists and may be embedded, not that the live stream is on. Playing it records the real outcome.
+- Famelack's `all.json` has no categories, so its TV channels have no category unless iptv-org lists the same stream; its radio is "Radio" and its webcams "Webcams".
 - epg.pw doesn't publish a guide for every country. Channels without one show a single "Live" block.
