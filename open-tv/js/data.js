@@ -102,7 +102,30 @@ const TVData = (() => {
     return /^[A-Z]{2}$/.test(cc || '') ? String.fromCodePoint(...[...cc].map((c) => 0x1f1a5 + c.charCodeAt(0))) : ''
   }
 
-  return { parseM3U, splitName, countryFromId, normName, xmltvTime, dayKey, flag, isHttp }
+  // A Radio Browser station (https://api.radio-browser.info) as a channel.
+  function fromRadioBrowser(s) {
+    const url = (s && (s.url_resolved || s.url)) || ''
+    if (!isHttp(url)) return null
+    const title = (w) => w.replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase())
+    return {
+      url,
+      name: String(s.name || '').trim() || url,
+      quality: [s.codec, s.bitrate ? `${s.bitrate} kbps` : ''].filter((x) => x && x !== 'UNKNOWN').join(' '),
+      labels: [],
+      tvgId: '',
+      logo: isHttp(s.favicon) ? s.favicon : '',
+      groups: ['Radio'],
+      country: iso(s.countrycode || ''),
+      langs: String(s.language || '').split(',').map((l) => title(l.trim())).filter(Boolean),
+      states: /^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(s.iso_3166_2 || '') ? [s.iso_3166_2] : [],
+      radio: true,
+    }
+  }
+
+  // A secure page can't load http media, so ask for https (many servers offer both).
+  const upgrade = (url, pageProtocol) => (pageProtocol === 'https:' ? url.replace(/^http:/i, 'https:') : url)
+
+  return { parseM3U, fromRadioBrowser, upgrade, splitName, countryFromId, normName, xmltvTime, dayKey, flag, isHttp }
 })()
 
 if (typeof module !== 'undefined') module.exports = TVData

@@ -40,10 +40,15 @@ const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: tr
 const failText = (e) => (e instanceof TypeError ? 'Could not be downloaded: offline, or the server blocks other websites.' : e.message)
 
 const API = 'https://iptv-org.github.io/api/'
+// shortcut: one fixed Radio Browser server; if it goes away, pick one from https://all.api.radio-browser.info/json/servers
+const RADIO = 'https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=clickcount&reverse=true'
 const BUILTIN = [
   { id: 'iptv-org', name: 'iptv-org · Worldwide', url: 'https://iptv-org.github.io/iptv/index.m3u' },
   { id: 'free-tv', name: 'Free-TV · Worldwide', url: 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8' },
+  { id: 'radio-browser', name: 'Radio Browser · Radio', url: `${RADIO}&limit=3000`, kind: 'radio' },
 ]
+// Free guides for the free streaming services (Pluto TV, Samsung TV Plus, Plex, Roku) by Matt Huisman, per country.
+const SERVICE_GUIDES = [['PlutoTV', 'Pluto TV'], ['SamsungTVPlus', 'Samsung TV Plus'], ['Plex', 'Plex']]
 const countryGuideUrl = (cc) => `https://epg.pw/xmltv/epg_${cc}.xml.gz`
 
 const regionNames = (() => {
@@ -132,10 +137,11 @@ async function loadPlaylist(pl) {
   try {
     const res = await fetch(pl.url, { cache: 'no-cache' })
     if (!res.ok) throw new Error(`The server answered ${res.status}.`)
-    const { channels } = TVData.parseM3U(await res.text())
+    const channels = pl.kind === 'radio' ? (await res.json()).map(TVData.fromRadioBrowser).filter(Boolean) : TVData.parseM3U(await res.text()).channels
     if (!channels.length) throw new Error('It has no channels a browser can play.')
     pl.channels = channels
     pl.status = 'ok'
+    pl.radioCountries = new Set()
   } catch (e) {
     pl.channels = []
     pl.status = 'down'
@@ -222,7 +228,7 @@ function renderPlaylists() {
               rebuild()
             },
           }),
-          h('span', { class: 'pl-name' }, pl.name, h('small', {}, `${fmt(st.total)} channels · ${new URL(pl.url).host}`)),
+          h('span', { class: 'pl-name' }, pl.name, h('small', {}, `${fmt(st.total)} ${pl.kind === 'radio' ? 'stations' : 'channels'} · ${new URL(pl.url).host}`)),
         ),
         h('p', { class: 'pl-line' }, line),
         h('span', { class: 'meter' }, h('i', { class: 'm-ok', style: `width:${st.total ? (st.ok / st.total) * 100 : 0}%` }), h('i', { class: 'm-down', style: `width:${st.total ? (st.down / st.total) * 100 : 0}%` })),
@@ -298,7 +304,8 @@ function pump() {
 
 // Works = it answers this page with a playlist or media. Reads only the first bytes.
 async function probe(url) {
-  if (location.protocol === 'https:' && url.startsWith('http:')) return false // browsers block it on a secure page
+  url = TVData.upgrade(url, location.protocol)
+  const isHls = /m3u8/i.test(url)
   const ac = new AbortController()
   const timer = setTimeout(() => ac.abort(), 10000)
   try {
@@ -308,11 +315,11 @@ async function probe(url) {
     const { value } = await reader.read()
     reader.cancel().catch(() => {})
     const head = new TextDecoder().decode((value || new Uint8Array()).slice(0, 64)).trimStart()
-    if (/\.m3u8?(\?|$)/i.test(url) || /mpegurl/i.test(res.headers.get('content-type') || '')) return head.startsWith('#EXTM3U')
+    if (isHls || /mpegurl/i.test(res.headers.get('content-type') || '')) return head.startsWith('#EXTM3U')
     return !!value
   } catch (e) {
-    if (ac.signal.aborted || !nativeHls) return false
-    // Safari plays streams natively without CORS: there, reaching the server is enough.
+    if (ac.signal.aborted || (isHls && !nativeHls)) return false
+    // Plain audio and video (and Safari's own HLS) play without CORS: there, reaching the server is enough.
     try {
       await fetch(url, { mode: 'no-cors', signal: ac.signal, cache: 'no-store' })
       return true
@@ -452,7 +459,10 @@ function applyFilters() {
   tv.view.sort((a, b) => rank[status(a)] - rank[status(b)] || collator.compare(a.name, b.name))
   store.set('filters', f)
   $('epg-count').textContent = `${fmt(tv.view.length)} channel${tv.view.length === 1 ? '' : 's'}`
-  if (f.country) loadCountryGuide(f.country)
+  if (f.country) {
+    loadCountryGuide(f.country)
+    loadRadioCountry(f.country)
+  }
   $('epg-scroll').scrollTop = 0
   renderGrid(true)
   renderMeter()
@@ -470,12 +480,31 @@ function onFilter(key, value) {
 // ---------------------------------------------------------------- guide data (XMLTV)
 
 function loadCountryGuide(cc) {
-  loadGuide(countryGuideUrl(cc), `epg.pw · ${TVData.flag(cc)} ${countryName(cc)}`, { cc })
+  const where = `${TVData.flag(cc)} ${countryName(cc)}`
+  loadGuide(countryGuideUrl(cc), `epg.pw · ${where}`, { cc })
+  for (const [dir, name] of SERVICE_GUIDES) loadGuide(`https://i.mjh.nz/${dir}/${cc.toLowerCase()}.xml.gz`, `${name} · ${where}`, { cc, optional: true })
+  if (cc === 'US') loadGuide('https://i.mjh.nz/Roku/all.xml.gz', `Roku · ${where}`, { cc, optional: true })
 }
 
-async function loadGuide(url, label, { cc = '', custom = false } = {}) {
+// Radio Browser's top list is worldwide; a chosen country also gets its own most played stations.
+async function loadRadioCountry(cc) {
+  const pl = tv.playlists.find((p) => p.kind === 'radio' && p.status === 'ok' && !p.off)
+  if (!pl || pl.radioCountries.has(cc)) return
+  pl.radioCountries.add(cc)
+  try {
+    const res = await fetch(`${RADIO}&limit=1000&countrycode=${encodeURIComponent(cc)}`)
+    if (!res.ok) return
+    const have = new Set(pl.channels.map((c) => c.url))
+    const more = (await res.json()).map(TVData.fromRadioBrowser).filter((c) => c && !have.has(c.url))
+    if (!more.length) return
+    pl.channels.push(...more)
+    rebuild()
+  } catch {}
+}
+
+async function loadGuide(url, label, { cc = '', custom = false, optional = false } = {}) {
   if (tv.guideState.has(url)) return
-  const g = { label, cc, custom, status: 'loading', error: '', data: null, matched: 0 }
+  const g = { label, cc, custom, optional, status: 'loading', error: '', data: null, matched: 0 }
   tv.guideState.set(url, g)
   renderGuides()
   try {
@@ -538,8 +567,10 @@ function matchGuides() {
 }
 
 function renderGuides() {
+  // a service guide that doesn't exist for this country isn't worth a line
+  const shown = [...tv.guideState].filter(([, g]) => !(g.optional && g.status === 'error'))
   $('guides').replaceChildren(
-    ...[...tv.guideState].map(([url, g]) =>
+    ...shown.map(([url, g]) =>
       h(
         'li',
         { class: `guide is-${g.status}` },
@@ -561,7 +592,7 @@ function renderGuides() {
       ),
     ),
   )
-  if (!tv.guideState.size) $('guides').append(h('li', { class: 'guide' }, h('small', {}, 'Choose a country to load its guide.')))
+  if (!shown.length) $('guides').append(h('li', { class: 'guide' }, h('small', {}, 'Choose a country to load its guide.')))
 }
 
 // ---------------------------------------------------------------- the guide grid

@@ -37,4 +37,14 @@ assert.equal(D.countryFromId('BBCOne.uk@HD'), 'GB')
 assert.equal(D.flag('IN'), '🇮🇳')
 assert.equal(D.dayKey(new Date(2026, 0, 5)), '2026-01-05')
 
+const radio = D.fromRadioBrowser({ name: ' AIR FM Rainbow ', url: 'x', url_resolved: 'https://air.example/a.m3u8', favicon: '', countrycode: 'in', iso_3166_2: 'IN-KA', language: 'kannada,english', codec: 'AAC', bitrate: 64 })
+assert.deepEqual(
+  [radio.name, radio.country, radio.states, radio.langs, radio.groups, radio.quality, radio.radio],
+  ['AIR FM Rainbow', 'IN', ['IN-KA'], ['Kannada', 'English'], ['Radio'], 'AAC 64 kbps', true],
+)
+assert.equal(D.fromRadioBrowser({ url: 'ftp://x' }), null)
+assert.deepEqual(D.fromRadioBrowser({ url: 'http://r.example/s', codec: 'UNKNOWN', bitrate: 0, iso_3166_2: '' }).states, [])
+assert.equal(D.upgrade('http://a.example/x', 'https:'), 'https://a.example/x')
+assert.equal(D.upgrade('http://a.example/x', 'http:'), 'http://a.example/x')
+
 console.log('data.test.js: all passed')

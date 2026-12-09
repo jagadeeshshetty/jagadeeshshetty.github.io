@@ -20,13 +20,17 @@ node open-tv/test/data.test.js                  # parser self-check
 | `js/data.js` | Pure helpers: M3U parsing, XMLTV times, day keys, flags. Runs in Node for the test |
 | `js/player.js` | The player: hls.js where Media Source exists, native HLS elsewhere, plain files directly |
 | `js/app.js` | Playlists and daily checks, filters, guide data, the guide grid, the information panel, keys |
+| `test/data.test.js` | Node self-check for `js/data.js` |
+| `AGENTS.md`, `CLAUDE.md` | Context and rules for AI agents working on the app |
+| `PROGRESS.md` | Status, log, verification, decisions and known gaps |
 | `vendor/hls.min.js` | hls.js 1.7.5, unchanged from npm (checked byte for byte against the npm tarball) |
 
 ## Data
 
 - **Playlists**: [iptv-org](https://github.com/iptv-org/iptv) and [Free-TV](https://github.com/Free-TV/IPTV), plus any `.m3u` URL the user adds.
+- **Radio**: [Radio Browser](https://www.radio-browser.info): its 3,000 most played stations worldwide, plus up to 1,000 more for the chosen country. Stations are in the "Radio" category and carry country, state and language from Radio Browser itself.
 - **Country, state, language**: country comes from the playlist (`tvg-country`, or the `tvg-id` suffix). State and language come from the iptv-org API (`feeds.json`, `languages.json`, `subdivisions.json`), matched by `tvg-id`.
-- **Programme guide**: [epg.pw](https://epg.pw) publishes one XMLTV file per country (`epg_IN.xml.gz`). OpenTV loads it for the chosen country, the channel being watched, and the browser's own region. Guide channels are matched by `tvg-id`, else by name within that country. Users can add more XMLTV URLs.
+- **Programme guide**: [epg.pw](https://epg.pw) publishes one XMLTV file per country (`epg_IN.xml.gz`). OpenTV loads it for the chosen country, the channel being watched, and the browser's own region. For the same country it also tries [i.mjh.nz](https://i.mjh.nz/)'s guides for Pluto TV, Samsung TV Plus and Plex (and Roku for the US); ones that don't exist for that country are skipped quietly. Guide channels are matched by `tvg-id`, else by name within that country. Users can add more XMLTV URLs.
 
 ## Daily health
 
@@ -38,6 +42,7 @@ Everything is kept in `localStorage` under `open-tv:*`, per calendar day:
 ## Known limits
 
 - A browser can only play what the stream server lets other websites read (CORS). Safari also falls back to its own player, which doesn't need CORS. Streams that need a special user agent or referrer can't play in any browser.
-- On an `https` page, `http` streams are blocked by the browser, so they count as not working there.
+- On an `https` page, `http` streams are asked for over `https` instead; those whose server offers only `http` count as not working there.
+- Plain audio and video streams (most radio) play without CORS, so for them a check only needs the server to answer. HLS needs CORS except in Safari's own player.
 - DASH (`.mpd`), RTMP and RTSP streams aren't supported.
 - epg.pw doesn't publish a guide for every country. Channels without one show a single "Live" block.

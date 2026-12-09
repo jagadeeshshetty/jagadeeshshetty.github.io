@@ -59,7 +59,8 @@ const TVPlayer = (() => {
     setState('loading')
     tuneTimer = setTimeout(() => fail('It did not start within 25 seconds.'), TUNE_TIMEOUT)
 
-    const isHls = /\.m3u8?(\?|#|$)/i.test(ch.url) || /m3u8/i.test(ch.url)
+    const url = TVData.upgrade(ch.url, location.protocol)
+    const isHls = /m3u8/i.test(url)
     if (isHls && window.Hls && Hls.isSupported()) {
       hls = new Hls({ enableWorker: true, lowLatencyMode: false })
       hls.on(Hls.Events.MANIFEST_PARSED, fillQuality)
@@ -74,14 +75,14 @@ const TVPlayer = (() => {
           triedNative = true
           hls.destroy()
           hls = null
-          video.src = ch.url
+          video.src = url
           start()
         } else fail(describe(d))
       })
-      hls.loadSource(ch.url)
+      hls.loadSource(url)
       hls.attachMedia(video)
     } else {
-      video.src = ch.url
+      video.src = url
     }
     start() // inside the click that chose the channel, so mobile browsers allow sound
   }
