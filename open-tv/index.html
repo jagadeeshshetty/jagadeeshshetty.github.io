@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OpenTV · Free live TV from around the world</title>
+  <meta name="description" content="OpenTV: watch free, public live TV and radio streams from around the world, with a programme guide you can filter by country, state, language and category. Streams are checked every day, so you see what works.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfdfe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2226%22%20height%3D%2218%22%20rx%3D%221.5%22%20fill%3D%22%230b3aa8%22%2F%3E%3Cpath%20d%3D%22M13%2012v8l7-4z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M11%2028h10%22%20stroke%3D%22%230b3aa8%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // the theme, before anything is drawn: the one chosen last time, or the system's
+    try {
+      const saved = localStorage.getItem('open-tv:theme')
+      const dark = saved ? saved === '"dark"' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    } catch {
+      document.documentElement.dataset.theme = 'light'
+    }
+  </script>
+  <script src="vendor/hls.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/blocked.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="../assets/home-button.js" data-mount=".topbar" data-mount-min="900" data-position="bottom-left" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-frame" aria-hidden="true">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <svg class="logo-tv" viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 14v10l8-5z" fill="currentColor"/><path d="M14 35h12M20 30v5" stroke="currentColor" stroke-width="2.4"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>OPEN<em>TV</em></h1>
+          <p>LIVE TV · RADIO · WORLDWIDE</p>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <div class="kinds" id="kinds" role="group" aria-label="Show only">
+          <button class="kind" type="button" data-kind="tv" aria-pressed="false" title="TV only (click again for all)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="16" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 17.5h7M10 14.5v3" stroke="currentColor" stroke-width="1.8"/></svg><span>TV</span><small></small></button>
+          <button class="kind" type="button" data-kind="radio" aria-pressed="false" title="Radio only (click again for all)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 7l9-4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="12" r="2.3" fill="currentColor"/><path d="M5 10.5h3.5M5 13.5h3.5" stroke="currentColor" stroke-width="1.5"/></svg><span>Radio</span><small></small></button>
+          <button class="kind" type="button" data-kind="webcam" aria-pressed="false" title="Webcams only (click again for all)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="8" r="2" fill="currentColor"/><path d="M7 13l-2 4.5h10L13 13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Webcams</span><small></small></button>
+        </div>
+        <div class="health-meter" id="health-meter" title="Streams checked today">
+          <span class="hm-label">TODAY</span>
+          <span class="hm-bar"><i class="hm-ok"></i><i class="hm-down"></i></span>
+          <span class="hm-text" id="hm-text">–</span>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="search" type="search" placeholder="Search channels" autocomplete="off" spellcheck="false" aria-label="Search channels">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" id="filters-btn" aria-label="Filters and playlists" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="Switch light or dark theme">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <aside class="sidebar" id="sidebar" aria-label="Filters and playlists">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Filter</h2>
+            <button class="link-btn" id="reset-filters">Reset</button>
+          </div>
+          <label class="field"><span>Country</span><select id="f-country"></select></label>
+          <label class="field"><span>State / region</span><select id="f-state"></select></label>
+          <label class="field"><span>Language</span><select id="f-lang"></select></label>
+          <label class="field"><span>Category</span><select id="f-group"></select></label>
+          <label class="check"><input type="checkbox" id="f-hide-down"><span>Hide channels that are not working</span></label>
+          <p class="meta-note" id="meta-note">Loading country, state and language data…</p>
+        </section>
+
+        <details class="panel fold" data-fold="playlists">
+          <summary class="panel-head">
+            <h2 class="panel-title">Playlists</h2>
+            <span class="panel-sub">checked daily</span>
+          </summary>
+          <ul class="playlists" id="playlists"></ul>
+          <form class="add-form" id="add-playlist">
+            <input type="url" name="url" placeholder="Add an .m3u playlist URL" required aria-label="Playlist URL">
+            <button class="btn" type="submit">Add</button>
+          </form>
+        </details>
+
+        <details class="panel fold" data-fold="guides">
+          <summary class="panel-head">
+            <h2 class="panel-title">Guide data</h2>
+            <span class="panel-sub">XMLTV</span>
+          </summary>
+          <ul class="guides" id="guides"></ul>
+          <form class="add-form" id="add-guide">
+            <input type="url" name="url" placeholder="Add an XMLTV guide URL" required aria-label="XMLTV guide URL">
+            <button class="btn" type="submit">Add</button>
+          </form>
+        </details>
+
+        <section class="panel about">
+          <div class="panel-head"><h2 class="panel-title">About</h2></div>
+          <p>OpenTV hosts no video or audio. It only links to streams that their owners already publish openly on the internet, collected by the open lists below. Channel names, logos and programmes belong to their owners.</p>
+          <p>OpenTV is not affiliated with any broadcaster or streaming service. Use it only where watching these streams is lawful, and don't use it to get around geo-blocking, paywalls or DRM.</p>
+          <p>A stream that shouldn't be here? Select it and press <b>Report</b>, or see <a href="legal.html">how removal works</a>.</p>
+          <p><a href="legal.html">Terms of use</a> · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#removal">Copyright and removal</a></p>
+          <p class="about-sources">Streams: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>, <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">Free-TV</a>, <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>, <a href="https://github.com/famelack/famelack-data" target="_blank" rel="noopener">Famelack</a> (MIT, © 2026 Famelack LLC). Guides: <a href="https://epg.pw" target="_blank" rel="noopener">epg.pw</a>, <a href="https://i.mjh.nz" target="_blank" rel="noopener">i.mjh.nz</a>. Player: <a href="https://github.com/video-dev/hls.js" target="_blank" rel="noopener">hls.js</a> (Apache 2.0). <a href="https://github.com/jagadeeshshetty/jagadeeshshetty.github.io/blob/master/open-tv/NOTICE.md" target="_blank" rel="noopener">Licences</a>.</p>
+        </section>
+      </aside>
+      <div class="backdrop" id="backdrop" hidden></div>
+
+      <main class="main">
+        <section class="watch">
+          <div class="player" id="player" data-state="idle">
+            <video id="video" playsinline webkit-playsinline preload="none"></video>
+            <iframe id="embed" title="Video" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="audio-art" aria-hidden="true"><img id="audio-logo" alt=""><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="overlay" id="overlay">
+              <div class="ov-idle"><strong>Pick a channel</strong><span>Choose one in the guide below to start watching.</span></div>
+              <div class="ov-loading"><span class="spinner"></span><strong>Tuning in…</strong><span id="ov-loading-name"></span></div>
+              <div class="ov-tap"><button class="big-play" id="tap-play" aria-label="Play"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M14 10v20l16-10z" fill="currentColor"/></svg></button><span>Tap to play</span></div>
+              <div class="ov-error"><strong>This channel isn't working right now</strong><span id="ov-error-why"></span><span class="ov-actions"><button class="btn" id="retry-play">Try again</button><button class="btn primary" id="next-working">Next working channel</button></span></div>
+            </div>
+            <div class="controls" id="controls">
+              <button class="ctl" id="c-prev" aria-label="Previous channel" title="Previous channel (P)"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M5 4v12M16 4l-9 6 9 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <button class="ctl" id="c-play" aria-label="Play or pause" title="Play / pause (Space)"><svg class="i-play" viewBox="0 0 20 20" width="20" height="20"><path d="M6 4v12l10-6z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 20 20" width="20" height="20"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" fill="currentColor"/></svg></button>
+              <button class="ctl" id="c-next" aria-label="Next channel" title="Next channel (N)"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M15 4v12M4 4l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <button class="ctl" id="c-mute" aria-label="Mute" title="Mute (M)"><svg class="i-vol" viewBox="0 0 20 20" width="18" height="18"><path d="M3 8h3l4-4v12l-4-4H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg class="i-muted" viewBox="0 0 20 20" width="18" height="18"><path d="M3 8h3l4-4v12l-4-4H3z" fill="currentColor"/><path d="M13 8l4 4M17 8l-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <input class="vol" id="c-vol" type="range" min="0" max="1" step="0.05" aria-label="Volume">
+              <button class="live-btn" id="c-live" title="Jump to live"><i></i>LIVE</button>
+              <span class="ctl-title" id="c-title"></span>
+              <select class="ctl-select" id="c-quality" aria-label="Video quality" hidden></select>
+              <select class="ctl-select" id="c-audio" aria-label="Audio track" hidden></select>
+              <button class="ctl" id="c-pip" aria-label="Picture in picture" title="Picture in picture" hidden><svg viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="4" width="15" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="10" width="6" height="4.5" fill="currentColor"/></svg></button>
+              <button class="ctl" id="c-full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+            </div>
+          </div>
+
+          <article class="info" id="info" aria-live="polite">
+            <div class="info-empty">
+              <h2 class="panel-title">Information</h2>
+              <p>Select a channel or a programme in the guide to see what's on, what's next and where the stream comes from.</p>
+              <ul class="keys">
+                <li><kbd>Space</kbd> play / pause</li>
+                <li><kbd>N</kbd> <kbd>P</kbd> next / previous channel</li>
+                <li><kbd>M</kbd> mute · <kbd>F</kbd> full screen</li>
+                <li><kbd>/</kbd> search · <kbd>↑</kbd> <kbd>↓</kbd> move in the guide</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="epg" aria-label="Programme guide">
+          <div class="epg-head">
+            <h2 class="panel-title">Guide</h2>
+            <span class="epg-count" id="epg-count"></span>
+            <span class="epg-day" id="epg-day"></span>
+            <button class="btn" id="epg-now">Now</button>
+          </div>
+          <div class="epg-scroll" id="epg-scroll">
+            <div class="epg-canvas" id="epg-canvas">
+              <div class="epg-times" id="epg-times"><div class="epg-corner">CHANNEL</div></div>
+              <div class="epg-rows" id="epg-rows"></div>
+              <div class="epg-now-line" id="epg-now-line"></div>
+            </div>
+            <p class="epg-empty" id="epg-empty" hidden></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <noscript><p style="margin:40px;font:16px/1.5 ui-monospace,monospace">OpenTV needs JavaScript to play streams. Please turn it on.</p></noscript>
+</body>
+</html>

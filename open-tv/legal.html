@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OpenTV · Terms, privacy and removal</title>
+  <meta name="description" content="OpenTV's terms of use, privacy notice and how to ask for a stream to be removed.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('open-tv:theme')
+      const dark = saved ? saved === '"dark"' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    } catch {
+      document.documentElement.dataset.theme = 'light'
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="legal-page">
+  <main class="legal">
+    <p><a href="./">← Back to OpenTV</a></p>
+    <h1>Terms, privacy and removal</h1>
+    <p class="legal-date">Last updated: 9 December 2026</p>
+
+    <nav aria-label="On this page">
+      <a href="#what">What OpenTV is</a> · <a href="#terms">Terms of use</a> · <a href="#removal">Copyright and removal</a> · <a href="#privacy">Privacy</a> · <a href="#trademarks">Trademarks</a> · <a href="#licences">Licences</a> · <a href="#contact">Contact</a>
+    </nav>
+
+    <h2 id="what">1. What OpenTV is</h2>
+    <p>OpenTV is a free, non-commercial, open-source web page. It shows an index of live TV, radio and webcam streams that their owners already publish openly on the internet, as collected by public lists (iptv-org, Free-TV, Radio Browser and Famelack), with programme guides from epg.pw and i.mjh.nz.</p>
+    <p><strong>OpenTV hosts nothing.</strong> It does not store, record, copy, re-encode, relay or proxy any video or audio. When you press Watch, your own browser plays the stream directly from the server that publishes it, or, for YouTube entries, in YouTube's own embedded player. OpenTV does not get around geo-blocking, paywalls, logins or DRM, and it lists no stream that needs them to be bypassed.</p>
+    <p>OpenTV earns nothing: it has no ads, subscriptions, accounts or payments.</p>
+
+    <h2 id="terms">2. Terms of use</h2>
+    <ul>
+      <li>By using OpenTV you agree to these terms. If you don't agree, don't use it.</li>
+      <li>Use it for personal, non-commercial viewing only, and only where watching a stream is lawful for you. You are responsible for following the laws of the country you are in.</li>
+      <li>Don't use OpenTV, or tools alongside it, to get around geo-blocking, paywalls, access controls or DRM.</li>
+      <li>Streams, programmes, names and logos belong to their broadcasters and owners. Their terms apply to what you watch. OpenTV does not control, check or endorse what any stream shows, and some streams may not be suitable for children.</li>
+      <li>Streams come and go. OpenTV checks them once a day in your browser but cannot promise any is available, accurate, safe or lawful where you are.</li>
+      <li>OpenTV is provided "as is", without warranty of any kind. To the fullest extent the law allows, its author is not liable for any loss or damage from using it or any stream it links to.</li>
+      <li>These terms may change; the date above shows the latest version.</li>
+    </ul>
+
+    <h2 id="removal">3. Copyright and removal</h2>
+    <p>OpenTV respects the rights of broadcasters and content owners. If you own or represent the rights to a stream listed here and don't want it listed, it will be removed.</p>
+    <ol>
+      <li>In OpenTV, select the channel and press <strong>Report</strong>. This opens a GitHub issue with the channel's name and stream address filled in. You can also <a href="https://github.com/jagadeeshshetty/jagadeeshshetty.github.io/issues/new" target="_blank" rel="noopener">open an issue</a> yourself.</li>
+      <li>Say which stream it is (name and stream address), that you own or are authorised to act for the rights holder, and why it should be removed.</li>
+      <li>The stream address, or its whole server if you ask, is added to OpenTV's blocklist, usually within a few days. It then disappears from OpenTV for everyone, whichever list it came from.</li>
+    </ol>
+    <p>GitHub issues are public: don't include private details you don't want published. Because OpenTV only links to streams, removing a link here doesn't take the stream itself off the internet. For that, contact the server that hosts it, and the list it came from: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>, <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">Free-TV</a>, <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a> or <a href="https://github.com/famelack/famelack-data" target="_blank" rel="noopener">Famelack</a>.</p>
+
+    <h2 id="privacy">4. Privacy</h2>
+    <ul>
+      <li><strong>No accounts, cookies, analytics, tracking or ads.</strong> OpenTV collects nothing about you and has no server of its own besides the static pages.</li>
+      <li><strong>Saved in your browser only</strong> (localStorage, never sent anywhere): your theme, volume, filters, the panels you left open, the playlists and guides you added, the last channel you watched, and the daily stream check results. Clear this site's data in your browser to delete it.</li>
+      <li><strong>Services your browser contacts.</strong> To work, your browser fetches lists and guides from GitHub (iptv-org, Free-TV, Famelack), the iptv-org API, Radio Browser, epg.pw and i.mjh.nz, and plays streams from each stream's own server. The page itself is hosted on GitHub Pages. Like any website, each of these sees your IP address and browser details and follows its own privacy policy. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
+      <li><strong>YouTube.</strong> Webcams and some channels play in YouTube's embedded player, loaded from youtube-nocookie.com (YouTube's privacy-enhanced mode) only when you choose one. OpenTV also checks whether a YouTube video still exists through YouTube's public oEmbed address. YouTube's use is governed by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+    </ul>
+
+    <h2 id="trademarks">5. Trademarks and affiliation</h2>
+    <p>OpenTV is not affiliated with, endorsed or sponsored by any broadcaster, radio station, streaming service, or by YouTube, Google, Pluto TV, Samsung TV Plus, Plex or Roku. All channel names, logos and trademarks belong to their owners and are shown only to identify the streams.</p>
+
+    <h2 id="licences">6. Licences</h2>
+    <p>The player uses hls.js (Apache License 2.0). Data comes from iptv-org (public domain), Radio Browser, Free-TV, Famelack (MIT License, © 2026 Famelack LLC), epg.pw and i.mjh.nz. Full notices: <a href="https://github.com/jagadeeshshetty/jagadeeshshetty.github.io/blob/master/open-tv/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>.</p>
+
+    <h2 id="contact">7. Contact</h2>
+    <p>Questions, problems and removal requests: <a href="https://github.com/jagadeeshshetty/jagadeeshshetty.github.io/issues" target="_blank" rel="noopener">GitHub issues</a>.</p>
+  </main>
+</body>
+</html>
